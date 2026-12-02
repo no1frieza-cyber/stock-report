@@ -210,6 +210,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const tokenBtn = document.getElementById("tokenBtn");
   const statusEl = document.getElementById("refreshStatus");
 
+  if (modeSelect) {
+    modeSelect.value = "auto";
+  }
+
   function askToken() {
     const current = localStorage.getItem(TOKEN_KEY) || "";
     const input = prompt(
@@ -1110,10 +1114,10 @@ def build_index_html(report_filenames, indicators=None):
         </div>
         <div class="refresh-bar" id="refreshControls" data-repo="{GITHUB_USER}/{GITHUB_REPO}" data-updated="{updated_str}">
           <select id="modeSelect" class="mode-select">
+            <option value="auto" selected>자동(현재 시각)</option>
             <option value="krx">KRX 정규장</option>
             <option value="nxt">NXT 프리·애프터</option>
             <option value="us">US 미국 증시</option>
-            <option value="auto">자동(현재 시각)</option>
           </select>
           <button id="refreshBtn" class="refresh-btn" type="button">🔄 리포트 갱신</button>
           <button id="tokenBtn" class="token-btn" type="button" title="GitHub 토큰 설정/변경">🔑</button>
@@ -1325,6 +1329,58 @@ def format_telegram_text(today, time_str, mode, items, report_url=None, home_url
     return "\n\n".join(lines)
 
 
+def safe_parse_gemini_json(raw_text):
+    """Gemini JSON 응답에서 비이스케이프 따옴표·코드블록이 섞여도 안전하게 파싱"""
+    text = str(raw_text or "").strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+
+    start, end = text.find("["), text.rfind("]")
+    if start != -1 and end != -1 and end > start:
+        text = text[start : end + 1]
+
+    # 1차: 표준 JSON 파싱
+    try:
+        data = json.loads(text)
+        if isinstance(data, list):
+            return data
+    except json.JSONDecodeError:
+        pass
+
+    # 2차: trailing comma 제거 후 재시도
+    cleaned = re.sub(r",\s*([\]}])", r"\1", text)
+    try:
+        data = json.loads(cleaned)
+        if isinstance(data, list):
+            return data
+    except json.JSONDecodeError:
+        pass
+
+    # 3차: 문자열 내부에 깨진 따옴표가 있을 때 객체 블록 단위로 필드 복구
+    recovered = []
+    keys = ["name", "rate", "trading_value", "theme", "catalyst", "news_title", "news_link"]
+    for block in re.findall(r"\{[^{}]*\}", cleaned, flags=re.DOTALL):
+        obj = {}
+        for idx, k in enumerate(keys):
+            next_alts = "|".join(re.escape(nk) for nk in keys[idx + 1 :])
+            if next_alts:
+                pat = rf'"{k}"\s*:\s*"(.*?)"\s*,\s*"(?:{next_alts})"'
+            else:
+                pat = rf'"{k}"\s*:\s*"(.*?)"\s*\}}'
+            m = re.search(pat, block, flags=re.DOTALL)
+            if m:
+                obj[k] = m.group(1).replace('\\"', '"').replace("\n", " ").strip()
+        if obj.get("name"):
+            recovered.append(obj)
+
+    if recovered:
+        print(f"JSON 일부 깨짐 자동 복구 완료 ({len(recovered)}개 종목)")
+        return recovered
+
+    raise ValueError("Gemini JSON 응답 복구에 실패했습니다.")
+
+
 def main():
     now = datetime.now()
     today = now.strftime("%Y%m%d")
@@ -1401,7 +1457,7 @@ def main():
 아래는 {today} 미국 증시(US) 순수 개별 종목 거래대금 상위 100위 중 10% 이상 상승한 종목(ETF/ETN 제외)과 구글 뉴스 최신 영문 기사 목록입니다.
 각 종목의 정보를 아래 JSON 배열 형식으로만 반환해 주세요.
 - name, rate, trading_value는 입력 데이터의 문자열을 토씨 하나 바꾸지 말고 그대로 유지하고, 입력된 순서를 그대로 유지하세요.
-- theme, catalyst, news_title은 한국어로 자연스럽게 요약·번역해 작성하세요. (news_link는 원문 URL 그대로 유지)
+- theme, catalyst, news_title은 한국어로 자연스럽게 요약·번역해 작성하되, 문자열 내부에 큰따옴표(") 대신 작은따옴표(')를 사용하세요. (news_link는 원문 URL 그대로 유지)
 
 [JSON 형식]
 [
@@ -1422,7 +1478,9 @@ def main():
     else:
         prompt = f"""
 아래는 {today} 한국 증시({mode}) 순수 개별 종목 거래대금 상위 100위 중 10% 이상 상승한 종목(ETF/ETN/인버스/곱버스 제외)과 구글 뉴스 최신 기사 목록입니다.
-각 종목의 정보를 아래 JSON 배열 형식으로만 반환해 주세요. (name, rate, trading_value는 입력 데이터의 문자열을 토씨 하나 바꾸지 말고 그대로 유지하고, 입력된 순서를 그대로 유지하세요.)
+각 종목의 정보를 아래 JSON 배열 형식으로만 반환해 주세요.
+- name, rate, trading_value는 입력 데이터의 문자열을 토씨 하나 바꾸지 말고 그대로 유지하고, 입력된 순서를 그대로 유지하세요.
+- theme, catalyst, news_title 문자열 내부에는 큰따옴표(") 대신 작은따옴표(')를 사용하세요.
 
 [JSON 형식]
 [
@@ -1446,7 +1504,7 @@ def main():
         "gemini-3.6-flash",
         "gemini-3.8-flash",
     ]
-    response = None
+    items = None
     last_error = None
 
     for model_name in models_to_try:
@@ -1458,25 +1516,28 @@ def main():
                     contents=prompt,
                     config=types.GenerateContentConfig(response_mime_type="application/json"),
                 )
+                items = safe_parse_gemini_json(response.text)
                 break
             except Exception as e:
                 last_error = e
                 err_msg = str(e)
                 print(f"[{model_name}] 오류 ({attempt}/2회): {err_msg}")
-                if not any(code in err_msg for code in ("503", "429", "404", "UNAVAILABLE", "RESOURCE_EXHAUSTED")):
+                if not any(
+                    code in err_msg
+                    for code in ("503", "429", "404", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "JSON", "복구")
+                ):
                     raise
                 if attempt < 2:
-                    print("10초 후 다시 시도합니다...")
-                    time.sleep(10)
-        if response is not None:
+                    print("5초 후 다시 시도합니다...")
+                    time.sleep(5)
+        if items is not None:
             break
-        print(f"{model_name} 혼잡/실패 → 다음 예비 모델로 전환합니다...")
+        print(f"{model_name} 혼잡/파싱 실패 → 다음 예비 모델로 전환합니다...")
 
-    if response is None:
+    if items is None:
         send_telegram(f"[{today}] 모든 Gemini 모델 요청에 실패했습니다.\n오류: {last_error}")
         raise last_error
 
-    items = json.loads(response.text)
     items.sort(key=lambda x: val_map.get(str(x.get("name", "")).strip(), -1), reverse=True)
 
     # 1) HTML 표 파일 저장
