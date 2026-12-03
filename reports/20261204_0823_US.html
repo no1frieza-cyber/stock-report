@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-04 08:23 미국 증시 거래대금 상위 100위 급등주 (US, 10%↑)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', -apple-system, sans-serif; background: #f5f7fa; color: #222; margin: 0; padding: 16px; }
+  .container { max-width: 1280px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .home-link { display: inline-block; font-size: 13px; font-weight: 600; color: #1d4ed8; text-decoration: none; background: #eff6ff; padding: 6px 12px; border-radius: 8px; }
+  .home-link:hover { background: #dbeafe; }
+  h1 { font-size: 20px; margin: 0; color: #111; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 16px; }
+  .theme-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .theme-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .theme-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+  .theme-hint { font-size: 12px; font-weight: 500; color: #64748b; }
+  .theme-reset-btn { background: #1e293b; color: #fff; border: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .theme-reset-btn:hover { background: #334155; }
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }
+  .theme-item { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; transition: background 0.15s, border-color 0.15s, opacity 0.15s; user-select: none; }
+  .theme-item:hover { background: #eef2ff; }
+  .theme-item.active { background: #eff6ff; border-color: #2563eb; }
+  .theme-item.dimmed { opacity: 0.42; }
+  .theme-item.dimmed:hover { opacity: 0.8; }
+  .theme-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+  .theme-name { font-weight: 700; color: #0f172a; }
+  .theme-stat { font-size: 12.5px; color: #475569; white-space: nowrap; }
+  .theme-bar-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .theme-bar-fill { height: 100%; border-radius: 999px; min-width: 6px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid #e5e8eb; text-align: left; vertical-align: top; line-height: 1.5; }
+  th { background: #1e293b; color: #fff; font-weight: 600; white-space: nowrap; }
+  th.sortable { cursor: pointer; user-select: none; position: relative; padding-right: 26px; }
+  th.sortable:hover { background: #334155; }
+  th.sortable::after { content: "↕"; position: absolute; right: 8px; opacity: 0.45; font-size: 12px; }
+  th.sortable.asc::after { content: "▲"; opacity: 1; color: #38bdf8; }
+  th.sortable.desc::after { content: "▼"; opacity: 1; color: #38bdf8; }
+  tr:hover { background: #f8fafc; }
+  .num { text-align: center; color: #64748b; width: 36px; }
+  .name { font-weight: 700; white-space: nowrap; }
+  .rate { color: #d92b2b; font-weight: 700; white-space: nowrap; }
+  .value { color: #0f172a; font-weight: 600; white-space: nowrap; }
+  .rank { color: #334155; font-weight: 600; white-space: nowrap; }
+  .news a { color: #1d4ed8; text-decoration: none; }
+  .news a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>🇺🇸 2026-12-04 08:23 미국 증시 거래대금 상위 100위 내 급등주 (US, 10%↑)</h1>
+      <a class="home-link" href="https://no1frieza-cyber.github.io/stock-report/#us">← 전체 리포트 목록 (홈)</a>
+    </div>
+    <div class="meta">기준 시장: US (개별 종목 100위 기준) · 기본 정렬: 거래대금순 · 총 13개 종목 · 생성 시각: 2026-12-04 08:23 · 열 제목을 누르면 정렬됩니다.</div>
+    
+    <section class="theme-section">
+      <div class="theme-header">
+        <div class="theme-title">📊 테마별 비중 (종목 수 기준) <span class="theme-hint">· 클릭 시 해당 테마만 표시</span></div>
+        <button type="button" id="themeResetBtn" class="theme-reset-btn" style="display:none;">전체 보기</button>
+      </div>
+      <div class="theme-grid">
+        
+            <div class="theme-item" data-theme="사이버 보안" role="button" tabindex="0" title="클릭하여 '사이버 보안' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">사이버 보안</span>
+                <span class="theme-stat">8개 (61.5%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 61.5%; background: #2563eb;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="반도체·소부장" role="button" tabindex="0" title="클릭하여 '반도체·소부장' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">반도체·소부장</span>
+                <span class="theme-stat">2개 (15.4%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 15.4%; background: #059669;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="바이오·의료기기" role="button" tabindex="0" title="클릭하여 '바이오·의료기기' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">바이오·의료기기</span>
+                <span class="theme-stat">1개 (7.7%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.7%; background: #7c3aed;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="빅테크 AI·SW" role="button" tabindex="0" title="클릭하여 '빅테크 AI·SW' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">빅테크 AI·SW</span>
+                <span class="theme-stat">1개 (7.7%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.7%; background: #ea580c;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="양자 컴퓨팅" role="button" tabindex="0" title="클릭하여 '양자 컴퓨팅' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">양자 컴퓨팅</span>
+                <span class="theme-stat">1개 (7.7%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.7%; background: #0891b2;"></div>
+              </div>
+            </div>
+            
+      </div>
+    </section>
+    
+    <div class="table-wrap">
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th class="sortable" data-type="number">#</th>
+            <th class="sortable" data-type="text">종목명</th>
+            <th class="sortable" data-type="number">US 상승률</th>
+            <th class="sortable desc" data-type="usd" data-dir="desc">US 거래대금</th>
+            <th class="sortable" data-type="rank">시총 순위</th>
+            <th class="sortable" data-type="text">테마</th>
+            <th>주요 호재</th>
+            <th>연관 최신 기사</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr data-theme="반도체·소부장">
+                <td class="num">1</td>
+                <td class="name">샌디스크 (SNDK)</td>
+                <td class="rate">+12.27%</td>
+                <td class="value">$14.35B</td>
+                <td class="rank">미국 140위</td>
+                <td>반도체·소부장</td>
+                <td>NAND 공급 감소와 호실적 기록에 힘입어 주가가 급등했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPUGxxcEFxc2hUSUFxbmZQU1FKMGdVNVE5RWlfOS00TF9YUDU4MUlvZjNGUWVvQmoyMXRyVkhTT3pfQmQ4LW9FVXQ4c3hNdldZQi1aRHE3MzdIZU9mblRpZ01HenNWbEFCMnI2a3dYZnVlbHRvS0FENjFVLVVWVHJQRnhaZVNncXdpVUxhX0V1bEVyYy0wNnp3ZjdmX3BjMEM2UG1CQ1RRc2d3X0NOSmtLRHNmMUdKUUFJRWhKOUstTDJPVmNfVXA2anNTTGUxZw?oc=5" target="_blank" rel="noopener">샌디스크(SNDK) 주가: 13% 급등은  NAND 공급 축소와 110억 3천만 달러의 분기 실적을 반영</a></td>
+            </tr>
+            
+            <tr data-theme="사이버 보안">
+                <td class="num">2</td>
+                <td class="name">팔로 알토 네트웍스 (PANW)</td>
+                <td class="rate">+14.17%</td>
+                <td class="value">$9.24B</td>
+                <td class="rank">미국 33위</td>
+                <td>사이버 보안</td>
+                <td>사이버 보안 관련주들의 전반적인 랠리와 함께 주가가 사상 최고치를 경신했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQMEZoWEZ3aHdTeXhmemJuM05teXFIaFF0b25EVWUwR1dEWXBlcV9jODMzek1aLXpqYVBFWkdXeTJtUkxNNmpSR2lQeXExdTkxamhITjhJckhVc0FVLW41TFVPTnQ5Y0V1emlTYzVwUG1aRFZCXzJWdi1GSEFwNGxJeVNraDRvdGdOQzFOWEFpUDItcFZNaTFSdVpjVQ?oc=5" target="_blank" rel="noopener">사이버 보안주 랠리 속 팔로알토네트웍스 14% 급등</a></td>
+            </tr>
+            
+            <tr data-theme="사이버 보안">
+                <td class="num">3</td>
+                <td class="name">크라우드 스트라이크 홀딩스 (CRWD)</td>
+                <td class="rate">+13.53%</td>
+                <td class="value">$6.21B</td>
+                <td class="rank">미국 45위</td>
+                <td>사이버 보안</td>
+                <td>사이버 보안 섹터의 강세 흐름에 동참하며 주가가 두 자릿수 상승세를 기록했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPZVhtTXQyc2Fyc2htLWdGaUIySXRrMlRNaHE1bHhSM19Qb2tCbXdBb3VjeXhrZWdGVHlGcWt0UXJpVEwwOU0xMnJnREtycTlCcUtoRmR5a1c0M0RaYjVnS0x5b182ZUVBTTBjQkxyN0dDMUYxVTdjOEVKQjNyMkVDMDlxYTFyRTUtRVZ5WnFteW1nT0FINmlQNWMtUQ?oc=5" target="_blank" rel="noopener">사이버 보안 랠리 속 크라우드스트라이크 12% 급등</a></td>
+            </tr>
+            
+            <tr data-theme="사이버 보안">
+                <td class="num">4</td>
+                <td class="name">클라우드플레어 (NET)</td>
+                <td class="rate">+13.23%</td>
+                <td class="value">$3.72B</td>
+                <td class="rank">미국 114위</td>
+                <td>사이버 보안</td>
+                <td>사이버 보안 및 AI 관련 인프라 수요에 대한 긍정적 전망으로 주가가 상승했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOMHBFTEhONDhCblJvUHQyTDRuaTZsRWZ0VlQ4bDNmVXhRa0tPTTZzbGYtcUhtRlJ5MWNaYzhEZF9PY3cxY1lDS3h4YUNHS1JZYkVpX3FXV09KTDdkR0pnWUdUWm5oWEpkY1cyTVVfZmFKc0F0SV84UDAzdUdTby1kcWlpSEh1R2NvVEJ4Sg?oc=5" target="_blank" rel="noopener">클라우드플레어(NET) 주가 전망 및 사이버 보안 전망</a></td>
+            </tr>
+            
+            <tr data-theme="빅테크 AI·SW">
+                <td class="num">5</td>
+                <td class="name">네비우스 그룹 (NBIS)</td>
+                <td class="rate">+12.25%</td>
+                <td class="value">$3.38B</td>
+                <td class="rank">300위 밖</td>
+                <td>빅테크 AI·SW</td>
+                <td>견조한 매출과 순이익 등 호실적 발표가 투자 심리를 자극했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBzb2RKRXJUX3BPSklhbzB4azJIblhwUlYwSTVyY2M5MXhTTzhQY2V6UGVBdmtRT0NJT1JLRUVHQlhwcW03SDhqNGl2WWF0NHN1SDlUMQ?oc=5" target="_blank" rel="noopener">NBIS 재무 실적: 매출 5억 2,980만 달러, 순이익 8,250만 달러</a></td>
+            </tr>
+            
+            <tr data-theme="양자 컴퓨팅">
+                <td class="num">6</td>
+                <td class="name">아이온큐 (IONQ)</td>
+                <td class="rate">+20.32%</td>
+                <td class="value">$2.71B</td>
+                <td class="rank">300위 밖</td>
+                <td>양자 컴퓨팅</td>
+                <td>양자 컴퓨팅 기술에 대한 시장의 기대감과 월가의 긍정적인 목표가 상향에 힘입어 급등했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxPb3VjWW1ueU93eUhBcUlwYkZhWk5mY1Q0alRJeldIYUFvbTRMaXFBR3MzQmRlTUs0TGliLXh4TVNYamVrbmF1OHB2V01UTmJHZXE1MGFCLTJaSFZYLW1CUmh6aTdoa0t4RU9PQmV6eXh0OHFBSC1lRmxidWpnZTJSeWd3?oc=5" target="_blank" rel="noopener">아이온큐(IONQ) 주가 전망: 월가, 59% 상승 여력 관측</a></td>
+            </tr>
+            
+            <tr data-theme="사이버 보안">
+                <td class="num">7</td>
+                <td class="name">지스케일러 (ZS)</td>
+                <td class="rate">+14.27%</td>
+                <td class="value">$2.09B</td>
+                <td class="rank">300위 밖</td>
+                <td>사이버 보안</td>
+                <td>기업 인수 소식과 더불어 포스트 양자 암호화 보안의 시급성이 부각되며 주가가 올랐습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQcS1pSUM5bm9sZ1hCaFg1el9Kc2tZQ1llNVBWMS10ZTVZLV9YSXRKLWpxS2p1TUJmSV9DYWxvY3l3VExPVDFuTEl6ZkdhZnR5Y1k1cS1Fdm1KMXRoZW00MXdud2YtaEx2cEVuSDk5eVNsbDhxMFhiUkRINnFjRzR6VkdzanMwQ0JyVGZva09tVlBXOFVzSWRlWThMdTZ3MkFOX09lTUM2TXFtV0dMQ2k1M3p2WVcyZXM2RFJ1SWJMelk3OUlBY19iSHE2ZFJITjNoQlVUc1Nn?oc=5" target="_blank" rel="noopener">지스케일러(ZS) 주가, NSA 양자 권고안 및 인수합병 대기 속 16% 상승</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">8</td>
+                <td class="name">바이오젠 (BIIB)</td>
+                <td class="rate">+18.71%</td>
+                <td class="value">$1.74B</td>
+                <td class="rank">300위 밖</td>
+                <td>바이오·의료기기</td>
+                <td>피부 루푸스 치료를 위한 실험용 신약의 임상 시험 성공 소식으로 주가가 급등했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNWjFzaXF6dEtPeU5JQ0xGaUkzWnhsNS03QS1sNldFdkhGN1dRelZJdW1OYnVVU0JlUWplZk10VmxzZnpIWkw4eVAtVE9ZNGxQeHhCYjh5TDdvUm40MXNQdDZ6VnFpeUJoUWRLLW00SGJnZktJTFlZNUd3Rjg4VWdiVTNvYXhzcThDLVhPZDVFQTR0a1Ria1VnMVZXbmRSVm12aEc3eFp6eXUwX1diTjBDRFhoaEIySk00Ml9LZmZTTG9MUEpfSDBwcg?oc=5" target="_blank" rel="noopener">바이오젠의 피부 루푸스 대상 임상 시험 성공, 주가 급등</a></td>
+            </tr>
+            
+            <tr data-theme="사이버 보안">
+                <td class="num">9</td>
+                <td class="name">포티넷 (FTNT)</td>
+                <td class="rate">+11.32%</td>
+                <td class="value">$1.73B</td>
+                <td class="rank">미국 138위</td>
+                <td>사이버 보안</td>
+                <td>사이버 보안 섹터 전반의 강세 흐름에 편승해 매수세가 유입되었습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcDlIVE51OUU4VVFwbTV0YXMwaGtSTkJxX05YdHNrMlZRZ094a1QtUklaRWprc2gtdENKR0Vra2ZDVV8yUmNibWdwUWNZUkdVMUJSSW1GNTFqWlI5bHVKdjdCenFOT0RGbEo4djZMYkpmbHdDMDhHSUd0b3h1anYzcHhzTk1uOW1UNnNIRHliSC03WGRpcDd3NmxhUlVLRFR2N2dkUHNRMXpqUXJkNks5U3dVZjJHbnYxRjVLOXp1c1NjZ0dkNDlXRC0wcFdiVi04?oc=5" target="_blank" rel="noopener">사이버 보안주, 12월 3일 상승장 주도… 지스케일러 14.2% 급등이 이끌어</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">10</td>
+                <td class="name">래티스 세미컨덕터 (LSCC)</td>
+                <td class="rate">+18.09%</td>
+                <td class="value">$1.62B</td>
+                <td class="rank">300위 밖</td>
+                <td>반도체·소부장</td>
+                <td>역대급 실적 분기 발표와 포스트 양자 보안 분야의 부각으로 주가가 크게 올랐습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxQd2drWTFxZE1DYk5qTGR6QnNtcFFJbXR2N2lad1djbERtX1FNdEtjVnZ5R2xhSXgyN2VHUndZeEhqQnFOaUFhNGkxYUlnUl9wMVB2RmYzQ0NmTjhkNDNqOWtoZk9XdVhGUVRvUXFIcDVibm02QzVhU084SUFDa1lYaDV2VUJWRjZCUmRlRnFKQVVUWmUwRTRwVHhVcXlPZHoxZzU5QlFOM3k3RFZYR2RoMmZKeVkxWktoveWhiQkQtWDZGTHk1aU1weWcxWFhseU9WYU9hdVR5eURRbXdyVUJWSQ?oc=5" target="_blank" rel="noopener">래티스 세미컨덕터(LSCC) 주가: 기록적인 분기 실적과 포스트 양자 보안 부각에 19% 급등</a></td>
+            </tr>
+            
+            <tr data-theme="사이버 보안">
+                <td class="num">11</td>
+                <td class="name">옥타 (OKTA)</td>
+                <td class="rate">+10.38%</td>
+                <td class="value">$1.42B</td>
+                <td class="rank">300위 밖</td>
+                <td>사이버 보안</td>
+                <td>양호한 분기 실적 발표와 포스트 양자 보안 테마의 강세에 힘입어 상승했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNX3BMN3NfVjByTU1YcGhfVGFrWDJrYmRhZ0V4WDJGdVRMelFUV0VYSXRGYkdtOXREcnF3MC16ZERXNUl6MVd3MFUyaXU5OV9XTVk3OWdTTnZoMmVLVFpfa0pQS1VJU2Fac0dONUpBVlVaeUlJOUFUV24xcHc5OE1BZ2JqSUQ3dDRCQmNuc0lacGNILW5YcnBucHh0dFpJa2VZdnJpdDJXUUttS3Y5YjAyWVAxWlVZbzFNSk9Cc0NaXzlMdjJKZTdTTA?oc=5" target="_blank" rel="noopener">옥타(OKTA) 주가: 8억 3,400만 달러 분기 실적과 포스트 양자 보안 랠리에 15% 급등</a></td>
+            </tr>
+            
+            <tr data-theme="사이버 보안">
+                <td class="num">12</td>
+                <td class="name">F5 (FFIV)</td>
+                <td class="rate">+18.14%</td>
+                <td class="value">$1.10B</td>
+                <td class="rank">300위 밖</td>
+                <td>사이버 보안</td>
+                <td>포스트 양자 보안 강화 행보와 AI 보안 기업 인수 소식이 주가 급등을 이끌었습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQaVJ0TktmMXFBLXZndUE5Yy1yQkN2YmJ2R2RZT3RtdjNvb2pOWlVXeXlERjMyQ3dMYVhEVzd3endIb1h6S3UwZnZCMnFXS3VtOWJKdjNuMVFTQmVYRzY2TkcwT1BKV2V3ZzNrZ3RIVTZLbEt2X1JtbjJHMTkxeEpmRmNmMG5DcEpmRk5Qd280a1dsdw?oc=5" target="_blank" rel="noopener">포스트 양자 보안 추진 속 F5 주가 16% 급등</a></td>
+            </tr>
+            
+            <tr data-theme="사이버 보안">
+                <td class="num">13</td>
+                <td class="name">넷스코프 (NTSK)</td>
+                <td class="rate">+30.76%</td>
+                <td class="value">$1.02B</td>
+                <td class="rank">300위 밖</td>
+                <td>사이버 보안</td>
+                <td>AI 사이버 보안에 대한 우려 속에서 탄탄한 실적과 연간반복매출(ARR) 달성에 힘입어 최고가로 폭등했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxOSXRXZGZqWXhRM0hjSnpPeWQ0S25NTzk2X1ZFbTEzbjVHNDljWUl6bzAwUkF0MnJuMmZlQzFvbXRvWHJHaE9SZ0JmN1kwRUh4dHVjY05KM0J1Ym9DMnZEaDdPRmxZYkJPNVhmYjVpazBtejhCTUtTMWdKanpJWmFISGdxWThMRERoYjc3QVlyUkltbEtkU1Bsbnk1ZUNRSjJaLWxGRko0WVBiaW5MM2xMQVcwYnlfaFhQT01jX1ZfcVBoWmk3QmxoX0JhemtMTkdy?oc=5" target="_blank" rel="noopener">넷스코프 주가, AI 사이버 보안 우려 및 탄탄한 실적에 힘입어 신고가 경신</a></td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const table = document.getElementById("stockTable");
+  if (!table) return;
+  const tbody = table.querySelector("tbody");
+  const headers = table.querySelectorAll("th.sortable");
+
+  function parseKrw(text) {
+    const clean = text.replace(/,/g, "").replace(/\s+/g, "");
+    if (!clean || clean === "-") return -1;
+    let total = 0;
+    const jo = clean.match(/(\d+(?:\.\d+)?)조/);
+    const eok = clean.match(/(\d+(?:\.\d+)?)억/);
+    const man = clean.match(/(\d+(?:\.\d+)?)만/);
+    if (jo) total += parseFloat(jo[1]) * 1e12;
+    if (eok) total += parseFloat(eok[1]) * 1e8;
+    if (man) total += parseFloat(man[1]) * 1e4;
+    if (total === 0) {
+      const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -1 : num;
+    }
+    return total;
+  }
+
+  function parseUsd(text) {
+    const clean = text.replace(/[,$\s]/g, "").toUpperCase();
+    if (!clean || clean === "-") return -1;
+    const m = clean.match(/^([0-9.]+)([BMK])?$/);
+    if (m) {
+      let val = parseFloat(m[1]);
+      if (m[2] === "B") val *= 1e9;
+      else if (m[2] === "M") val *= 1e6;
+      else if (m[2] === "K") val *= 1e3;
+      return val;
+    }
+    const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+    return isNaN(num) ? -1 : num;
+  }
+
+  function parseRank(text) {
+    if (!text || text === "-" || text.includes("밖")) return Infinity;
+    const m = text.replace(/,/g, "").match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : Infinity;
+  }
+
+  function parseValue(cellText, type) {
+    const text = cellText.trim();
+    if (type === "number") {
+      const num = parseFloat(text.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -Infinity : num;
+    }
+    if (type === "krw") return parseKrw(text);
+    if (type === "usd") return parseUsd(text);
+    if (type === "rank") return parseRank(text);
+    return text;
+  }
+
+  headers.forEach((th) => {
+    th.addEventListener("click", () => {
+      const colIndex = Array.from(th.parentNode.children).indexOf(th);
+      const type = th.dataset.type || "text";
+      const currentDir = th.dataset.dir;
+      const defaultDir = (type === "number" || type === "krw" || type === "usd") && colIndex !== 0 ? "desc" : "asc";
+      const nextDir = currentDir ? (currentDir === "asc" ? "desc" : "asc") : defaultDir;
+
+      headers.forEach((h) => {
+        h.removeAttribute("data-dir");
+        h.classList.remove("asc", "desc");
+      });
+      th.dataset.dir = nextDir;
+      th.classList.add(nextDir);
+
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      rows.sort((a, b) => {
+        const valA = parseValue(a.children[colIndex].textContent, type);
+        const valB = parseValue(b.children[colIndex].textContent, type);
+        const cmp = type === "text" ? valA.localeCompare(valB, "ko") : valA - valB;
+        return nextDir === "asc" ? cmp : -cmp;
+      });
+
+      rows.forEach((row) => tbody.appendChild(row));
+    });
+  });
+
+  // ===== 상단 테마 그래프 클릭 시 하단 목록 필터링 =====
+  const themeItems = document.querySelectorAll(".theme-item[data-theme]");
+  const resetBtn = document.getElementById("themeResetBtn");
+  let activeTheme = null;
+
+  function applyThemeFilter(themeName) {
+    activeTheme = activeTheme === themeName ? null : themeName;
+
+    themeItems.forEach((el) => {
+      const isMatch = activeTheme !== null && el.dataset.theme === activeTheme;
+      el.classList.toggle("active", isMatch);
+      el.classList.toggle("dimmed", activeTheme !== null && !isMatch);
+    });
+
+    if (resetBtn) {
+      resetBtn.style.display = activeTheme ? "inline-block" : "none";
+    }
+
+    const rows = tbody.querySelectorAll("tr");
+    rows.forEach((row) => {
+      const show = !activeTheme || row.dataset.theme === activeTheme;
+      row.style.display = show ? "" : "none";
+    });
+  }
+
+  themeItems.forEach((el) => {
+    el.addEventListener("click", () => applyThemeFilter(el.dataset.theme));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        applyThemeFilter(el.dataset.theme);
+      }
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeTheme = null;
+      themeItems.forEach((el) => el.classList.remove("active", "dimmed"));
+      resetBtn.style.display = "none";
+      tbody.querySelectorAll("tr").forEach((row) => {
+        row.style.display = "";
+      });
+    });
+  }
+});
+</script>
+
+</body>
+</html>
