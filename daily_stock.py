@@ -146,6 +146,52 @@ document.addEventListener("DOMContentLoaded", () => {
       rows.forEach((row) => tbody.appendChild(row));
     });
   });
+
+  // ===== 상단 테마 그래프 클릭 시 하단 목록 필터링 =====
+  const themeItems = document.querySelectorAll(".theme-item[data-theme]");
+  const resetBtn = document.getElementById("themeResetBtn");
+  let activeTheme = null;
+
+  function applyThemeFilter(themeName) {
+    activeTheme = activeTheme === themeName ? null : themeName;
+
+    themeItems.forEach((el) => {
+      const isMatch = activeTheme !== null && el.dataset.theme === activeTheme;
+      el.classList.toggle("active", isMatch);
+      el.classList.toggle("dimmed", activeTheme !== null && !isMatch);
+    });
+
+    if (resetBtn) {
+      resetBtn.style.display = activeTheme ? "inline-block" : "none";
+    }
+
+    const rows = tbody.querySelectorAll("tr");
+    rows.forEach((row) => {
+      const show = !activeTheme || row.dataset.theme === activeTheme;
+      row.style.display = show ? "" : "none";
+    });
+  }
+
+  themeItems.forEach((el) => {
+    el.addEventListener("click", () => applyThemeFilter(el.dataset.theme));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        applyThemeFilter(el.dataset.theme);
+      }
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeTheme = null;
+      themeItems.forEach((el) => el.classList.remove("active", "dimmed"));
+      resetBtn.style.display = "none";
+      tbody.querySelectorAll("tr").forEach((row) => {
+        row.style.display = "";
+      });
+    });
+  }
 });
 </script>
 """
@@ -419,22 +465,66 @@ def format_usd(val_usd):
     return f"${round(val_usd):,}"
 
 
+_KR_MCAP_CACHE = None
+
+
+def _get_kr_mcap_fallback_map():
+    """예비용: 네이버 모바일 시가총액 순위 API(KOSPI/KOSDAQ 각 상위 500위) 캐시"""
+    global _KR_MCAP_CACHE
+    if _KR_MCAP_CACHE is not None:
+        return _KR_MCAP_CACHE
+
+    ranks = {}
+    for market, label in (("KOSPI", "코스피"), ("KOSDAQ", "코스닥")):
+        rank_num = 0
+        for page in range(1, 6):
+            url = f"https://m.stock.naver.com/api/stocks/marketValue/{market}?page={page}&pageSize=100"
+            try:
+                res = requests.get(url, headers=HEADERS, timeout=10)
+                if res.status_code != 200:
+                    break
+                rows = res.json().get("stocks", [])
+                if not rows:
+                    break
+                for item in rows:
+                    code = str(item.get("itemCode", "")).strip()
+                    rank_num += 1
+                    if code and code not in ranks:
+                        ranks[code] = f"{label} {rank_num}위"
+            except Exception:
+                break
+
+    _KR_MCAP_CACHE = ranks
+    return ranks
+
+
 def fetch_kr_market_cap_rank(code):
-    """네이버 증권 종목별 API에서 국내 시총 순위(예: 코스피 12위 / 코스닥 45위) 조회"""
+    """네이버 증권 종목 메인 페이지에서 국내 시총 순위(예: 코스피 12위 / 코스닥 245위) 조회"""
+    code = str(code or "").strip()
     if not code:
         return "-"
-    url = f"https://m.stock.naver.com/api/stock/{code}/integration"
+
+    # 1차: 네이버 증권 PC 종목 메인 페이지 (코스피·코스닥 전 종목 공식 시가총액순위 제공)
+    url = f"https://finance.naver.com/item/main.naver?code={code}"
     try:
-        res = requests.get(url, headers=HEADERS, timeout=8)
+        res = requests.get(url, headers=HEADERS, timeout=10)
         if res.status_code == 200:
-            for info in res.json().get("totalInfos", []):
-                if info.get("code") == "marketValueRank" or info.get("key") == "시총순위":
-                    val = str(info.get("value", "")).strip()
-                    if val:
-                        return val
-    except Exception:
-        pass
-    return "-"
+            raw_bytes = res.content
+            page_text = raw_bytes.decode("utf-8", errors="ignore")
+            if "시가총액순위" not in page_text:
+                page_text = raw_bytes.decode("cp949", errors="ignore")
+
+            m = re.search(r"시가총액순위\s*</th>\s*<td[^>]*>(.*?)</td>", page_text, flags=re.DOTALL)
+            if m:
+                clean = re.sub(r"<[^>]+>", "", m.group(1))
+                clean = re.sub(r"\s+", " ", clean).strip()
+                if clean and re.search(r"\d", clean):
+                    return clean
+    except Exception as e:
+        print(f"국내 시총 순위 조회 오류({code}): {e}")
+
+    # 2차 예비: 모바일 시가총액 순위 API 캐시 조회
+    return _get_kr_mcap_fallback_map().get(code, "-")
 
 
 def fetch_us_market_cap_ranks():
@@ -1245,7 +1335,7 @@ def publish_to_github_pages(today, time_str, mode, html_doc):
 
 
 def render_theme_summary(items):
-    """개별 리포트 상단용 테마별 비중(종목 수 기준) 막대 차트 섹션 생성"""
+    """개별 리포트 상단용 테마별 비중(종목 수 기준) 막대 차트 섹션 생성 (클릭 필터링 지원)"""
     if not items:
         return ""
 
@@ -1261,11 +1351,12 @@ def render_theme_summary(items):
     for idx, (theme_name, cnt) in enumerate(sorted_themes):
         pct = cnt / total * 100.0
         color = THEME_BAR_COLORS[idx % len(THEME_BAR_COLORS)]
+        escaped_theme = html.escape(theme_name)
         cards.append(
             f"""
-            <div class="theme-item">
+            <div class="theme-item" data-theme="{escaped_theme}" role="button" tabindex="0" title="클릭하여 '{escaped_theme}' 종목만 보기">
               <div class="theme-row">
-                <span class="theme-name">{html.escape(theme_name)}</span>
+                <span class="theme-name">{escaped_theme}</span>
                 <span class="theme-stat">{cnt}개 ({pct:.1f}%)</span>
               </div>
               <div class="theme-bar-bg">
@@ -1277,7 +1368,10 @@ def render_theme_summary(items):
 
     return f"""
     <section class="theme-section">
-      <div class="theme-title">📊 테마별 비중 (종목 수 기준)</div>
+      <div class="theme-header">
+        <div class="theme-title">📊 테마별 비중 (종목 수 기준) <span class="theme-hint">· 클릭 시 해당 테마만 표시</span></div>
+        <button type="button" id="themeResetBtn" class="theme-reset-btn" style="display:none;">전체 보기</button>
+      </div>
       <div class="theme-grid">
         {''.join(cards)}
       </div>
@@ -1301,7 +1395,8 @@ def save_html_report(today, time_str, mode, items):
         rate = html.escape(str(item.get("rate", "")))
         trading_value = html.escape(str(item.get("trading_value", "-")))
         mcap_rank = html.escape(str(item.get("market_cap_rank", "-")))
-        theme = html.escape(str(item.get("theme", "")))
+        raw_theme = str(item.get("theme", "")).strip() or "기타"
+        theme = html.escape(raw_theme)
         catalyst = html.escape(str(item.get("catalyst", "")))
         news_title = html.escape(str(item.get("news_title", "관련 최신 기사 없음")))
         news_link = str(item.get("news_link", "")).strip()
@@ -1314,7 +1409,7 @@ def save_html_report(today, time_str, mode, items):
 
         rows_html.append(
             f"""
-            <tr>
+            <tr data-theme="{theme}">
                 <td class="num">{idx}</td>
                 <td class="name">{name}</td>
                 <td class="rate">{rate}</td>
@@ -1354,9 +1449,17 @@ def save_html_report(today, time_str, mode, items):
   h1 {{ font-size: 20px; margin: 0; color: #111; }}
   .meta {{ color: #666; font-size: 13px; margin-bottom: 16px; }}
   .theme-section {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }}
-  .theme-title {{ font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 14px; }}
-  .theme-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 20px; }}
-  .theme-item {{ display: flex; flex-direction: column; gap: 6px; }}
+  .theme-header {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }}
+  .theme-title {{ font-size: 15px; font-weight: 700; color: #1e293b; }}
+  .theme-hint {{ font-size: 12px; font-weight: 500; color: #64748b; }}
+  .theme-reset-btn {{ background: #1e293b; color: #fff; border: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }}
+  .theme-reset-btn:hover {{ background: #334155; }}
+  .theme-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }}
+  .theme-item {{ display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; transition: background 0.15s, border-color 0.15s, opacity 0.15s; user-select: none; }}
+  .theme-item:hover {{ background: #eef2ff; }}
+  .theme-item.active {{ background: #eff6ff; border-color: #2563eb; }}
+  .theme-item.dimmed {{ opacity: 0.42; }}
+  .theme-item.dimmed:hover {{ opacity: 0.8; }}
   .theme-row {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }}
   .theme-name {{ font-weight: 700; color: #0f172a; }}
   .theme-stat {{ font-size: 12.5px; color: #475569; white-space: nowrap; }}
@@ -1567,14 +1670,22 @@ def main():
     # 시총 순위 조회
     print(f"급등 종목 {len(targets)}개 시총 순위 조회 중...")
     rank_map = {}
+    norm_rank_map = {}
     if mode == "US":
         us_ranks = fetch_us_market_cap_ranks()
         for name, _, _, _, _, symbol, _ in targets:
-            r = us_ranks.get(symbol)
-            rank_map[name] = f"미국 {r}위" if r else "300위 밖"
+            if not us_ranks:
+                rank_str = "-"
+            else:
+                r = us_ranks.get(symbol)
+                rank_str = f"미국 {r}위" if r else "300위 밖"
+            rank_map[name] = rank_str
+            norm_rank_map[re.sub(r"\s+", "", name)] = rank_str
     else:
         for name, _, _, _, _, symbol, _ in targets:
-            rank_map[name] = fetch_kr_market_cap_rank(symbol)
+            rank_str = fetch_kr_market_cap_rank(symbol)
+            rank_map[name] = rank_str
+            norm_rank_map[re.sub(r"\s+", "", name)] = rank_str
 
     stock_info_list = []
     for name, _, _, rate_str, val_str, symbol, eng_name in targets:
@@ -1679,7 +1790,10 @@ def main():
 
     for item in items:
         item_name = str(item.get("name", "")).strip()
-        item["market_cap_rank"] = rank_map.get(item_name, "-")
+        rank_val = rank_map.get(item_name)
+        if not rank_val:
+            rank_val = norm_rank_map.get(re.sub(r"\s+", "", item_name), "-")
+        item["market_cap_rank"] = rank_val
 
     items.sort(key=lambda x: val_map.get(str(x.get("name", "")).strip(), -1), reverse=True)
 
