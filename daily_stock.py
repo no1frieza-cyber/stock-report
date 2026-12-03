@@ -57,6 +57,11 @@ US_EXCLUDED_KEYWORDS = (
     "LEVERAGED", "레버리지", "인버스",
 )
 
+THEME_BAR_COLORS = [
+    "#2563eb", "#059669", "#7c3aed", "#ea580c",
+    "#0891b2", "#db2777", "#d97706", "#4f46e5",
+]
+
 SORT_SCRIPT = r"""
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -97,6 +102,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return isNaN(num) ? -1 : num;
   }
 
+  function parseRank(text) {
+    if (!text || text === "-" || text.includes("밖")) return Infinity;
+    const m = text.replace(/,/g, "").match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : Infinity;
+  }
+
   function parseValue(cellText, type) {
     const text = cellText.trim();
     if (type === "number") {
@@ -105,6 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (type === "krw") return parseKrw(text);
     if (type === "usd") return parseUsd(text);
+    if (type === "rank") return parseRank(text);
     return text;
   }
 
@@ -405,6 +417,60 @@ def format_usd(val_usd):
     if val_usd >= 1_000:
         return f"${val_usd / 1_000:,.1f}K"
     return f"${round(val_usd):,}"
+
+
+def fetch_kr_market_cap_rank(code):
+    """네이버 증권 종목별 API에서 국내 시총 순위(예: 코스피 12위 / 코스닥 45위) 조회"""
+    if not code:
+        return "-"
+    url = f"https://m.stock.naver.com/api/stock/{code}/integration"
+    try:
+        res = requests.get(url, headers=HEADERS, timeout=8)
+        if res.status_code == 200:
+            for info in res.json().get("totalInfos", []):
+                if info.get("code") == "marketValueRank" or info.get("key") == "시총순위":
+                    val = str(info.get("value", "")).strip()
+                    if val:
+                        return val
+    except Exception:
+        pass
+    return "-"
+
+
+def fetch_us_market_cap_ranks():
+    """네이버 미국 증시 시총 상위 API에서 ETF 제외 순수 개별 종목 기준 시총 순위(1~300위) 조회"""
+    ranks = {}
+    rank_num = 0
+    seen = set()
+
+    for page in (1, 2, 3, 4):
+        url = f"https://api.stock.naver.com/stock/nation/USA/marketValue?page={page}&pageSize=100"
+        try:
+            res = requests.get(url, headers=HEADERS, timeout=10)
+            if res.status_code != 200:
+                break
+            rows = res.json().get("stocks", [])
+            if not rows:
+                break
+            for item in rows:
+                symbol = str(item.get("symbolCode") or item.get("reutersCode", "").split(".")[0]).strip()
+                kor_name = str(item.get("stockName", "")).strip()
+                eng_name = str(item.get("stockNameEng", "")).strip()
+                if not symbol or symbol in seen:
+                    continue
+                end_type = str(item.get("stockEndType", "")).lower()
+                is_etf_etn = (end_type in ("etf", "etn")) or (end_type != "" and end_type != "stock")
+                if is_excluded_us_stock(symbol, kor_name, eng_name, is_etf_etn):
+                    continue
+                seen.add(symbol)
+                rank_num += 1
+                ranks[symbol] = rank_num
+                if rank_num >= 300:
+                    return ranks
+        except Exception as e:
+            print(f"미국 시총 순위 조회 오류(p{page}): {e}")
+            break
+    return ranks
 
 
 def _extract_naver_indicator(data, prefix="", suffix=""):
@@ -1178,6 +1244,47 @@ def publish_to_github_pages(today, time_str, mode, html_doc):
     return report_url, tab_home_url
 
 
+def render_theme_summary(items):
+    """개별 리포트 상단용 테마별 비중(종목 수 기준) 막대 차트 섹션 생성"""
+    if not items:
+        return ""
+
+    counts = defaultdict(int)
+    for item in items:
+        t = str(item.get("theme", "")).strip() or "기타"
+        counts[t] += 1
+
+    total = len(items)
+    sorted_themes = sorted(counts.items(), key=lambda x: (-x[1], x[0]))
+
+    cards = []
+    for idx, (theme_name, cnt) in enumerate(sorted_themes):
+        pct = cnt / total * 100.0
+        color = THEME_BAR_COLORS[idx % len(THEME_BAR_COLORS)]
+        cards.append(
+            f"""
+            <div class="theme-item">
+              <div class="theme-row">
+                <span class="theme-name">{html.escape(theme_name)}</span>
+                <span class="theme-stat">{cnt}개 ({pct:.1f}%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: {pct:.1f}%; background: {color};"></div>
+              </div>
+            </div>
+            """
+        )
+
+    return f"""
+    <section class="theme-section">
+      <div class="theme-title">📊 테마별 비중 (종목 수 기준)</div>
+      <div class="theme-grid">
+        {''.join(cards)}
+      </div>
+    </section>
+    """
+
+
 def save_html_report(today, time_str, mode, items):
     os.makedirs(SAVE_DIR, exist_ok=True)
     file_path = os.path.join(SAVE_DIR, f"{today}_{time_str}_{mode}_급등주.html")
@@ -1193,6 +1300,7 @@ def save_html_report(today, time_str, mode, items):
         name = html.escape(str(item.get("name", "")))
         rate = html.escape(str(item.get("rate", "")))
         trading_value = html.escape(str(item.get("trading_value", "-")))
+        mcap_rank = html.escape(str(item.get("market_cap_rank", "-")))
         theme = html.escape(str(item.get("theme", "")))
         catalyst = html.escape(str(item.get("catalyst", "")))
         news_title = html.escape(str(item.get("news_title", "관련 최신 기사 없음")))
@@ -1211,6 +1319,7 @@ def save_html_report(today, time_str, mode, items):
                 <td class="name">{name}</td>
                 <td class="rate">{rate}</td>
                 <td class="value">{trading_value}</td>
+                <td class="rank">{mcap_rank}</td>
                 <td>{theme}</td>
                 <td>{catalyst}</td>
                 <td class="news">{news_cell}</td>
@@ -1220,6 +1329,7 @@ def save_html_report(today, time_str, mode, items):
 
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
     tbody_html = "".join(rows_html)
+    theme_summary_html = render_theme_summary(items)
     home_url = get_home_url()
     home_href = f"{home_url}#us" if (home_url and is_us) else home_url
     home_btn_html = (
@@ -1235,6 +1345,7 @@ def save_html_report(today, time_str, mode, items):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{formatted_date} {formatted_time} {market_title} 거래대금 상위 100위 급등주 ({mode}, 10%↑)</title>
 <style>
+  * {{ box-sizing: border-box; }}
   body {{ font-family: 'Malgun Gothic', -apple-system, sans-serif; background: #f5f7fa; color: #222; margin: 0; padding: 16px; }}
   .container {{ max-width: 1280px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }}
   .top-bar {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }}
@@ -1242,6 +1353,15 @@ def save_html_report(today, time_str, mode, items):
   .home-link:hover {{ background: #dbeafe; }}
   h1 {{ font-size: 20px; margin: 0; color: #111; }}
   .meta {{ color: #666; font-size: 13px; margin-bottom: 16px; }}
+  .theme-section {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }}
+  .theme-title {{ font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 14px; }}
+  .theme-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 20px; }}
+  .theme-item {{ display: flex; flex-direction: column; gap: 6px; }}
+  .theme-row {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }}
+  .theme-name {{ font-weight: 700; color: #0f172a; }}
+  .theme-stat {{ font-size: 12.5px; color: #475569; white-space: nowrap; }}
+  .theme-bar-bg {{ width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }}
+  .theme-bar-fill {{ height: 100%; border-radius: 999px; min-width: 6px; }}
   .table-wrap {{ overflow-x: auto; -webkit-overflow-scrolling: touch; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 14px; }}
   th, td {{ padding: 11px 12px; border-bottom: 1px solid #e5e8eb; text-align: left; vertical-align: top; line-height: 1.5; }}
@@ -1256,6 +1376,7 @@ def save_html_report(today, time_str, mode, items):
   .name {{ font-weight: 700; white-space: nowrap; }}
   .rate {{ color: #d92b2b; font-weight: 700; white-space: nowrap; }}
   .value {{ color: #0f172a; font-weight: 600; white-space: nowrap; }}
+  .rank {{ color: #334155; font-weight: 600; white-space: nowrap; }}
   .news a {{ color: #1d4ed8; text-decoration: none; }}
   .news a:hover {{ text-decoration: underline; }}
 </style>
@@ -1267,6 +1388,7 @@ def save_html_report(today, time_str, mode, items):
       {home_btn_html}
     </div>
     <div class="meta">기준 시장: {mode} (개별 종목 100위 기준) · 기본 정렬: 거래대금순 · 총 {len(items)}개 종목 · 생성 시각: {now_str} · 열 제목을 누르면 정렬됩니다.</div>
+    {theme_summary_html}
     <div class="table-wrap">
       <table id="stockTable">
         <thead>
@@ -1275,6 +1397,7 @@ def save_html_report(today, time_str, mode, items):
             <th class="sortable" data-type="text">종목명</th>
             <th class="sortable" data-type="number">{mode} 상승률</th>
             <th class="sortable desc" data-type="{val_sort_type}" data-dir="desc">{mode} 거래대금</th>
+            <th class="sortable" data-type="rank">시총 순위</th>
             <th class="sortable" data-type="text">테마</th>
             <th>주요 호재</th>
             <th>연관 최신 기사</th>
@@ -1311,13 +1434,15 @@ def format_telegram_text(today, time_str, mode, items, report_url=None, home_url
         name = item.get("name", "")
         rate = item.get("rate", "")
         trading_value = item.get("trading_value", "-")
+        mcap_rank = item.get("market_cap_rank", "-")
         theme = item.get("theme", "")
         catalyst = item.get("catalyst", "")
         news_title = item.get("news_title", "관련 최신 기사 없음")
         news_link = item.get("news_link", "")
 
+        rank_part = f" | 시총 {mcap_rank}" if mcap_rank and mcap_rank != "-" else ""
         block = [
-            f"{idx}. {name} ({rate} | {mode} 거래대금 {trading_value})",
+            f"{idx}. {name} ({rate} | {mode} 거래대금 {trading_value}{rank_part})",
             f"- 테마: {theme}",
             f"- 호재: {catalyst}",
             f"- 기사: {news_title}",
@@ -1439,6 +1564,18 @@ def main():
         print("조건 해당 종목 없음 (지표 갱신 및 안내 메시지 전송 완료)")
         return
 
+    # 시총 순위 조회
+    print(f"급등 종목 {len(targets)}개 시총 순위 조회 중...")
+    rank_map = {}
+    if mode == "US":
+        us_ranks = fetch_us_market_cap_ranks()
+        for name, _, _, _, _, symbol, _ in targets:
+            r = us_ranks.get(symbol)
+            rank_map[name] = f"미국 {r}위" if r else "300위 밖"
+    else:
+        for name, _, _, _, _, symbol, _ in targets:
+            rank_map[name] = fetch_kr_market_cap_rank(symbol)
+
     stock_info_list = []
     for name, _, _, rate_str, val_str, symbol, eng_name in targets:
         if mode == "US":
@@ -1457,6 +1594,7 @@ def main():
 아래는 {today} 미국 증시(US) 순수 개별 종목 거래대금 상위 100위 중 10% 이상 상승한 종목(ETF/ETN 제외)과 구글 뉴스 최신 영문 기사 목록입니다.
 각 종목의 정보를 아래 JSON 배열 형식으로만 반환해 주세요.
 - name, rate, trading_value는 입력 데이터의 문자열을 토씨 하나 바꾸지 말고 그대로 유지하고, 입력된 순서를 그대로 유지하세요.
+- theme는 비슷한 성격의 종목끼리 가급적 동일한 핵심 테마명(예: 빅테크 AI·SW, 반도체·소부장, 바이오·의료기기, 전력·에너지 등)으로 통일해 간결하게 작성하세요.
 - theme, catalyst, news_title은 한국어로 자연스럽게 요약·번역해 작성하되, 문자열 내부에 큰따옴표(") 대신 작은따옴표(')를 사용하세요. (news_link는 원문 URL 그대로 유지)
 
 [JSON 형식]
@@ -1480,6 +1618,7 @@ def main():
 아래는 {today} 한국 증시({mode}) 순수 개별 종목 거래대금 상위 100위 중 10% 이상 상승한 종목(ETF/ETN/인버스/곱버스 제외)과 구글 뉴스 최신 기사 목록입니다.
 각 종목의 정보를 아래 JSON 배열 형식으로만 반환해 주세요.
 - name, rate, trading_value는 입력 데이터의 문자열을 토씨 하나 바꾸지 말고 그대로 유지하고, 입력된 순서를 그대로 유지하세요.
+- theme는 비슷한 성격의 종목끼리 가급적 동일한 핵심 테마명(예: 반도체·소부장, 바이오·의료기기, 전력·전선, 화장품·소비재, 우주항공·방산 등)으로 통일해 간결하게 작성하세요.
 - theme, catalyst, news_title 문자열 내부에는 큰따옴표(") 대신 작은따옴표(')를 사용하세요.
 
 [JSON 형식]
@@ -1537,6 +1676,10 @@ def main():
     if items is None:
         send_telegram(f"[{today}] 모든 Gemini 모델 요청에 실패했습니다.\n오류: {last_error}")
         raise last_error
+
+    for item in items:
+        item_name = str(item.get("name", "")).strip()
+        item["market_cap_rank"] = rank_map.get(item_name, "-")
 
     items.sort(key=lambda x: val_map.get(str(x.get("name", "")).strip(), -1), reverse=True)
 
