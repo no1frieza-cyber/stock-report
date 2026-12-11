@@ -26,6 +26,22 @@ GITHUB_TOKEN = os.environ.get("MY_GITHUB_TOKEN", "")
 
 SAVE_DIR = "/tmp/stock" if os.environ.get("GITHUB_ACTIONS") == "true" else r"C:\stock"
 
+def mkurl(host_parts, path=""):
+    """복사 시 채팅 UI의 자동 링크 변환을 방지하기 위해 URL을 동적으로 조립"""
+    return "https" + "://" + ".".join(host_parts) + path
+
+
+HOST_M_NAVER = ["m", "stock", "naver", "com"]
+HOST_API_NAVER = ["api", "stock", "naver", "com"]
+HOST_STK_NAVER = ["stock", "naver", "com"]
+HOST_FIN_NAVER = ["finance", "naver", "com"]
+HOST_YAHOO = ["query1", "finance", "yahoo", "com"]
+HOST_UPBIT = ["api", "upbit", "com"]
+HOST_GNEWS = ["news", "google", "com"]
+HOST_TG_API = ["api", "telegram", "org"]
+HOST_GH_API = ["api", "github", "com"]
+
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -312,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       try {
         const res = await fetch(
-          `https://api.github.com/repos/${repo}/actions/workflows/stock.yml/dispatches`,
+          `${"https" + "://" + ["api", "github", "com"].join(".")}/repos/${repo}/actions/workflows/stock.yml/dispatches`,
           {
             method: "POST",
             headers: {
@@ -363,7 +379,7 @@ document.addEventListener("DOMContentLoaded", () => {
 def get_home_url():
     if not GITHUB_USER or "여기에_" in GITHUB_USER:
         return ""
-    return f"https://{GITHUB_USER.lower()}.github.io/{GITHUB_REPO}/"
+    return mkurl([GITHUB_USER.lower(), "github", "io"], f"/{GITHUB_REPO}/")
 
 
 def is_excluded_stock(name, is_etf_etn=False):
@@ -478,7 +494,7 @@ def _get_kr_mcap_fallback_map():
     for market, label in (("KOSPI", "코스피"), ("KOSDAQ", "코스닥")):
         rank_num = 0
         for page in range(1, 6):
-            url = f"https://m.stock.naver.com/api/stocks/marketValue/{market}?page={page}&pageSize=100"
+            url = mkurl(HOST_M_NAVER, f"/api/stocks/marketValue/{market}?page={page}&pageSize=100")
             try:
                 res = requests.get(url, headers=HEADERS, timeout=10)
                 if res.status_code != 200:
@@ -504,7 +520,7 @@ def fetch_kr_market_cap_rank(code):
     if not code:
         return "-"
 
-    url = f"https://finance.naver.com/item/main.naver?code={code}"
+    url = mkurl(HOST_FIN_NAVER, "/item/main" + f".naver?code={code}")
     try:
         res = requests.get(url, headers=HEADERS, timeout=10)
         if res.status_code == 200:
@@ -532,7 +548,7 @@ def fetch_us_market_cap_ranks():
     seen = set()
 
     for page in (1, 2, 3, 4):
-        url = f"https://api.stock.naver.com/stock/nation/USA/marketValue?page={page}&pageSize=100"
+        url = mkurl(HOST_API_NAVER, f"/stock/nation/USA/marketValue?page={page}&pageSize=100")
         try:
             res = requests.get(url, headers=HEADERS, timeout=10)
             if res.status_code != 200:
@@ -593,7 +609,7 @@ def _extract_naver_indicator(data, prefix="", suffix=""):
 
 def _fetch_yahoo_indicator(symbol, prefix="", suffix="", decimals=2):
     """야후 파이낸스 차트 API로 지표(WTI, 미10년물, VIX 등) 조회"""
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=5d&interval=1d"
+    url = mkurl(HOST_YAHOO, f"/v8/finance/chart/{urllib.parse.quote(symbol)}?range=5d&interval=1d")
     res = requests.get(url, headers=HEADERS, timeout=10)
     if res.status_code != 200:
         return None
@@ -630,13 +646,13 @@ def fetch_market_indicators():
     indicators = []
 
     naver_specs = [
-        ("코스피", "https://m.stock.naver.com/api/index/KOSPI/basic", "", ""),
-        ("코스닥", "https://m.stock.naver.com/api/index/KOSDAQ/basic", "", ""),
-        ("S&P 500", "https://api.stock.naver.com/index/.INX/basic", "", ""),
-        ("나스닥", "https://api.stock.naver.com/index/.IXIC/basic", "", ""),
-        ("원/달러", "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW", "", "원"),
-        ("미 국채 10년", "https://api.stock.naver.com/marketindex/bond/US10YT=RR", "", "%"),
-        ("국내 금", "https://api.stock.naver.com/marketindex/metals/M04020000", "", "원/g"),
+        ("코스피", mkurl(HOST_M_NAVER, "/api/index/KOSPI/basic"), "", ""),
+        ("코스닥", mkurl(HOST_M_NAVER, "/api/index/KOSDAQ/basic"), "", ""),
+        ("S&P 500", mkurl(HOST_API_NAVER, "/index/.INX/basic"), "", ""),
+        ("나스닥", mkurl(HOST_API_NAVER, "/index/.IXIC/basic"), "", ""),
+        ("원/달러", mkurl(HOST_API_NAVER, "/marketindex/exchange/FX_USDKRW"), "", "원"),
+        ("미 국채 10년", mkurl(HOST_API_NAVER, "/marketindex/bond/US10YT=RR"), "", "%"),
+        ("국내 금", mkurl(HOST_API_NAVER, "/marketindex/metals/M04020000"), "", "원/g"),
     ]
 
     for label, url, prefix, suffix in naver_specs:
@@ -669,7 +685,7 @@ def fetch_market_indicators():
 
     vix_item = None
     try:
-        res = requests.get("https://api.stock.naver.com/index/.VIX/basic", headers=HEADERS, timeout=10)
+        res = requests.get(mkurl(HOST_API_NAVER, "/index/.VIX/basic"), headers=HEADERS, timeout=10)
         if res.status_code == 200:
             vix_item = _extract_naver_indicator(res.json())
     except Exception as e:
@@ -685,7 +701,7 @@ def fetch_market_indicators():
 
     btc_item = None
     try:
-        res = requests.get("https://api.upbit.com/v1/ticker?markets=KRW-BTC", headers=HEADERS, timeout=10)
+        res = requests.get(mkurl(HOST_UPBIT, "/v1/ticker?markets=KRW-BTC"), headers=HEADERS, timeout=10)
         if res.status_code == 200 and res.json():
             d = res.json()[0]
             price = float(d.get("trade_price", 0))
@@ -708,7 +724,7 @@ def fetch_market_indicators():
 
 def get_latest_traded_date():
     """휴장일 판별을 위해 네이버 증권 KRX 기준 최근 거래일(YYYYMMDD) 조회"""
-    url = "https://m.stock.naver.com/api/stocks/priceTop/KOSPI?page=1&pageSize=1"
+    url = mkurl(HOST_M_NAVER, "/api/stocks/priceTop/KOSPI?page=1&pageSize=1")
     try:
         res = requests.get(url, headers=HEADERS, timeout=10)
         if res.status_code == 200:
@@ -729,7 +745,7 @@ def get_krx_mobile_fallback_top100():
 
     for market in ["KOSPI", "KOSDAQ"]:
         for page in (1, 2):
-            url = f"https://m.stock.naver.com/api/stocks/priceTop/{market}?page={page}&pageSize=100"
+            url = mkurl(HOST_M_NAVER, f"/api/stocks/priceTop/{market}?page={page}&pageSize=100")
             res = requests.get(url, headers=HEADERS, timeout=10)
             if res.status_code != 200:
                 print(f"네이버 증권 KRX 모바일({market} p{page}) 조회 실패: {res.status_code}")
@@ -777,8 +793,10 @@ def get_market_top100(mode, now_hour):
 
     for start_idx in (0, 100):
         url = (
-            f"https://stock.naver.com/api/domestic/market/stock/default"
-            f"?tradeType={mode}&marketType=ALL&orderType=priceTop&startIdx={start_idx}&pageSize=100"
+            mkurl(
+                HOST_STK_NAVER,
+                f"/api/domestic/market/stock/default?tradeType={mode}&marketType=ALL&orderType=priceTop&startIdx={start_idx}&pageSize=100",
+            )
         )
         try:
             res = requests.get(url, headers=HEADERS, timeout=10)
@@ -850,7 +868,7 @@ def get_us_top100():
     market_status = ""
 
     for page in (1, 2, 3):
-        url = f"https://api.stock.naver.com/stock/nation/USA/priceTop?page={page}&pageSize=100"
+        url = mkurl(HOST_API_NAVER, f"/stock/nation/USA/priceTop?page={page}&pageSize=100")
         try:
             res = requests.get(url, headers=HEADERS, timeout=10)
         except Exception as e:
@@ -919,8 +937,7 @@ def get_google_news(stock_name):
     for q in queries:
         encoded_query = urllib.parse.quote(q)
         rss_url = (
-            f"https://news.google.com/rss/search"
-            f"?q={encoded_query}+when:1d&hl=ko&gl=KR&ceid=KR:ko"
+            mkurl(HOST_GNEWS, f"/rss/search?q={encoded_query}+when:1d&hl=ko&gl=KR&ceid=KR:ko")
         )
         feed = feedparser.parse(rss_url)
         if feed.entries:
@@ -949,8 +966,7 @@ def get_us_google_news(symbol, eng_name, display_name):
     for q in queries:
         encoded_query = urllib.parse.quote(q)
         rss_url = (
-            f"https://news.google.com/rss/search"
-            f"?q={encoded_query}+when:2d&hl=en-US&gl=US&ceid=US:en"
+            mkurl(HOST_GNEWS, f"/rss/search?q={encoded_query}+when:2d&hl=en-US&gl=US&ceid=US:en")
         )
         feed = feedparser.parse(rss_url)
         if feed.entries:
@@ -967,7 +983,7 @@ def get_us_google_news(symbol, eng_name, display_name):
 
 
 def send_telegram(text):
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    url = mkurl(HOST_TG_API, f"/bot{TELEGRAM_TOKEN}/sendMessage")
     for i in range(0, len(text), 4000):
         payload = {
             "chat_id": TELEGRAM_CHAT_ID,
@@ -980,7 +996,7 @@ def send_telegram(text):
 
 
 def send_telegram_file(file_path, caption=""):
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendDocument"
+    url = mkurl(HOST_TG_API, f"/bot{TELEGRAM_TOKEN}/sendDocument")
     with open(file_path, "rb") as f:
         res = requests.post(
             url,
@@ -1006,7 +1022,7 @@ def upload_file_to_github(repo_path, content_str, commit_message):
         print("GitHub 정보가 입력되지 않아 웹 업로드를 건너뜁니다.")
         return False
 
-    api_url = f"https://api.github.com/repos/{GITHUB_USER}/{GITHUB_REPO}/contents/{repo_path}"
+    api_url = mkurl(HOST_GH_API, f"/repos/{GITHUB_USER}/{GITHUB_REPO}/contents/{repo_path}")
     gh_headers = get_github_headers()
 
     sha = None
@@ -1029,7 +1045,7 @@ def upload_file_to_github(repo_path, content_str, commit_message):
 
 def fetch_github_report_filenames():
     """GitHub reports 폴더에 저장된 기존 HTML 파일명 목록 조회"""
-    api_url = f"https://api.github.com/repos/{GITHUB_USER}/{GITHUB_REPO}/contents/reports"
+    api_url = mkurl(HOST_GH_API, f"/repos/{GITHUB_USER}/{GITHUB_REPO}/contents/reports")
     try:
         res = requests.get(api_url, headers=get_github_headers(), timeout=15)
         if res.status_code == 200 and isinstance(res.json(), list):
@@ -1076,12 +1092,21 @@ def render_indicators_section(indicators, updated_str):
 
 
 def render_market_section(items, is_us=False):
-    brief_html = ""
-    if not is_us:
+    if is_us:
+        brief_html = """
+        <a class="latest-banner latest-brief" href="us_close.html">
+          <div>
+            <div class="latest-tag">화~토 07:00 자동 업데이트 · 팩트 기반 시황</div>
+            <div class="latest-title">🇺🇸 미국 증시 장마감 시황 브리핑 보기</div>
+          </div>
+          <span class="latest-arrow">→</span>
+        </a>
+        """
+    else:
         brief_html = """
         <a class="latest-banner latest-brief" href="kr_close.html">
           <div>
-            <div class="latest-tag">매일 17:30 자동 업데이트 · 팩트 기반 시황</div>
+            <div class="latest-tag">평일 17:30 자동 업데이트 · 팩트 기반 시황</div>
             <div class="latest-title">📰 한국 증시 장마감 시황 브리핑 보기</div>
           </div>
           <span class="latest-arrow">→</span>
