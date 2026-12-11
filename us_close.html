@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>미국 증시 장마감 시황 브리핑 · 12/11 (12/10 현지)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent-text: #991B1B;
+      --accent-2-text: #1E40AF;
+      --band-bg: #0F172A;
+      --band-ink: #FFFFFF;
+      --band-mute: #CBD5E1;
+      --band-gold: #FDE047;
+      --pad-x: clamp(24px, 10.4vw, 112px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--paper); color: var(--ink);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: break-word;
+    }
+    body { margin: 0; padding: 0 var(--pad-x) 92px; background: var(--paper); color: var(--ink); }
+    main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+    .col-full { grid-column: 1 / -1; }
+    .sec-s { margin-top: 64px; }
+    .hero-band {
+      grid-column: 1 / -1; margin-inline: calc(-1 * var(--pad-x));
+      padding: 40px var(--pad-x) 44px; background: var(--band-bg); color: var(--band-ink);
+    }
+    .hero-nav { margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .home-back {
+      display: inline-block; font-size: 13px; font-weight: 700; color: #0F172A;
+      background: #FDE047; padding: 6px 14px; border-radius: 6px; text-decoration: none;
+    }
+    .home-back:hover { filter: brightness(0.95); }
+    .updated-meta { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--band-mute); }
+    .hero-top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.22); padding-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 46px); font-weight: 900; line-height: 1.15; letter-spacing: -0.025em; }
+    h1 .hl-gold { color: var(--band-gold); }
+    .hero-date { font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace; font-size: 16px; font-weight: 600; color: var(--band-gold); white-space: nowrap; }
+    .tone-badge {
+      display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; background: rgba(253, 224, 71, 0.18); color: var(--band-gold);
+      border: 1px solid rgba(253, 224, 71, 0.45); vertical-align: middle;
+    }
+    .deck { margin: 18px 0 0; max-width: 68ch; font-size: 16px; line-height: 1.65; color: var(--band-mute); }
+    h2 {
+      margin: 0 0 20px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; line-height: 1.25;
+      letter-spacing: -0.02em; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink);
+    }
+    h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+    .two-col { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 36px; row-gap: 36px; align-items: start; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .narrative-list { list-style: none; margin: 0; padding: 0; counter-reset: nar; }
+    .narrative-list li {
+      counter-increment: nar; position: relative; padding: 14px 0 14px 34px;
+      border-bottom: 1px solid var(--hair); font-size: 15px; font-weight: 500; color: var(--ink);
+    }
+    .narrative-list li::before {
+      content: "0" counter(nar); position: absolute; left: 0; top: 14px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; color: var(--accent-2-text);
+    }
+    .narrative-list li:last-child { border-bottom: none; }
+    .up { color: var(--accent-text); font-weight: 700; }
+    .down { color: var(--accent-2-text); font-weight: 700; }
+    .flat { color: var(--mute); }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .indices-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }
+    .index-item { padding-top: 16px; border-top: 1px solid var(--hair); }
+    .index-name { font-size: 14px; font-weight: 700; color: var(--mute); margin-bottom: 6px; }
+    .index-val { font-family: 'IBM Plex Mono', monospace; font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; line-height: 1.1; white-space: nowrap; }
+    .index-chg { margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; white-space: nowrap; }
+    .index-pts { font-size: 14px; font-weight: 400; color: var(--mute); margin-left: 6px; }
+    .bar-row { margin-bottom: 14px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+    .bar-track { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #0F172A; border-radius: 999px; }
+    .bar-fill.mega { background: #1D4ED8; }
+    .mega-box { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--hair); }
+    .mega-desc { margin: 6px 0 0; font-size: 14px; color: var(--ink2); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    thead th { font-size: 13px; font-weight: 700; color: var(--mute); text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+    thead th:nth-child(4), thead th:nth-child(5) { text-align: right; }
+    tbody td { padding: 13px 12px; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+    tbody td:nth-child(4), tbody td:nth-child(5) { text-align: right; white-space: nowrap; }
+    .stock-cell { font-weight: 700; color: var(--ink); }
+    .ticker { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--mute); margin-left: 6px; }
+    .theme-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: #F1F5F9; color: #0F172A; font-size: 13px; font-weight: 700; white-space: nowrap;
+    }
+    .limit-list { list-style: none; margin: 0; padding: 0; counter-reset: limit-cnt; }
+    .limit-list li { counter-increment: limit-cnt; position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 11px 0 11px 26px; border-bottom: 1px solid var(--hair); font-size: 15px; }
+    .limit-list li::before { content: counter(limit-cnt); position: absolute; left: 0; top: 11px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); }
+    .limit-name { font-weight: 700; color: var(--ink); }
+    .limit-mkt { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 6px; }
+    .limit-pct { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .table-note { margin: 10px 0 0; font-size: 13px; color: var(--mute); }
+    .opinion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }
+    .opinion-item { padding-top: 14px; border-top: 1px solid var(--hair); }
+    .opinion-item p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink2); }
+    .sources-list { margin: 0; padding-left: 20px; font-size: 14px; color: var(--ink2); }
+    .sources-list li { margin-bottom: 6px; }
+    .sources-list a { color: var(--accent-2-text); text-decoration: underline; text-underline-offset: 2px; }
+    .disclaimer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--mute); }
+    @media screen and (max-width: 860px) {
+      .span-7, .span-5, .span-6 { grid-column: 1 / -1; }
+      .indices-strip, .opinion-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero-band">
+      <div class="hero-nav">
+        <a class="home-back" href="index.html#us">← 메인 대시보드</a>
+        <span class="updated-meta">자동 업데이트: 2026-12-11 15:55 KST</span>
+      </div>
+      <div class="hero-top">
+        <h1>미국 증시 <span class="hl-gold">장마감</span> 시황 브리핑</h1>
+        <div class="hero-date">12/11 (12/10 현지)<span class="tone-badge">급락 마감</span></div>
+      </div>
+      <p class="deck">미국 뉴욕증시는 AI 데이터센터 공사 중단과 추가 긴축 우려, 물가 부담이 겹치며 3대 지수가 3% 안팎으로 급락 마감했습니다.</p>
+    </header>
+
+    <section class="col-full sec-s">
+      <h2>주요 지수 마감 현황</h2>
+      <div class="indices-strip">
+            <div class="index-item">
+              <div class="index-name">다우 (DOW)</div>
+              <div class="index-val">49,148.59</div>
+              <div class="index-chg down">-3.13% ▼ <span class="index-pts">(-1,586.58p)</span></div>
+            </div>
+            
+            <div class="index-item">
+              <div class="index-name">S&amp;P 500</div>
+              <div class="index-val">7,046.57</div>
+              <div class="index-chg down">-2.91% ▼ <span class="index-pts">(-211.50p)</span></div>
+            </div>
+            
+            <div class="index-item">
+              <div class="index-name">나스닥 (NASDAQ)</div>
+              <div class="index-val">23,334.34</div>
+              <div class="index-chg down">-3.03% ▼ <span class="index-pts">(-729.04p)</span></div>
+            </div>
+            </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <div class="two-col">
+        <div class="span-7">
+          <h2>오늘 시장을 움직인 내러티브 Top 3</h2>
+          <ol class="narrative-list"><li>AI 데이터센터 공사 중단 소식과 AI 자금조달 우려가 기술주 전반의 급락을 촉발했습니다.</li><li>추가 긴축 우려와 물가 부담이 작용하면서 뉴욕증시 3대 지수가 모두 3% 넘게 추락했습니다.</li><li>엔비디아와 마이크론 등 주요 반도체 및 기술주들이 매물 출회로 큰 폭의 약세를 기록했습니다.</li></ol>
+        </div>
+        <div class="span-5">
+          <h2>거래소 비중 &amp; 메가캡 집중도</h2>
+          <div class="bar-row">
+            <div class="bar-head"><span>NASDAQ</span><span class="mono">66.1%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:66.1%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>NYSE</span><span class="mono">33.9%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:33.9%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>AMEX</span><span class="mono">0.0%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:0.0%"></div></div>
+          </div>
+          <div class="mega-box">
+            <div class="bar-head"><span>메가캡 그룹 거래대금 비중</span><span class="mono">36.8%</span></div>
+            <div class="bar-track"><div class="bar-fill mega" style="width:36.8%"></div></div>
+            <p class="mega-desc">해석: <strong>메가캡 쏠림 높음 (초대형주 집중)</strong> (상위 100개 개별주 거래대금 기준)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <h2>상위 거래대금 Top 5 (핵심 테마)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>종목명 (티커)</th><th>핵심 테마</th><th>거래대금</th><th>등락률</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">1</td>
+              <td class="stock-cell">마이크론 테크놀로지 <span class="ticker">MU</span></td>
+              <td><span class="theme-pill">메모리/HBM</span></td>
+              <td class="mono">$34.54B</td>
+              <td class="mono down">-3.97%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono">2</td>
+              <td class="stock-cell">엔비디아 <span class="ticker">NVDA</span></td>
+              <td><span class="theme-pill">AI 반도체</span></td>
+              <td class="mono">$34.38B</td>
+              <td class="mono down">-5.46%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono">3</td>
+              <td class="stock-cell">브로드컴 <span class="ticker">AVGO</span></td>
+              <td><span class="theme-pill">네트워크/반도체</span></td>
+              <td class="mono">$18.73B</td>
+              <td class="mono up">+1.99%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono">4</td>
+              <td class="stock-cell">애플 <span class="ticker">AAPL</span></td>
+              <td><span class="theme-pill">빅테크</span></td>
+              <td class="mono">$13.85B</td>
+              <td class="mono down">-3.08%</td>
+            </tr>
+            
+            <tr>
+              <td class="mono">5</td>
+              <td class="stock-cell">스페이스X <span class="ticker">SPCX</span></td>
+              <td><span class="theme-pill">우주항공</span></td>
+              <td class="mono">$13.18B</td>
+              <td class="mono up">+0.90%</td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+      <p class="table-note">ETF·ETN 제외, 네이버 해외주식 당일 정규장 마감 거래대금 상위 기준</p>
+    </section>
+
+    <section class="col-full sec-s">
+      <div class="two-col">
+        <div class="span-6">
+          <h2>주요 상승 종목 Top 5</h2>
+          <ol class="limit-list">
+            <li>
+              <span class="limit-name">오토존<span class="limit-mkt">AZO</span></span>
+              <span class="limit-pct up">+2.65%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">브로드컴<span class="limit-mkt">AVGO</span></span>
+              <span class="limit-pct up">+1.99%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">스페이스X<span class="limit-mkt">SPCX</span></span>
+              <span class="limit-pct up">+0.90%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">모덱서스 솔루션스<span class="limit-mkt">MOD</span></span>
+              <span class="limit-pct up">+0.80%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">AT&amp;T<span class="limit-mkt">T</span></span>
+              <span class="limit-pct up">+0.63%</span>
+            </li>
+            </ol>
+        </div>
+        <div class="span-6">
+          <h2>주요 하락 종목 Top 5</h2>
+          <ol class="limit-list">
+            <li>
+              <span class="limit-name">시에나<span class="limit-mkt">CIEN</span></span>
+              <span class="limit-pct down">-11.61%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">네비우스 그룹<span class="limit-mkt">NBIS</span></span>
+              <span class="limit-pct down">-9.87%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">어플라이드 머티어리얼즈<span class="limit-mkt">AMAT</span></span>
+              <span class="limit-pct down">-8.92%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">샌디스크<span class="limit-mkt">SNDK</span></span>
+              <span class="limit-pct down">-8.55%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">스트래티지<span class="limit-mkt">MSTR</span></span>
+              <span class="limit-pct down">-8.23%</span>
+            </li>
+            </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <h2>사실 기반 시황 의견 &amp; 체크포인트</h2>
+      <div class="opinion-grid">
+        <div class="opinion-item">
+          <h3>지수·섹터 흐름 해석</h3>
+          <p>다우 지수가 3.13%, S&amp;P 500이 2.91%, 나스닥이 3.03% 하락하는 등 주요 지수가 동반 급락세를 나타냈습니다. AI 투자 자금조달 우려와 추가 긴축에 대한 경계감이 시장 전반을 강하게 압박했습니다.</p>
+        </div>
+        
+        <div class="opinion-item">
+          <h3>수급·메가캡 집중도 평가</h3>
+          <p>메가캡 집중도 비중이 36.8%로 높은 수준을 기록하며 메가캡 쏠림 현상이 나타났습니다. 대형 기술주들의 낙폭이 지수 전반의 하방 압력을 더욱 키우는 요인으로 작용했습니다.</p>
+        </div>
+        
+        <div class="opinion-item">
+          <h3>한국 증시 연동 및 단기 체크포인트</h3>
+          <p>미국 증시의 3%대 급락과 AI 자금난 우려는 국내 반도체 및 주요 기술주 수급에도 부정적인 연동 효과를 줄 수 있습니다. 향후 발표될 물가 지표와 연방준비제도의 통화정책 관련 발언들을 집중적으로 확인해야 합니다.</p>
+        </div>
+        </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <h2>참고 기사</h2>
+      <ol class="sources-list"><li><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1pVmlPa2k1WVBFb05oR21XZExmNEhUbEtEbGVrX0s1c20xZTF3TUtvYjVTVmxmbmJGeFlncHdoZnJ0b3BzbzBnZE10Tl9YUlI3REl4NWJHSTRseVg2Q1RON0JjeHd6Ym40OWRSVUVHdw?oc=5" target="_blank" rel="noopener noreferrer">[서울데이터랩] 미 뉴욕증시 급락 마감…다우 3.13%↓·나스닥 3.03%↓ - 서울신문</a></li><li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNeUF1TUZvenZ5U2VMRWNlZjdSX28yVzBfZUFIVmVfY3lLNkpWUTZLU0tfeUlTT2RHaUN2WkE3UGpVR1FLTnJjREw5WEQ3bGRkb3BlRE9nencxMkQwLTR6YUpMT1VDWDJvRjgteWN4clNtaTBPazVmVUNHUzNPcjh4VnZ6MmtfVjRU?oc=5" target="_blank" rel="noopener noreferrer">AI 데이터센터 공사 중단에 추가 긴축 우려까지… 다우·나스닥 3% 넘게 급락 - 조선일보</a></li><li><a href="https://news.google.com/rss/articles/CBMickFVX3lxTFBJd3FOX3JZYXVMbDVhZGhiemZPNEZ6LXRzZkhzcUhMUERsSkdqek44VDdUSFFpOGNLS0F6Y0hzTHpIMVhoSmJYMHdvamNnT1ZNaDU0SmVWckNnQ0pmc1JobTRUakI5WWRaa0NwSFhzZWZ2QQ?oc=5" target="_blank" rel="noopener noreferrer">[오늘의 글로벌마켓] 뉴욕증시, 물가 부담에 AI 자금조달 우려까지...3대지수 3%↓ - 오피니언뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE51ZTdaNERPSXJrdEZhM3Rqdm5LMkc5TlpaN09uM0pxWDVZYmhoY3pnS0pVSnpubk5qTUxyN1RRb1lvWVVJd05SczlxLWp6Ni1hNWRVMS1YYmpvLWNSSGtqbXhvMXVBb1V3azduMA?oc=5" target="_blank" rel="noopener noreferrer">[미장 브리핑] 뉴욕증시, 다우 3%대 급락... S&amp;P 500 긴축 우려 속 하락 - 센머니</a></li><li><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1qdk93cHRTeHpGZmNJNzR2ZmFKLUUyNl9rYWpieFJCcTJsWnhkNHNVdE1sTi1yS1FyY0pnTnJ3TFlmdXBGOWFlbFhDZTkxZjFjOE1pVmprSVpON0Z6OU9GcUZybV9PbWE2?oc=5" target="_blank" rel="noopener noreferrer">[속보]미국 뉴욕증시 3% 안팎 급락…다우 1586포인트 추락, 나스닥도 &#x27;휘청&#x27; - CBC뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTFBHNzhfTmNHN0MzQmRsVk90ZXZrQl9LM20ycUo5cE9HblFRNVRybUVFNWZzVG1yMlFpSE40bnlCU2x0VHFqcGdsOHNTeVFxQUFtRzQ5NGFVY9IBUkFVX3lxTE9ZQ2s5Z1oySVcxTEx3VE8tRlA5T2wtWm9nOUdJR2xiSHQ3akdaRFhDU2lOUUF4YWxkajBrV2NYNDlJWExHQmswcVVJRmZIaXNHOUE?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시, 추가 긴축·AI 투자 우려에 급락…다우 3.1% ↓ - 더팩트</a></li></ol>
+      <p class="disclaimer">위 정보는 투자 참고용으로 제공되는 정보이며, 투자에 대한 최종 책임은 투자자 본인에게 있습니다.</p>
+    </section>
+  </main>
+</body>
+</html>
