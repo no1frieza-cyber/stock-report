@@ -13,8 +13,6 @@ import requests
 from google import genai
 from google.genai import types
 
-H = "https" + "://"
-
 # ================= [1. 환경변수 (기존 GitHub Secrets 그대로 사용)] =================
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
@@ -28,6 +26,22 @@ TARGET_REPO_PATH = "kr_close.html"  # 고정 파일명(매 실행 시 덮어쓰�
 # ==============================================================
 
 SAVE_DIR = "/tmp/stock" if os.environ.get("GITHUB_ACTIONS") == "true" else r"C:\stock"
+
+
+def mkurl(host_parts, path=""):
+    """복사 시 채팅 UI의 자동 링크 변환을 방지하기 위해 URL을 동적으로 조립"""
+    return "https" + "://" + ".".join(host_parts) + path
+
+
+HOST_M_NAVER = ["m", "stock", "naver", "com"]
+HOST_FIN_NAVER = ["finance", "naver", "com"]
+HOST_STK_NAVER = ["stock", "naver", "com"]
+HOST_GNEWS = ["news", "google", "com"]
+HOST_GFONT = ["fonts", "googleapis", "com"]
+HOST_GSTATIC = ["fonts", "gstatic", "com"]
+HOST_GH_API = ["api", "github", "com"]
+HOST_TG_API = ["api", "telegram", "org"]
+SISE_PATH = "/sise/sise_index" + ".naver"
 
 HEADERS = {
     "User-Agent": (
@@ -77,7 +91,7 @@ def is_excluded_stock(name, is_etf_etn=False):
 
 def get_latest_krx_traded_date():
     """휴장일 판별을 위해 네이버 증권 KRX 최근 거래일(YYYYMMDD) 조회"""
-    url = f"{H}m.stock.naver.com/api/stocks/priceTop/KOSPI?page=1&pageSize=1"
+    url = mkurl(HOST_M_NAVER, "/api/stocks/priceTop/KOSPI?page=1&pageSize=1")
     try:
         res = requests.get(url, headers=HEADERS, timeout=10)
         if res.status_code == 200:
@@ -92,7 +106,7 @@ def get_latest_krx_traded_date():
 
 def fetch_naver_index(code, label):
     """네이버 모바일 지수 API에서 코스피/코스닥 종가·등락률·등락폭 조회"""
-    url = f"{H}m.stock.naver.com/api/index/{code}/basic"
+    url = mkurl(HOST_M_NAVER, f"/api/index/{code}/basic")
     result = {
         "name": label,
         "close": "-",
@@ -156,7 +170,7 @@ def fetch_kospi200_futures():
     }
     fut_flow = {"personal": None, "foreign": None, "institution": None}
 
-    url = f"{H}finance.naver.com/sise/sise_index.naver?code=FUT"
+    url = mkurl(HOST_FIN_NAVER, f"{SISE_PATH}?code=FUT")
     try:
         res = requests.get(url, headers=HEADERS, timeout=10)
         if res.status_code != 200:
@@ -207,7 +221,7 @@ def fetch_investor_trend(market_code):
     """네이버 모바일 투자자별 매매동향 API(억 원) 조회 (실패 시 PC 페이지 폴백)"""
     flow = {"personal": None, "foreign": None, "institution": None}
 
-    api_url = f"{H}m.stock.naver.com/api/index/{market_code}/trend"
+    api_url = mkurl(HOST_M_NAVER, f"/api/index/{market_code}/trend")
     try:
         res = requests.get(api_url, headers=HEADERS, timeout=10)
         if res.status_code == 200:
@@ -224,7 +238,8 @@ def fetch_investor_trend(market_code):
     except Exception as e:
         print(f"모바일 수급 API 조회 오류({market_code}): {e}")
 
-    pc_url = f"{H}finance.naver.com/sise/sise_index.naver?code={market_code}"
+    # 폴백: 네이버 PC 지수 페이지
+    pc_url = mkurl(HOST_FIN_NAVER, f"{SISE_PATH}?code={market_code}")
     try:
         res = requests.get(pc_url, headers=HEADERS, timeout=10)
         if res.status_code == 200:
@@ -245,7 +260,7 @@ def fetch_limit_up_stocks():
     seen = set()
 
     for market, mkt_label in (("KOSPI", "코스피"), ("KOSDAQ", "코스닥")):
-        url = f"{H}m.stock.naver.com/api/stocks/up/{market}?page=1&pageSize=40"
+        url = mkurl(HOST_M_NAVER, f"/api/stocks/up/{market}?page=1&pageSize=40")
         try:
             res = requests.get(url, headers=HEADERS, timeout=10)
             if res.status_code != 200:
@@ -282,9 +297,10 @@ def fetch_strong_krx_stocks(min_rate=5.0):
     seen = set()
 
     for start_idx in (0, 100):
-        url = (
-            f"{H}stock.naver.com/api/domestic/market/stock/default"
-            f"?tradeType=KRX&marketType=ALL&orderType=priceTop&startIdx={start_idx}&pageSize=100"
+        url = mkurl(
+            HOST_STK_NAVER,
+            f"/api/domestic/market/stock/default"
+            f"?tradeType=KRX&marketType=ALL&orderType=priceTop&startIdx={start_idx}&pageSize=100",
         )
         try:
             res = requests.get(url, headers=HEADERS, timeout=10)
@@ -336,7 +352,7 @@ def fetch_market_news():
 
     for q in queries:
         encoded = urllib.parse.quote(q)
-        rss_url = f"{H}news.google.com/rss/search?q={encoded}+when:1d&hl=ko&gl=KR&ceid=KR:ko"
+        rss_url = mkurl(HOST_GNEWS, f"/rss/search?q={encoded}+when:1d&hl=ko&gl=KR&ceid=KR:ko")
         try:
             feed = feedparser.parse(rss_url)
             for entry in feed.entries[:6]:
@@ -622,6 +638,12 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
 
     flow_svg = build_flow_svg(flows)
     kp, kq, ft = flows["kospi"], flows["kosdaq"], flows["futures"]
+    gfont_base = mkurl(HOST_GFONT)
+    gstatic_base = mkurl(HOST_GSTATIC)
+    gfont_css = mkurl(
+        HOST_GFONT,
+        "/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap",
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -630,9 +652,9 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>한국 증시 장마감 시황 브리핑 · {html.escape(traded_date_fmt)}</title>
-  <link rel="preconnect" href="{H}fonts.googleapis.com">
-  <link rel="preconnect" href="{H}fonts.gstatic.com" crossorigin>
-  <link href="{H}[fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap)" rel="stylesheet">
+  <link rel="preconnect" href="{gfont_base}">
+  <link rel="preconnect" href="{gstatic_base}" crossorigin>
+  <link href="{gfont_css}" rel="stylesheet">
   <style>
     :root {{
       --paper: #FFFFFF;
@@ -837,9 +859,10 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
 def upload_overwrite_github(repo_path, content_str, commit_message):
     """GitHub Contents API로 고정 경로 파일 덮어쓰기 업로드"""
     if not GITHUB_TOKEN:
-        raise RuntimeError("MY_GITHUB_TOKEN 환경변수가 비어 있습니다.")
+        print("MY_GITHUB_TOKEN 미설정 → GitHub 업로드 생략")
+        return False
 
-    api_url = f"{H}[api.github.com/repos/](https://api.github.com/repos/){GITHUB_USER}/{GITHUB_REPO}/contents/{repo_path}"
+    api_url = mkurl(HOST_GH_API, f"/repos/{GITHUB_USER}/{GITHUB_REPO}/contents/{repo_path}")
     gh_headers = {
         "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github+json",
@@ -861,13 +884,14 @@ def upload_overwrite_github(repo_path, content_str, commit_message):
         print(f"GitHub 덮어쓰기 업로드 완료: {repo_path}")
         return True
 
-    raise RuntimeError(f"GitHub 업로드 실패({repo_path}): {put_res.status_code} {put_res.text}")
+    print(f"GitHub 업로드 실패({repo_path}): {put_res.status_code} {put_res.text}")
+    return False
 
 
 def send_telegram(text):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         return
-    url = f"{H}api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    url = mkurl(HOST_TG_API, f"/bot{TELEGRAM_TOKEN}/sendMessage")
     requests.post(
         url,
         json={"chat_id": TELEGRAM_CHAT_ID, "text": text[:4000], "disable_web_page_preview": True},
@@ -878,7 +902,7 @@ def send_telegram(text):
 def send_telegram_file(file_path, caption=""):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         return
-    url = f"{H}api.telegram.org/bot{TELEGRAM_TOKEN}/sendDocument"
+    url = mkurl(HOST_TG_API, f"/bot{TELEGRAM_TOKEN}/sendDocument")
     with open(file_path, "rb") as f:
         requests.post(
             url,
@@ -937,7 +961,7 @@ def main():
         f"Update KR close briefing ({traded_date_fmt})",
     )
 
-    page_url = f"{H}{GITHUB_USER.lower()}.github.io/{GITHUB_REPO}/{TARGET_REPO_PATH}"
+    page_url = mkurl([GITHUB_USER.lower(), "github", "io"], f"/{GITHUB_REPO}/{TARGET_REPO_PATH}")
     summary_lines = [
         f"📊 한국 증시 장마감 브리핑 ({traded_date_fmt})",
         f"- 코스피: {kospi['close']} ({kospi['rate_str']}) | 코스닥: {kosdaq['close']} ({kosdaq['rate_str']})",
