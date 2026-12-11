@@ -1106,7 +1106,7 @@ def render_market_section(items, is_us=False):
         brief_html = """
         <a class="latest-banner latest-brief" href="kr_close.html">
           <div>
-            <div class="latest-tag">평일 17:30 자동 업데이트 · 팩트 기반 시황</div>
+            <div class="latest-tag">평일 16:30 자동 업데이트 · 팩트 기반 시황</div>
             <div class="latest-title">📰 한국 증시 장마감 시황 브리핑 보기</div>
           </div>
           <span class="latest-arrow">→</span>
