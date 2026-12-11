@@ -13,6 +13,8 @@ import requests
 from google import genai
 from google.genai import types
 
+H = "https" + "://"
+
 # ================= [1. 환경변수 (기존 GitHub Secrets 그대로 사용)] =================
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
@@ -75,7 +77,7 @@ def is_excluded_stock(name, is_etf_etn=False):
 
 def get_latest_krx_traded_date():
     """휴장일 판별을 위해 네이버 증권 KRX 최근 거래일(YYYYMMDD) 조회"""
-    url = "https://m.stock.naver.com/api/stocks/priceTop/KOSPI?page=1&pageSize=1"
+    url = f"{H}m.stock.naver.com/api/stocks/priceTop/KOSPI?page=1&pageSize=1"
     try:
         res = requests.get(url, headers=HEADERS, timeout=10)
         if res.status_code == 200:
@@ -90,7 +92,7 @@ def get_latest_krx_traded_date():
 
 def fetch_naver_index(code, label):
     """네이버 모바일 지수 API에서 코스피/코스닥 종가·등락률·등락폭 조회"""
-    url = f"https://m.stock.naver.com/api/index/{code}/basic"
+    url = f"{H}m.stock.naver.com/api/index/{code}/basic"
     result = {
         "name": label,
         "close": "-",
@@ -154,7 +156,7 @@ def fetch_kospi200_futures():
     }
     fut_flow = {"personal": None, "foreign": None, "institution": None}
 
-    url = "https://finance.naver.com/sise/sise_index.naver?code=FUT"
+    url = f"{H}finance.naver.com/sise/sise_index.naver?code=FUT"
     try:
         res = requests.get(url, headers=HEADERS, timeout=10)
         if res.status_code != 200:
@@ -205,7 +207,7 @@ def fetch_investor_trend(market_code):
     """네이버 모바일 투자자별 매매동향 API(억 원) 조회 (실패 시 PC 페이지 폴백)"""
     flow = {"personal": None, "foreign": None, "institution": None}
 
-    api_url = f"https://m.stock.naver.com/api/index/{market_code}/trend"
+    api_url = f"{H}m.stock.naver.com/api/index/{market_code}/trend"
     try:
         res = requests.get(api_url, headers=HEADERS, timeout=10)
         if res.status_code == 200:
@@ -222,7 +224,7 @@ def fetch_investor_trend(market_code):
     except Exception as e:
         print(f"모바일 수급 API 조회 오류({market_code}): {e}")
 
-    pc_url = f"https://finance.naver.com/sise/sise_index.naver?code={market_code}"
+    pc_url = f"{H}finance.naver.com/sise/sise_index.naver?code={market_code}"
     try:
         res = requests.get(pc_url, headers=HEADERS, timeout=10)
         if res.status_code == 200:
@@ -243,7 +245,7 @@ def fetch_limit_up_stocks():
     seen = set()
 
     for market, mkt_label in (("KOSPI", "코스피"), ("KOSDAQ", "코스닥")):
-        url = f"https://m.stock.naver.com/api/stocks/up/{market}?page=1&pageSize=40"
+        url = f"{H}m.stock.naver.com/api/stocks/up/{market}?page=1&pageSize=40"
         try:
             res = requests.get(url, headers=HEADERS, timeout=10)
             if res.status_code != 200:
@@ -281,7 +283,7 @@ def fetch_strong_krx_stocks(min_rate=5.0):
 
     for start_idx in (0, 100):
         url = (
-            f"https://stock.naver.com/api/domestic/market/stock/default"
+            f"{H}stock.naver.com/api/domestic/market/stock/default"
             f"?tradeType=KRX&marketType=ALL&orderType=priceTop&startIdx={start_idx}&pageSize=100"
         )
         try:
@@ -334,7 +336,7 @@ def fetch_market_news():
 
     for q in queries:
         encoded = urllib.parse.quote(q)
-        rss_url = f"https://news.google.com/rss/search?q={encoded}+when:1d&hl=ko&gl=KR&ceid=KR:ko"
+        rss_url = f"{H}news.google.com/rss/search?q={encoded}+when:1d&hl=ko&gl=KR&ceid=KR:ko"
         try:
             feed = feedparser.parse(rss_url)
             for entry in feed.entries[:6]:
@@ -628,9 +630,9 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>한국 증시 장마감 시황 브리핑 · {html.escape(traded_date_fmt)}</title>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap)" rel="stylesheet">
+  <link rel="preconnect" href="{H}fonts.googleapis.com">
+  <link rel="preconnect" href="{H}fonts.gstatic.com" crossorigin>
+  <link href="{H}[fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap)" rel="stylesheet">
   <style>
     :root {{
       --paper: #FFFFFF;
@@ -837,7 +839,7 @@ def upload_overwrite_github(repo_path, content_str, commit_message):
     if not GITHUB_TOKEN:
         raise RuntimeError("MY_GITHUB_TOKEN 환경변수가 비어 있습니다.")
 
-    api_url = f"[https://api.github.com/repos/](https://api.github.com/repos/){GITHUB_USER}/{GITHUB_REPO}/contents/{repo_path}"
+    api_url = f"{H}[api.github.com/repos/](https://api.github.com/repos/){GITHUB_USER}/{GITHUB_REPO}/contents/{repo_path}"
     gh_headers = {
         "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github+json",
@@ -865,7 +867,7 @@ def upload_overwrite_github(repo_path, content_str, commit_message):
 def send_telegram(text):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         return
-    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){TELEGRAM_TOKEN}/sendMessage"
+    url = f"{H}api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     requests.post(
         url,
         json={"chat_id": TELEGRAM_CHAT_ID, "text": text[:4000], "disable_web_page_preview": True},
@@ -876,7 +878,7 @@ def send_telegram(text):
 def send_telegram_file(file_path, caption=""):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         return
-    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){TELEGRAM_TOKEN}/sendDocument"
+    url = f"{H}api.telegram.org/bot{TELEGRAM_TOKEN}/sendDocument"
     with open(file_path, "rb") as f:
         requests.post(
             url,
@@ -935,7 +937,7 @@ def main():
         f"Update KR close briefing ({traded_date_fmt})",
     )
 
-    page_url = f"https://{GITHUB_USER.lower()}.github.io/{GITHUB_REPO}/{TARGET_REPO_PATH}"
+    page_url = f"{H}{GITHUB_USER.lower()}.github.io/{GITHUB_REPO}/{TARGET_REPO_PATH}"
     summary_lines = [
         f"📊 한국 증시 장마감 브리핑 ({traded_date_fmt})",
         f"- 코스피: {kospi['close']} ({kospi['rate_str']}) | 코스닥: {kosdaq['close']} ({kosdaq['rate_str']})",
