@@ -61,6 +61,11 @@ ETF_BRANDS = (
     "TREX", "KINDEX", "SMART",
 )
 
+FALLBACK_MEGA_CODES = {
+    "005930", "000660", "373220", "207940", "005380",
+    "000270", "068270", "105560", "035420", "012450",
+}
+
 WEEKDAYS_KR = ["월", "화", "수", "목", "금", "토", "일"]
 
 
@@ -88,6 +93,64 @@ def is_excluded_stock(name, is_etf_etn=False):
     if any(upper_name.startswith(f"{brand} ") for brand in ETF_BRANDS):
         return True
     return False
+
+
+def extract_signed_ratio(item):
+    """네이버 API 등락률 부호 보정"""
+    ratio = parse_float(item.get("fluctuationsRatio"), 0.0)
+    comp = item.get("compareToPreviousPrice") or item.get("fluctuationsType") or {}
+    code = str(comp.get("code", ""))
+    name = str(comp.get("name", "")).upper()
+    if code in ("4", "5") or name == "FALLING":
+        return -abs(ratio)
+    if code in ("1", "2") or name == "RISING":
+        return abs(ratio)
+    return ratio
+
+
+def fmt_rate(rate):
+    if rate > 0:
+        return f"+{rate:.2f}%"
+    if rate < 0:
+        return f"{rate:.2f}%"
+    return "0.00%"
+
+
+def format_krw_short(val_krw):
+    """원 단위 거래대금을 조/억 단위로 간결하게 표기"""
+    if val_krw <= 0:
+        return "-"
+    eok = round(val_krw / 100_000_000)
+    if eok >= 10_000:
+        jo = eok // 10_000
+        rem = eok % 10_000
+        return f"{jo:,}조 {rem:,}억" if rem else f"{jo:,}조"
+    if eok >= 1:
+        return f"{eok:,}억"
+    man = round(val_krw / 10_000)
+    return f"{man:,}만"
+
+
+def classify_market_tone(indices):
+    """코스피·코스닥 마감 등락률 기준 장마감 톤 분류"""
+    rates = [i["rate"] for i in indices[:2] if i["close"] != "-"]
+    if not rates:
+        return "마감"
+    avg = sum(rates) / len(rates)
+    has_pos = any(r > 0.15 for r in rates)
+    has_neg = any(r < -0.15 for r in rates)
+
+    if avg <= -2.0:
+        return "급락 마감"
+    if avg >= 2.0:
+        return "급등 마감"
+    if has_pos and has_neg and (max(rates) - min(rates)) >= 0.5:
+        return "혼조 마감"
+    if avg <= -0.3:
+        return "하락 마감"
+    if avg >= 0.3:
+        return "상승 마감"
+    return "보합 마감"
 
 
 def get_latest_krx_traded_date():
@@ -255,6 +318,86 @@ def fetch_investor_trend(market_code):
     return flow
 
 
+def fetch_kr_mega_cap_codes(top_n=10):
+    """코스피 시가총액 상위 10개 개별주 코드 조회 (대형주 집중도 계산용)"""
+    codes = set()
+    url = mkurl(HOST_M_NAVER, "/api/stocks/marketValue/KOSPI?page=1&pageSize=25")
+    try:
+        res = requests.get(url, headers=HEADERS, timeout=10)
+        if res.status_code == 200:
+            for item in res.json().get("stocks", []):
+                name = str(item.get("stockName", "")).strip()
+                code = str(item.get("itemCode", "")).strip()
+                end_type = str(item.get("stockEndType", "")).lower()
+                is_etf = end_type in ("etf", "etn")
+                if not code or is_excluded_stock(name, is_etf):
+                    continue
+                codes.add(code)
+                if len(codes) >= top_n:
+                    break
+    except Exception as e:
+        print(f"코스피 시총 상위 조회 오류: {e}")
+
+    return codes if len(codes) >= 5 else FALLBACK_MEGA_CODES
+
+
+def fetch_kr_top_stocks():
+    """네이버 모바일 거래대금 상위 API에서 코스피/코스닥 개별주 100종목 + 시장별 거래대금 비중 수집"""
+    stocks = []
+    seen = set()
+    market_totals = {"KOSPI": 0, "KOSDAQ": 0}
+
+    for market, mkt_label in (("KOSPI", "코스피"), ("KOSDAQ", "코스닥")):
+        for page in (1, 2):
+            url = mkurl(HOST_M_NAVER, f"/api/stocks/priceTop/{market}?page={page}&pageSize=100")
+            try:
+                res = requests.get(url, headers=HEADERS, timeout=10)
+                if res.status_code != 200:
+                    break
+                rows = res.json().get("stocks", [])
+                if not rows:
+                    break
+                for item in rows:
+                    name = str(item.get("stockName", "")).strip()
+                    code = str(item.get("itemCode", "")).strip()
+                    if not name or not code or code in seen:
+                        continue
+
+                    raw_val = parse_int(item.get("accumulatedTradingValueRaw"))
+                    if raw_val == 0:
+                        raw_val = parse_int(item.get("accumulatedTradingValue")) * 1_000_000
+
+                    end_type = str(item.get("stockEndType", "")).lower()
+                    is_etf = end_type in ("etf", "etn")
+                    if is_excluded_stock(name, is_etf):
+                        continue
+
+                    seen.add(code)
+                    if raw_val > 0:
+                        market_totals[market] += raw_val
+
+                    rate = extract_signed_ratio(item)
+                    stocks.append(
+                        {
+                            "name": name,
+                            "code": code,
+                            "market": mkt_label,
+                            "market_code": market,
+                            "rate": rate,
+                            "rate_str": fmt_rate(rate),
+                            "val": raw_val,
+                            "val_str": format_krw_short(raw_val),
+                            "trade_amount_eok": round(raw_val / 100_000_000),
+                        }
+                    )
+            except Exception as e:
+                print(f"거래대금 상위 조회 오류({market} p{page}): {e}")
+                break
+
+    stocks.sort(key=lambda x: x["val"], reverse=True)
+    return stocks[:100], market_totals
+
+
 def fetch_limit_up_stocks():
     """네이버 모바일 상승률 상위 API에서 당일 실제 상한가 종목(코스피·코스닥) 수집"""
     limit_ups = []
@@ -290,55 +433,6 @@ def fetch_limit_up_stocks():
 
     limit_ups.sort(key=lambda x: x["rate"], reverse=True)
     return limit_ups
-
-
-def fetch_strong_krx_stocks(min_rate=5.0):
-    """KRX 거래대금 상위 100위(ETF/ETN 제외) 중 상승률 5% 이상 강세 종목 수집"""
-    stocks = []
-    seen = set()
-
-    for start_idx in (0, 100):
-        url = mkurl(
-            HOST_STK_NAVER,
-            f"/api/domestic/market/stock/default"
-            f"?tradeType=KRX&marketType=ALL&orderType=priceTop&startIdx={start_idx}&pageSize=100",
-        )
-        try:
-            res = requests.get(url, headers=HEADERS, timeout=10)
-            if res.status_code != 200:
-                break
-            rows = res.json()
-            if not isinstance(rows, list) or not rows:
-                break
-            for row in rows:
-                name = str(row.get("itemname", "")).strip()
-                code = str(row.get("itemcode", "")).strip()
-                if not name or code in seen:
-                    continue
-                stock_type = str(row.get("type", "")).upper()
-                is_etf = (stock_type in ("EF", "EN", "ETF", "ETN")) or bool(row.get("etfType"))
-                if is_excluded_stock(name, is_etf):
-                    continue
-                seen.add(code)
-                rate = parse_float(row.get("prevChangeRate"), 0.0)
-                if rate >= min_rate:
-                    stocks.append(
-                        {
-                            "name": name,
-                            "code": code,
-                            "rate": rate,
-                            "rate_str": f"+{rate:.2f}%",
-                            "trade_amount_eok": round(parse_int(row.get("tradeAmount")) / 100_000_000),
-                        }
-                    )
-                if len(seen) >= 120:
-                    break
-        except Exception as e:
-            print(f"강세 종목 조회 오류: {e}")
-            break
-
-    stocks.sort(key=lambda x: x["trade_amount_eok"], reverse=True)
-    return stocks[:35]
 
 
 def fetch_market_news():
@@ -383,17 +477,42 @@ def safe_parse_json_object(raw_text):
         return json.loads(cleaned)
 
 
-def generate_briefing_with_gemini(traded_date_fmt, indices, flows, limit_ups, strong_stocks, news_articles):
-    """교차 검증된 실제 데이터만 입력해 팩트 엄수 요약 + 사실 기반 의견 JSON 생성"""
+def generate_briefing_with_gemini(
+    traded_date_fmt,
+    indices,
+    flows,
+    mkt_pcts,
+    mega_pct,
+    mega_desc,
+    top5_val,
+    top5_up,
+    top5_down,
+    limit_ups,
+    strong_stocks,
+    news_articles,
+):
+    """교차 검증된 실제 데이터만 입력해 팩트 엄수 요약 + Top5 테마 + 내러티브 Top3 + 사실 기반 의견 JSON 생성"""
     client = genai.Client(api_key=GEMINI_API_KEY)
 
     payload_summary = {
         "date": traded_date_fmt,
         "indices": indices,
         "investor_flow_eok_krw": flows,
+        "market_share_pct": {k: round(v, 1) for k, v in mkt_pcts.items()},
+        "mega_cap_share_pct": round(mega_pct, 1),
+        "mega_cap_interpretation": mega_desc,
+        "top5_trading_value": [
+            {"code": s["code"], "name": s["name"], "market": s["market"], "rate": s["rate_str"], "val": s["val_str"]}
+            for s in top5_val
+        ],
+        "top5_gainers": [{"name": s["name"], "market": s["market"], "rate": s["rate_str"]} for s in top5_up],
+        "top5_losers": [{"name": s["name"], "market": s["market"], "rate": s["rate_str"]} for s in top5_down],
         "limit_up_stocks": limit_ups,
-        "strong_stocks_top_krx": strong_stocks,
-        "today_news_headlines": news_articles,
+        "strong_stocks_top_krx": [
+            {"name": s["name"], "rate_str": s["rate_str"], "trade_amount_eok": s["trade_amount_eok"]}
+            for s in strong_stocks
+        ],
+        "today_news_headlines": [a["title"] for a in news_articles],
     }
 
     prompt = f"""
@@ -402,25 +521,29 @@ def generate_briefing_with_gemini(traded_date_fmt, indices, flows, limit_ups, st
 
 [절대 규칙 - 허위 정보 금지]
 1. 입력 데이터에 없는 종목명, 등락률, 수치, 뉴스 사건을 절대로 지어내지 마세요.
-2. themes(강했던 테마 최대 5곳)의 stocks 배열에는 반드시 입력된 limit_up_stocks 또는 strong_stocks_top_krx에 존재하는 종목명과 정확한 rate_str만 넣으세요.
-3. key_news(최대 4건)는 반드시 today_news_headlines에 있는 실제 기사 내용만 간결하게 요약하세요.
-4. opinions(사실 기반 시황 의견 & 체크포인트 3건)는 입력된 지수·수급·뉴스 팩트에 근거한 객관적 해석과 단기 체크포인트만 작성하세요.
-5. 모든 문자열 내부에 큰따옴표(") 대신 작은따옴표(')를 사용하세요.
+2. narratives(정확히 3개)는 반드시 today_news_headlines에 실제로 등장한 사건·지표·수급 이슈만 근거로 간결한 한국어 1문장씩 작성하세요.
+3. top5_themes는 top5_trading_value에 있는 5개 종목의 code(6자리 문자열)를 키로, 각 기업의 핵심 산업/테마를 1~2단어 한국어로 간결하게 매핑하세요. (예: "AI 반도체", "메모리/HBM", "2차전지", "방산·우주", "조선·해양", "바이오", "자동차", "전력기기")
+4. themes(강했던 테마 최대 5곳)의 stocks 배열에는 반드시 입력된 limit_up_stocks 또는 strong_stocks_top_krx에 존재하는 종목명과 정확한 rate_str만 넣으세요.
+5. opinions(사실 기반 시황 의견 & 체크포인트 3건)는 입력된 지수·수급·대형주 집중도·뉴스 팩트에 근거한 객관적 해석과 단기 체크포인트만 작성하세요.
+6. 모든 문자열 내부에 큰따옴표(") 대신 작은따옴표(')를 사용하세요.
 
 [출력 JSON 형식]
 {{
   "deck": "당일 장마감 핵심을 1~2문장으로 요약한 리드 문장",
   "overview_bullets": [
     "코스피·코스닥 마감 등락률 및 흐름 요약 1줄",
-    "당일 강세 테마·업종 흐름 요약 1줄",
-    "상한가 개수 및 주요 특징주·수급 포인트 1줄"
+    "당일 강세 테마·거래대금 상위 종목 흐름 요약 1줄",
+    "상한가 개수 및 외국인·기관 수급 포인트 1줄"
   ],
-  "key_news": [
-    "실제 기사 기반 핵심 헤드라인 요약 1",
-    "실제 기사 기반 핵심 헤드라인 요약 2",
-    "실제 기사 기반 핵심 헤드라인 요약 3",
-    "실제 기사 기반 핵심 헤드라인 요약 4"
+  "narratives": [
+    "오늘 시장을 움직인 핵심 내러티브 1 (1문장)",
+    "오늘 시장을 움직인 핵심 내러티브 2 (1문장)",
+    "오늘 시장을 움직인 핵심 내러티브 3 (1문장)"
   ],
+  "top5_themes": {{
+    "005930": "메모리/반도체",
+    "000660": "AI 반도체/HBM"
+  }},
   "themes": [
     {{
       "name": "테마명",
@@ -432,16 +555,16 @@ def generate_briefing_with_gemini(traded_date_fmt, indices, flows, limit_ups, st
   ],
   "opinions": [
     {{
-      "title": "의견 소제목 1",
-      "body": "수급·지수·뉴스 팩트에 기반한 해석 (2~3문장)"
+      "title": "지수·수급 흐름 해석",
+      "body": "외국인·기관 수급과 지수 마감 팩트에 기반한 해석 (2~3문장)"
     }},
     {{
-      "title": "의견 소제목 2",
-      "body": "장중 흐름 또는 업종 차별화에 대한 해석 (2~3문장)"
+      "title": "대형주 집중도 및 업종 차별화",
+      "body": "코스피/코스닥 비중, 대형주 집중도, 거래대금 상위 종목에 기반한 해석 (2~3문장)"
     }},
     {{
       "title": "단기 체크포인트",
-      "body": "향후 주목해야 할 핵심 변수 (2~3문장)"
+      "body": "다음 거래일 주목해야 할 핵심 변수 (2~3문장)"
     }}
   ]
 }}
@@ -558,14 +681,31 @@ def build_flow_svg(flows):
     """
 
 
-def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups, analysis, news_articles):
+def render_briefing_html(
+    traded_date_fmt,
+    tone,
+    updated_str,
+    indices,
+    flows,
+    mkt_pcts,
+    mega_pct,
+    mega_desc,
+    top5_val,
+    top5_up,
+    top5_down,
+    limit_ups,
+    analysis,
+    news_articles,
+):
     deck = html.escape(str(analysis.get("deck", "")))
 
     overview_lis = "".join(
-        f"<li>{html.escape(str(b))}</li>" for b in analysis.get("overview_bullets", [])[:3]
+        f"<li>{html.escape(str(b))}</li>" for b in (analysis.get("overview_bullets") or [])[:3]
     )
-    news_lis = "".join(
-        f"<li>{html.escape(str(n))}</li>" for n in analysis.get("key_news", [])[:4]
+    narratives = [str(n).strip() for n in (analysis.get("narratives") or [])[:3] if str(n).strip()]
+    narrative_lis = (
+        "".join(f"<li>{html.escape(n)}</li>" for n in narratives)
+        or "<li>확인된 주요 마감 기사가 부족합니다.</li>"
     )
 
     indices_html = []
@@ -582,12 +722,44 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
             """
         )
 
+    top5_themes = analysis.get("top5_themes") if isinstance(analysis.get("top5_themes"), dict) else {}
+    top5_rows = []
+    for rank, s in enumerate(top5_val, 1):
+        theme = str(top5_themes.get(s["code"]) or top5_themes.get(s["name"]) or "-").strip() or "-"
+        r_cls = "up" if s["rate"] > 0 else ("down" if s["rate"] < 0 else "flat")
+        top5_rows.append(
+            f"""
+            <tr>
+              <td class="mono">{rank}</td>
+              <td class="stock-cell">{html.escape(s['name'])} <span class="ticker">{html.escape(s['market'])}</span></td>
+              <td><span class="theme-pill">{html.escape(theme)}</span></td>
+              <td class="mono">{html.escape(s['val_str'])}</td>
+              <td class="mono {r_cls}">{html.escape(s['rate_str'])}</td>
+            </tr>
+            """
+        )
+
+    def build_rank_list(items, is_up=True):
+        if not items:
+            return '<p class="table-note">해당 종목이 없습니다.</p>'
+        cls = "up" if is_up else "down"
+        lis = "".join(
+            f"""
+            <li>
+              <span class="limit-name">{html.escape(s['name'])}<span class="limit-mkt">{html.escape(s['market'])}</span></span>
+              <span class="limit-pct {cls}">{html.escape(s['rate_str'])}</span>
+            </li>
+            """
+            for s in items
+        )
+        return f'<ol class="limit-list">{lis}</ol>'
+
     if limit_ups:
         limit_lis = "".join(
             f"""
             <li>
               <span class="limit-name">{html.escape(s['name'])}<span class="limit-mkt">{html.escape(s['market'])}</span></span>
-              <span class="limit-pct">{html.escape(s['rate_str'])}</span>
+              <span class="limit-pct up">{html.escape(s['rate_str'])}</span>
             </li>
             """
             for s in limit_ups
@@ -597,11 +769,11 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
         limit_body = '<p class="table-note">당일 확인된 상한가 종목이 없습니다.</p>'
 
     themes_html = []
-    for t_idx, theme in enumerate(analysis.get("themes", [])[:5], 1):
+    for t_idx, theme in enumerate((analysis.get("themes") or [])[:5], 1):
         t_name = html.escape(str(theme.get("name", "")))
         t_reason = html.escape(str(theme.get("reason", "")))
         st_lis = []
-        for s_idx, st in enumerate(theme.get("stocks", [])[:6]):
+        for s_idx, st in enumerate((theme.get("stocks") or [])[:6]):
             s_name = html.escape(str(st.get("name", "")))
             s_rate = html.escape(str(st.get("rate_str", "")))
             is_leader = bool(st.get("is_leader")) or s_idx == 0
@@ -628,7 +800,7 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
           <p>{html.escape(str(op.get('body', '')))}</p>
         </div>
         """
-        for op in analysis.get("opinions", [])[:3]
+        for op in (analysis.get("opinions") or [])[:3]
     )
 
     sources_lis = "".join(
@@ -698,48 +870,78 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
       gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.22); padding-bottom: 18px;
     }}
-    h1 {{ margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 900; line-height: 1.15; letter-spacing: -0.025em; text-wrap: pretty; }}
+    h1 {{ margin: 0; font-size: clamp(30px, 4vw, 46px); font-weight: 900; line-height: 1.15; letter-spacing: -0.025em; text-wrap: pretty; }}
     h1 .hl-gold {{ color: var(--band-gold); }}
     .hero-date {{ font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace; font-size: 16px; font-weight: 600; color: var(--band-gold); white-space: nowrap; }}
+    .tone-badge {{
+      display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; background: rgba(253, 224, 71, 0.18); color: var(--band-gold);
+      border: 1px solid rgba(253, 224, 71, 0.45); vertical-align: middle;
+    }}
     .deck {{ margin: 18px 0 0; max-width: 68ch; font-size: 16px; line-height: 1.65; color: var(--band-mute); }}
     h2 {{
       margin: 0 0 20px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; line-height: 1.25;
       letter-spacing: -0.02em; text-wrap: pretty; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink);
     }}
     h3 {{ margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }}
-    .overview-grid {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 32px; }}
-    .overview-col {{ grid-column: span 6; }}
-    .check-list, .news-list {{ list-style: none; margin: 0; padding: 0; }}
-    .check-list li {{ position: relative; padding: 12px 0 12px 26px; border-bottom: 1px solid var(--hair); font-size: 15px; font-weight: 500; }}
-    .check-list li::before {{ content: "✓"; position: absolute; left: 0; top: 12px; font-weight: 900; }}
-    .news-list li {{ position: relative; padding: 11px 0 11px 20px; border-bottom: 1px solid var(--hair); font-size: 15px; color: var(--ink2); }}
-    .news-list li::before {{ content: "▪"; position: absolute; left: 0; top: 11px; color: var(--ink); }}
-    .check-list li:last-child, .news-list li:last-child {{ border-bottom: none; }}
+    .two-col {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 36px; row-gap: 36px; align-items: start; }}
+    .span-7 {{ grid-column: span 7; }}
+    .span-5 {{ grid-column: span 5; }}
+    .span-6 {{ grid-column: span 6; }}
+    .check-list {{ list-style: none; margin: 0; padding: 0; }}
+    .check-list li {{ position: relative; padding: 13px 0 13px 26px; border-bottom: 1px solid var(--hair); font-size: 15px; font-weight: 500; }}
+    .check-list li::before {{ content: "✓"; position: absolute; left: 0; top: 13px; font-weight: 900; }}
+    .check-list li:last-child {{ border-bottom: none; }}
+    .narrative-list {{ list-style: none; margin: 0; padding: 0; counter-reset: nar; }}
+    .narrative-list li {{
+      counter-increment: nar; position: relative; padding: 13px 0 13px 34px;
+      border-bottom: 1px solid var(--hair); font-size: 15px; font-weight: 500; color: var(--ink);
+    }}
+    .narrative-list li::before {{
+      content: "0" counter(nar); position: absolute; left: 0; top: 13px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; color: var(--accent-2-text);
+    }}
+    .narrative-list li:last-child {{ border-bottom: none; }}
     .up {{ color: var(--accent-text); font-weight: 700; }}
     .down {{ color: var(--accent-2-text); font-weight: 700; }}
     .flat {{ color: var(--mute); }}
+    .mono {{ font-family: 'IBM Plex Mono', monospace; }}
     .indices-strip {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }}
     .index-item {{ padding-top: 16px; border-top: 1px solid var(--hair); }}
     .index-name {{ font-size: 14px; font-weight: 700; color: var(--mute); margin-bottom: 6px; }}
     .index-val {{ font-family: 'IBM Plex Mono', monospace; font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; line-height: 1.1; white-space: nowrap; }}
     .index-chg {{ margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; white-space: nowrap; }}
     .index-pts {{ font-size: 14px; font-weight: 400; color: var(--mute); margin-left: 6px; }}
-    .flow-limit-grid {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 36px; row-gap: 40px; align-items: start; }}
-    .flow-col {{ grid-column: span 7; }}
-    .limit-col {{ grid-column: span 5; }}
-    .table-wrap {{ overflow: visible; }}
+    .bar-row {{ margin-bottom: 14px; }}
+    .bar-head {{ display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 5px; }}
+    .bar-track {{ width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }}
+    .bar-fill {{ height: 100%; background: #0F172A; border-radius: 999px; }}
+    .bar-fill.mega {{ background: #1D4ED8; }}
+    .mega-box {{ margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--hair); }}
+    .mega-desc {{ margin: 6px 0 0; font-size: 14px; color: var(--ink2); }}
+    .table-wrap {{ overflow-x: auto; }}
     table {{ width: 100%; border-collapse: collapse; font-size: 15px; }}
-    thead th {{ font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace; font-size: 13px; font-weight: 600; color: var(--mute); text-align: right; padding: 10px; border-bottom: 2px solid var(--ink); white-space: nowrap; }}
-    thead th:first-child {{ text-align: left; padding-left: 0; }}
-    tbody td {{ padding: 14px 10px; border-bottom: 1px solid var(--hair); text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 15px; white-space: nowrap; }}
-    tbody td:first-child {{ text-align: left; padding-left: 0; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; color: var(--ink); }}
+    .flow-table thead th {{ font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace; font-size: 13px; font-weight: 600; color: var(--mute); text-align: right; padding: 10px; border-bottom: 2px solid var(--ink); white-space: nowrap; }}
+    .flow-table thead th:first-child {{ text-align: left; padding-left: 0; }}
+    .flow-table tbody td {{ padding: 14px 10px; border-bottom: 1px solid var(--hair); text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 15px; white-space: nowrap; }}
+    .flow-table tbody td:first-child {{ text-align: left; padding-left: 0; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; color: var(--ink); }}
+    .top5-table thead th {{ font-size: 13px; font-weight: 700; color: var(--mute); text-align: left; padding: 10px 10px; border-bottom: 2px solid var(--ink); white-space: nowrap; }}
+    .top5-table thead th:nth-child(4), .top5-table thead th:nth-child(5) {{ text-align: right; }}
+    .top5-table tbody td {{ padding: 12px 10px; border-bottom: 1px solid var(--hair); vertical-align: middle; }}
+    .top5-table tbody td:nth-child(4), .top5-table tbody td:nth-child(5) {{ text-align: right; white-space: nowrap; }}
+    .stock-cell {{ font-weight: 700; color: var(--ink); }}
+    .ticker {{ font-size: 12px; font-weight: 600; color: var(--mute); margin-left: 5px; }}
+    .theme-pill {{
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: #F1F5F9; color: #0F172A; font-size: 13px; font-weight: 700; white-space: nowrap;
+    }}
     .table-note {{ margin: 10px 0 0; font-size: 13px; color: var(--mute); }}
     .limit-list {{ list-style: none; margin: 0; padding: 0; counter-reset: limit-cnt; }}
     .limit-list li {{ counter-increment: limit-cnt; position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 0 10px 26px; border-bottom: 1px solid var(--hair); font-size: 15px; }}
     .limit-list li::before {{ content: counter(limit-cnt); position: absolute; left: 0; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); }}
     .limit-name {{ font-weight: 700; color: var(--ink); }}
     .limit-mkt {{ font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 6px; }}
-    .limit-pct {{ font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }}
+    .limit-pct {{ font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; white-space: nowrap; }}
     figure {{ margin: 0; padding: 0; }}
     .fig-title {{ font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0 0 14px; }}
     figcaption {{ margin-top: 10px; font-size: 13px; color: var(--mute); }}
@@ -764,8 +966,7 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
     .sources-list a {{ color: var(--accent-2-text); text-decoration: underline; text-underline-offset: 2px; }}
     .disclaimer {{ margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--mute); }}
     @media screen and (max-width: 1100px) {{ .themes-grid {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} .theme-desc {{ min-height: auto; }} }}
-    @media screen and (max-width: 860px) {{ .overview-col, .flow-col, .limit-col {{ grid-column: 1 / -1; }} .indices-strip, .opinion-grid {{ grid-template-columns: 1fr; }} .themes-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
-    @media screen and (max-width: 720px) {{ .table-wrap {{ overflow-x: auto; }} }}
+    @media screen and (max-width: 860px) {{ .span-7, .span-5, .span-6 {{ grid-column: 1 / -1; }} .indices-strip, .opinion-grid {{ grid-template-columns: 1fr; }} .themes-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
     @media screen and (max-width: 540px) {{ .themes-grid {{ grid-template-columns: 1fr; }} }}
   </style>
 </head>
@@ -778,23 +979,10 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
       </div>
       <div class="hero-top">
         <h1>한국 증시 <span class="hl-gold">장마감</span> 시황 브리핑</h1>
-        <div class="hero-date">{html.escape(traded_date_fmt)}</div>
+        <div class="hero-date">{html.escape(traded_date_fmt)}<span class="tone-badge">{html.escape(tone)}</span></div>
       </div>
       <p class="deck">{deck}</p>
     </header>
-
-    <section class="col-full sec-s">
-      <div class="overview-grid">
-        <div class="overview-col">
-          <h2>오늘 시장 한눈에</h2>
-          <ul class="check-list">{overview_lis}</ul>
-        </div>
-        <div class="overview-col">
-          <h2>주요 특징뉴스</h2>
-          <ul class="news-list">{news_lis}</ul>
-        </div>
-      </div>
-    </section>
 
     <section class="col-full sec-s">
       <h2>주요 지수 마감 현황</h2>
@@ -802,11 +990,71 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
     </section>
 
     <section class="col-full sec-s">
-      <div class="flow-limit-grid">
-        <div class="flow-col">
+      <div class="two-col">
+        <div class="span-6">
+          <h2>오늘 시장 한눈에</h2>
+          <ul class="check-list">{overview_lis}</ul>
+        </div>
+        <div class="span-6">
+          <h2>오늘 시장을 움직인 내러티브 Top 3</h2>
+          <ol class="narrative-list">{narrative_lis}</ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <div class="two-col">
+        <div class="span-5">
+          <h2>시장별 비중 &amp; 대형주 집중도</h2>
+          <div class="bar-row">
+            <div class="bar-head"><span>코스피 (KOSPI)</span><span class="mono">{mkt_pcts['KOSPI']:.1f}%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:{min(mkt_pcts['KOSPI'], 100):.1f}%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>코스닥 (KOSDAQ)</span><span class="mono">{mkt_pcts['KOSDAQ']:.1f}%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:{min(mkt_pcts['KOSDAQ'], 100):.1f}%"></div></div>
+          </div>
+          <div class="mega-box">
+            <div class="bar-head"><span>대형주(시총 Top 10) 거래대금 비중</span><span class="mono">{mega_pct:.1f}%</span></div>
+            <div class="bar-track"><div class="bar-fill mega" style="width:{min(mega_pct, 100):.1f}%"></div></div>
+            <p class="mega-desc">해석: <strong>{html.escape(mega_desc)}</strong> (상위 100개 개별주 거래대금 기준)</p>
+          </div>
+        </div>
+        <div class="span-7">
+          <h2>상위 거래대금 Top 5 (핵심 테마)</h2>
+          <div class="table-wrap">
+            <table class="top5-table">
+              <thead>
+                <tr><th>#</th><th>종목명</th><th>핵심 테마</th><th>거래대금</th><th>등락률</th></tr>
+              </thead>
+              <tbody>{''.join(top5_rows)}</tbody>
+            </table>
+          </div>
+          <p class="table-note">ETF·ETN 제외, 네이버 증권 당일 정규장 마감 거래대금 상위 기준</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <div class="two-col">
+        <div class="span-6">
+          <h2>주요 상승 종목 Top 5</h2>
+          {build_rank_list(top5_up, is_up=True)}
+        </div>
+        <div class="span-6">
+          <h2>주요 하락 종목 Top 5</h2>
+          {build_rank_list(top5_down, is_up=False)}
+        </div>
+      </div>
+      <p class="table-note">ETF·ETN 제외, 당일 거래대금 상위 100개 개별주 중 등락률 기준</p>
+    </section>
+
+    <section class="col-full sec-s">
+      <div class="two-col">
+        <div class="span-7">
           <h2>투자자별 수급 (단위: 억 원)</h2>
           <div class="table-wrap">
-            <table>
+            <table class="flow-table">
               <thead>
                 <tr><th>구분</th><th>코스피</th><th>코스닥</th><th>선물</th></tr>
               </thead>
@@ -820,7 +1068,7 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
           <p class="table-note">단위: 억 원 (순매수 +, 순매도 − · 네이버 증권 장마감 집계 기준)</p>
         </div>
 
-        <div class="limit-col">
+        <div class="span-5">
           <h2>오늘 상한가 {len(limit_ups)}개</h2>
           {limit_body}
         </div>
@@ -939,22 +1187,75 @@ def main():
 
     futures, fut_flow = fetch_kospi200_futures()
     indices = [kospi, kosdaq, futures]
+    tone = classify_market_tone(indices)
 
     flows = {
         "kospi": fetch_investor_trend("KOSPI"),
         "kosdaq": fetch_investor_trend("KOSDAQ"),
         "futures": fut_flow,
     }
+
+    top100, market_totals = fetch_kr_top_stocks()
+    if not top100:
+        raise RuntimeError("국내 거래대금 상위 종목 데이터를 불러오지 못했습니다.")
+
+    mkt_sum = sum(market_totals.values())
+    if mkt_sum > 0:
+        mkt_pcts = {k: (v / mkt_sum) * 100.0 for k, v in market_totals.items()}
+    else:
+        mkt_pcts = {"KOSPI": 0.0, "KOSDAQ": 0.0}
+
+    mega_codes = fetch_kr_mega_cap_codes(top_n=10)
+    total_val = sum(s["val"] for s in top100)
+    mega_val = sum(s["val"] for s in top100 if s["code"] in mega_codes)
+    mega_pct = (mega_val / total_val * 100.0) if total_val > 0 else 0.0
+    if mega_pct >= 40.0:
+        mega_desc = "대형주 쏠림 매우 강함"
+    elif mega_pct >= 28.0:
+        mega_desc = "대형주 쏠림 강함"
+    elif mega_pct >= 18.0:
+        mega_desc = "대형주 쏠림 보통"
+    else:
+        mega_desc = "중소형주 분산 장세"
+
+    top5_val = top100[:5]
+    top5_up = sorted([s for s in top100 if s["rate"] > 0], key=lambda x: x["rate"], reverse=True)[:5]
+    top5_down = sorted([s for s in top100 if s["rate"] < 0], key=lambda x: x["rate"])[:5]
+    strong_stocks = [s for s in top100 if s["rate"] >= 5.0][:35]
+
     limit_ups = fetch_limit_up_stocks()
-    strong_stocks = fetch_strong_krx_stocks(min_rate=5.0)
     news_articles = fetch_market_news()
 
     analysis = generate_briefing_with_gemini(
-        traded_date_fmt, indices, flows, limit_ups, strong_stocks, news_articles
+        traded_date_fmt,
+        indices,
+        flows,
+        mkt_pcts,
+        mega_pct,
+        mega_desc,
+        top5_val,
+        top5_up,
+        top5_down,
+        limit_ups,
+        strong_stocks,
+        news_articles,
     )
 
     html_doc = render_briefing_html(
-        traded_date_fmt, updated_str, indices, flows, limit_ups, analysis, news_articles
+        traded_date_fmt,
+        tone,
+        updated_str,
+        indices,
+        flows,
+        mkt_pcts,
+        mega_pct,
+        mega_desc,
+        top5_val,
+        top5_up,
+        top5_down,
+        limit_ups,
+        analysis,
+        news_articles,
     )
 
     os.makedirs(SAVE_DIR, exist_ok=True)
