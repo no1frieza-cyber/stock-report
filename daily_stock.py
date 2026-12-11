@@ -504,7 +504,6 @@ def fetch_kr_market_cap_rank(code):
     if not code:
         return "-"
 
-    # 1차: 네이버 증권 PC 종목 메인 페이지 (코스피·코스닥 전 종목 공식 시가총액순위 제공)
     url = f"https://finance.naver.com/item/main.naver?code={code}"
     try:
         res = requests.get(url, headers=HEADERS, timeout=10)
@@ -523,7 +522,6 @@ def fetch_kr_market_cap_rank(code):
     except Exception as e:
         print(f"국내 시총 순위 조회 오류({code}): {e}")
 
-    # 2차 예비: 모바일 시가총액 순위 API 캐시 조회
     return _get_kr_mcap_fallback_map().get(code, "-")
 
 
@@ -660,7 +658,6 @@ def fetch_market_indicators():
             {"label": label, **(item or {"value": "-", "rate": "-", "direction": "flat"})}
         )
 
-    # 8) WTI 유가 (야후 파이낸스 CL=F)
     wti_item = None
     try:
         wti_item = _fetch_yahoo_indicator("CL=F", prefix="$")
@@ -670,7 +667,6 @@ def fetch_market_indicators():
         {"label": "WTI 유가", **(wti_item or {"value": "-", "rate": "-", "direction": "flat"})}
     )
 
-    # 9) VIX (네이버 우선, 실패 시 야후 파이낸스)
     vix_item = None
     try:
         res = requests.get("https://api.stock.naver.com/index/.VIX/basic", headers=HEADERS, timeout=10)
@@ -687,7 +683,6 @@ def fetch_market_indicators():
         {"label": "VIX", **(vix_item or {"value": "-", "rate": "-", "direction": "flat"})}
     )
 
-    # 10) 비트코인 (업비트 KRW-BTC)
     btc_item = None
     try:
         res = requests.get("https://api.upbit.com/v1/ticker?markets=KRW-BTC", headers=HEADERS, timeout=10)
@@ -1081,9 +1076,21 @@ def render_indicators_section(indicators, updated_str):
 
 
 def render_market_section(items, is_us=False):
+    brief_html = ""
+    if not is_us:
+        brief_html = """
+        <a class="latest-banner latest-brief" href="kr_close.html">
+          <div>
+            <div class="latest-tag">매일 17:30 자동 업데이트 · 팩트 기반 시황</div>
+            <div class="latest-title">📰 한국 증시 장마감 시황 브리핑 보기</div>
+          </div>
+          <span class="latest-arrow">→</span>
+        </a>
+        """
+
     if not items:
         msg = "아직 등록된 미국 증시 리포트가 없습니다." if is_us else "아직 등록된 국내 증시 리포트가 없습니다."
-        return f'<p class="empty">{msg}</p>'
+        return brief_html + f'<p class="empty">{msg}</p>'
 
     latest = items[0]
     d, t, m = latest["date"], latest["time"], latest["mode"]
@@ -1162,18 +1169,6 @@ def render_market_section(items, is_us=False):
             """
         )
 
-brief_html = ""
-    if not is_us:
-        brief_html = """
-        <a class="latest-banner latest-brief" href="kr_close.html">
-          <div>
-            <div class="latest-tag">매일 17:30 자동 업데이트 · 팩트 기반 시황</div>
-            <div class="latest-title">📰 한국 증시 장마감 시황 브리핑 보기</div>
-          </div>
-          <span class="latest-arrow">→</span>
-        </a>
-        """
-
     return brief_html + latest_html + filter_html + "".join(groups_html)
 
 
@@ -1241,7 +1236,7 @@ def build_index_html(report_filenames, indicators=None):
   .market-tab {{ border: 2px solid #cbd5e1; background: #fff; color: #334155; padding: 13px 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.15s; }}
   .market-tab:hover {{ border-color: #64748b; }}
   .market-tab.active {{ background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 3px 10px rgba(15,23,42,0.18); }}
-  .latest-banner {{ display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; text-decoration: none; padding: 18px 20px; border-radius: 14px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(37,99,235,0.22); }}
+  .latest-banner {{ display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; text-decoration: none; padding: 18px 20px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(37,99,235,0.22); }}
   .latest-banner.latest-us {{ background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 4px 12px rgba(5,150,105,0.22); }}
   .latest-banner.latest-brief {{ background: linear-gradient(135deg, #0f172a, #1e293b); box-shadow: 0 4px 12px rgba(15,23,42,0.22); border: 1px solid #334155; }}
   .latest-banner:hover {{ filter: brightness(1.05); }}
@@ -1581,7 +1576,6 @@ def safe_parse_gemini_json(raw_text):
     if start != -1 and end != -1 and end > start:
         text = text[start : end + 1]
 
-    # 1차: 표준 JSON 파싱
     try:
         data = json.loads(text)
         if isinstance(data, list):
@@ -1589,7 +1583,6 @@ def safe_parse_gemini_json(raw_text):
     except json.JSONDecodeError:
         pass
 
-    # 2차: trailing comma 제거 후 재시도
     cleaned = re.sub(r",\s*([\]}])", r"\1", text)
     try:
         data = json.loads(cleaned)
@@ -1598,7 +1591,6 @@ def safe_parse_gemini_json(raw_text):
     except json.JSONDecodeError:
         pass
 
-    # 3차: 문자열 내부에 깨진 따옴표가 있을 때 객체 블록 단위로 필드 복구
     recovered = []
     keys = ["name", "rate", "trading_value", "theme", "catalyst", "news_title", "news_link"]
     for block in re.findall(r"\{[^{}]*\}", cleaned, flags=re.DOTALL):
@@ -1680,7 +1672,6 @@ def main():
         print("조건 해당 종목 없음 (지표 갱신 및 안내 메시지 전송 완료)")
         return
 
-    # 시총 순위 조회
     print(f"급등 종목 {len(targets)}개 시총 순위 조회 중...")
     rank_map = {}
     norm_rank_map = {}
@@ -1810,14 +1801,11 @@ def main():
 
     items.sort(key=lambda x: val_map.get(str(x.get("name", "")).strip(), -1), reverse=True)
 
-    # 1) HTML 표 파일 저장
     html_path, html_doc = save_html_report(today, time_str, mode, items)
     print(f"HTML 표 파일 저장 완료: {html_path}")
 
-    # 2) GitHub Pages 업로드 + 10개 시장 지표 + 메인 페이지(index.html) 자동 갱신
     report_url, home_url = publish_to_github_pages(today, time_str, mode, html_doc)
 
-    # 3) 텔레그램 텍스트(웹 링크 + 홈 주소 포함) + HTML 파일 첨부 전송
     send_telegram(format_telegram_text(today, time_str, mode, items, report_url, home_url))
     caption = f"📊 {today} {time_str[:2]}:{time_str[2:]} {mode} 급등주 표 리포트 (거래대금순)"
     if home_url:
