@@ -222,7 +222,6 @@ def fetch_investor_trend(market_code):
     except Exception as e:
         print(f"모바일 수급 API 조회 오류({market_code}): {e}")
 
-    # 폴백: 네이버 PC 지수 페이지
     pc_url = f"https://finance.naver.com/sise/sise_index.naver?code={market_code}"
     try:
         res = requests.get(pc_url, headers=HEADERS, timeout=10)
@@ -433,9 +432,10 @@ def generate_briefing_with_gemini(traded_date_fmt, indices, flows, limit_ups, st
 """
 
     models_to_try = [
-        "gemini-2.5-flash",
         "gemini-3.5-flash-lite",
-        "gemini-2.0-flash",
+        "gemini-3.6-flash",
+        "gemini-3.8-flash",
+        "gemini-2.5-flash",
     ]
     last_err = None
     for model_name in models_to_try:
@@ -628,9 +628,9 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>한국 증시 장마감 시황 브리핑 · {html.escape(traded_date_fmt)}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap](https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap)" rel="stylesheet">
   <style>
     :root {{
       --paper: #FFFFFF;
@@ -835,10 +835,9 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
 def upload_overwrite_github(repo_path, content_str, commit_message):
     """GitHub Contents API로 고정 경로 파일 덮어쓰기 업로드"""
     if not GITHUB_TOKEN:
-        print("MY_GITHUB_TOKEN 미설정 → GitHub 업로드 생략")
-        return False
+        raise RuntimeError("MY_GITHUB_TOKEN 환경변수가 비어 있습니다.")
 
-    api_url = f"https://api.github.com/repos/{GITHUB_USER}/{GITHUB_REPO}/contents/{repo_path}"
+    api_url = f"[https://api.github.com/repos/](https://api.github.com/repos/){GITHUB_USER}/{GITHUB_REPO}/contents/{repo_path}"
     gh_headers = {
         "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github+json",
@@ -860,14 +859,13 @@ def upload_overwrite_github(repo_path, content_str, commit_message):
         print(f"GitHub 덮어쓰기 업로드 완료: {repo_path}")
         return True
 
-    print(f"GitHub 업로드 실패({repo_path}): {put_res.status_code} {put_res.text}")
-    return False
+    raise RuntimeError(f"GitHub 업로드 실패({repo_path}): {put_res.status_code} {put_res.text}")
 
 
 def send_telegram(text):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         return
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){TELEGRAM_TOKEN}/sendMessage"
     requests.post(
         url,
         json={"chat_id": TELEGRAM_CHAT_ID, "text": text[:4000], "disable_web_page_preview": True},
@@ -878,7 +876,7 @@ def send_telegram(text):
 def send_telegram_file(file_path, caption=""):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         return
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendDocument"
+    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){TELEGRAM_TOKEN}/sendDocument"
     with open(file_path, "rb") as f:
         requests.post(
             url,
@@ -952,3 +950,6 @@ def main():
     send_telegram_file(local_path, caption=f"📊 {traded_date_fmt} 한국 증시 장마감 브리핑")
     print("작업 완료!")
 
+
+if __name__ == "__main__":
+    main()
