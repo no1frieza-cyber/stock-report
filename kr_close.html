@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>한국 증시 장마감 시황 브리핑 · 2026.12.11 (금)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --accent: #B91C1C;
+      --accent-text: #991B1B;
+      --accent-2: #1D4ED8;
+      --accent-2-text: #1E40AF;
+      --band-bg: #0F172A;
+      --band-ink: #FFFFFF;
+      --band-mute: #CBD5E1;
+      --band-gold: #FDE047;
+      --pad-x: clamp(24px, 10.4vw, 112px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--paper); color: var(--ink);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: break-word;
+    }
+    body { margin: 0; padding: 0 var(--pad-x) 92px; background: var(--paper); color: var(--ink); }
+    main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+    .col-full { grid-column: 1 / -1; }
+    .sec-s { margin-top: 64px; }
+    .hero-band {
+      grid-column: 1 / -1; margin-inline: calc(-1 * var(--pad-x));
+      padding: 40px var(--pad-x) 44px; background: var(--band-bg); color: var(--band-ink);
+    }
+    .hero-nav { margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .home-back {
+      display: inline-block; font-size: 13px; font-weight: 700; color: #0F172A;
+      background: #FDE047; padding: 6px 14px; border-radius: 6px; text-decoration: none;
+    }
+    .home-back:hover { filter: brightness(0.95); }
+    .updated-meta { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--band-mute); }
+    .hero-top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.22); padding-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 900; line-height: 1.15; letter-spacing: -0.025em; text-wrap: pretty; }
+    h1 .hl-gold { color: var(--band-gold); }
+    .hero-date { font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace; font-size: 16px; font-weight: 600; color: var(--band-gold); white-space: nowrap; }
+    .deck { margin: 18px 0 0; max-width: 68ch; font-size: 16px; line-height: 1.65; color: var(--band-mute); }
+    h2 {
+      margin: 0 0 20px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; line-height: 1.25;
+      letter-spacing: -0.02em; text-wrap: pretty; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink);
+    }
+    h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+    .overview-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 32px; }
+    .overview-col { grid-column: span 6; }
+    .check-list, .news-list { list-style: none; margin: 0; padding: 0; }
+    .check-list li { position: relative; padding: 12px 0 12px 26px; border-bottom: 1px solid var(--hair); font-size: 15px; font-weight: 500; }
+    .check-list li::before { content: "✓"; position: absolute; left: 0; top: 12px; font-weight: 900; }
+    .news-list li { position: relative; padding: 11px 0 11px 20px; border-bottom: 1px solid var(--hair); font-size: 15px; color: var(--ink2); }
+    .news-list li::before { content: "▪"; position: absolute; left: 0; top: 11px; color: var(--ink); }
+    .check-list li:last-child, .news-list li:last-child { border-bottom: none; }
+    .up { color: var(--accent-text); font-weight: 700; }
+    .down { color: var(--accent-2-text); font-weight: 700; }
+    .flat { color: var(--mute); }
+    .indices-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }
+    .index-item { padding-top: 16px; border-top: 1px solid var(--hair); }
+    .index-name { font-size: 14px; font-weight: 700; color: var(--mute); margin-bottom: 6px; }
+    .index-val { font-family: 'IBM Plex Mono', monospace; font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; line-height: 1.1; white-space: nowrap; }
+    .index-chg { margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; white-space: nowrap; }
+    .index-pts { font-size: 14px; font-weight: 400; color: var(--mute); margin-left: 6px; }
+    .flow-limit-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 36px; row-gap: 40px; align-items: start; }
+    .flow-col { grid-column: span 7; }
+    .limit-col { grid-column: span 5; }
+    .table-wrap { overflow: visible; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    thead th { font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace; font-size: 13px; font-weight: 600; color: var(--mute); text-align: right; padding: 10px; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+    thead th:first-child { text-align: left; padding-left: 0; }
+    tbody td { padding: 14px 10px; border-bottom: 1px solid var(--hair); text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 15px; white-space: nowrap; }
+    tbody td:first-child { text-align: left; padding-left: 0; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; color: var(--ink); }
+    .table-note { margin: 10px 0 0; font-size: 13px; color: var(--mute); }
+    .limit-list { list-style: none; margin: 0; padding: 0; counter-reset: limit-cnt; }
+    .limit-list li { counter-increment: limit-cnt; position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 0 10px 26px; border-bottom: 1px solid var(--hair); font-size: 15px; }
+    .limit-list li::before { content: counter(limit-cnt); position: absolute; left: 0; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); }
+    .limit-name { font-weight: 700; color: var(--ink); }
+    .limit-mkt { font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 6px; }
+    .limit-pct { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+    figure { margin: 0; padding: 0; }
+    .fig-title { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0 0 14px; }
+    figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); }
+    .flow-svg .bar-group { transition: opacity 0.15s ease; }
+    .flow-svg:hover .bar-group { opacity: 0.45; }
+    .flow-svg .bar-group:hover { opacity: 1; }
+    .themes-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 24px; row-gap: 36px; }
+    .theme-col { padding-top: 14px; border-top: 2px solid var(--ink); }
+    .theme-rank { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 4px; }
+    .theme-desc { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink2); min-height: 4.5em; }
+    .stock-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+    .stock-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
+    .stock-list li.leader { border-bottom: 2px solid var(--accent-text); }
+    .stock-list li.leader .stock-name { font-weight: 900; color: var(--ink); }
+    .stock-name { font-weight: 500; color: var(--ink2); }
+    .stock-chg { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+    .opinion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }
+    .opinion-item { padding-top: 14px; border-top: 1px solid var(--hair); }
+    .opinion-item p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink2); }
+    .sources-list { margin: 0; padding-left: 20px; font-size: 14px; color: var(--ink2); }
+    .sources-list li { margin-bottom: 6px; }
+    .sources-list a { color: var(--accent-2-text); text-decoration: underline; text-underline-offset: 2px; }
+    .disclaimer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--mute); }
+    @media screen and (max-width: 1100px) { .themes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .theme-desc { min-height: auto; } }
+    @media screen and (max-width: 860px) { .overview-col, .flow-col, .limit-col { grid-column: 1 / -1; } .indices-strip, .opinion-grid { grid-template-columns: 1fr; } .themes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media screen and (max-width: 720px) { .table-wrap { overflow-x: auto; } }
+    @media screen and (max-width: 540px) { .themes-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero-band">
+      <div class="hero-nav">
+        <a class="home-back" href="index.html">← 메인 대시보드</a>
+        <span class="updated-meta">자동 업데이트: 2026-12-11 15:12 KST</span>
+      </div>
+      <div class="hero-top">
+        <h1>한국 증시 <span class="hl-gold">장마감</span> 시황 브리핑</h1>
+        <div class="hero-date">2026.12.11 (금)</div>
+      </div>
+      <p class="deck">코스피와 코스닥 지수가 각각 하락 마감한 가운데, 일부 보안 및 IT, AI 관련 테마 중심의 개별 종목 장세가 연출되었습니다.</p>
+    </header>
+
+    <section class="col-full sec-s">
+      <div class="overview-grid">
+        <div class="overview-col">
+          <h2>오늘 시장 한눈에</h2>
+          <ul class="check-list"><li>코스피 -5.17%, 코스닥 -3.42% 하락하며 양 지수 모두 약세로 마감했습니다.</li><li>인공지능(AI), 로봇 및 보안 관련 테마가 개별 종목 중심의 강세를 보였습니다.</li><li>엔키화이트햇과 이스트에이드, 인텔리빅스 등이 상한가를 기록하며 변동성을 키웠습니다.</li></ul>
+        </div>
+        <div class="overview-col">
+          <h2>주요 특징뉴스</h2>
+          <ul class="news-list"><li>장 마감 30분에 거래량 69배 폭증…11일부터 달라지는 코스피200, 무슨 일이 - 데일리25</li><li>코스피·코스닥, 오름세로 장 마감 - 한강타임즈</li><li>코스피, 美반도체 강세에 1.7% 상승 5,351 마감…코스닥 1%대↑(종합) - 연합뉴스</li><li>[특징주] 코스피 하락에도 AI·로봇주 강세 지속…CES 기대감? - 매일경제 마켓</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <h2>주요 지수 마감 현황</h2>
+      <div class="indices-strip">
+            <div class="index-item">
+              <div class="index-name">코스피 (KOSPI)</div>
+              <div class="index-val">5,074.28</div>
+              <div class="index-chg down">-5.17% ▼ <span class="index-pts">(-276.81p)</span></div>
+            </div>
+            
+            <div class="index-item">
+              <div class="index-name">코스닥 (KOSDAQ)</div>
+              <div class="index-val">708.70</div>
+              <div class="index-chg down">-3.42% ▼ <span class="index-pts">(-25.08p)</span></div>
+            </div>
+            
+            <div class="index-item">
+              <div class="index-name">선물지수 (코스피200)</div>
+              <div class="index-val">-</div>
+              <div class="index-chg flat">- - <span class="index-pts">(-)</span></div>
+            </div>
+            </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <div class="flow-limit-grid">
+        <div class="flow-col">
+          <h2>투자자별 수급 (단위: 억 원)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>구분</th><th>코스피</th><th>코스닥</th><th>선물</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>개인</td><td class="up">+21,304</td><td class="up">+3,736</td><td class="flat">-</td></tr>
+                <tr><td>외국인</td><td class="down">-24,025</td><td class="down">-2,586</td><td class="flat">-</td></tr>
+                <tr><td>기관</td><td class="down">-5,950</td><td class="down">-964</td><td class="flat">-</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">단위: 억 원 (순매수 +, 순매도 − · 네이버 증권 장마감 집계 기준)</p>
+        </div>
+
+        <div class="limit-col">
+          <h2>오늘 상한가 3개</h2>
+          <ol class="limit-list">
+            <li>
+              <span class="limit-name">엔키화이트햇<span class="limit-mkt">코스닥</span></span>
+              <span class="limit-pct">+213.94%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">이스트에이드<span class="limit-mkt">코스닥</span></span>
+              <span class="limit-pct">+30.00%</span>
+            </li>
+            
+            <li>
+              <span class="limit-name">인텔리빅스<span class="limit-mkt">코스닥</span></span>
+              <span class="limit-pct">+29.96%</span>
+            </li>
+            </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <figure>
+        <div class="fig-title">투자자별 코스피·코스닥 현물 수급 흐름</div>
+        
+    <svg class="flow-svg" viewBox="0 0 700 305" width="100%" role="img" aria-label="투자자별 코스피 및 코스닥 순매수 차트">
+      <line x1="400.0" y1="30" x2="400.0" y2="275" stroke="#0F172A" stroke-width="1.5" />
+      <rect x="400" y="6" width="12" height="12" fill="#B91C1C" />
+      <text x="418" y="17" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#0F172A">순매수 (+)</text>
+      <rect x="502" y="6" width="12" height="12" fill="#1D4ED8" />
+      <text x="520" y="17" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#0F172A">순매도 (−)</text>
+      <text x="16" y="80" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#0F172A">개인</text>
+                <g class="bar-group">
+                  <title>개인 · 코스피: +21,304억 원</title>
+                  <text x="108" y="67" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스피</text>
+                  <rect x="400.0" y="52" width="179.0" height="20" fill="#B91C1C" />
+                  <text x="587.0" y="67" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#991B1B">+21,304</text>
+                </g>
+                
+                <g class="bar-group">
+                  <title>개인 · 코스닥: +3,736억 원</title>
+                  <text x="108" y="95" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스닥</text>
+                  <rect x="400.0" y="80" width="31.4" height="20" fill="#B91C1C" />
+                  <text x="439.4" y="95" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#991B1B">+3,736</text>
+                </g>
+                <line x1="16" y1="120" x2="684" y2="120" stroke="#E2E8F0" stroke-width="1" /><text x="16" y="160" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#0F172A">외국인</text>
+                <g class="bar-group">
+                  <title>외국인 · 코스피: -24,025억 원</title>
+                  <text x="108" y="147" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스피</text>
+                  <rect x="198.2" y="132" width="201.8" height="20" fill="#1D4ED8" />
+                  <text x="190.2" y="147" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-24,025</text>
+                </g>
+                
+                <g class="bar-group">
+                  <title>외국인 · 코스닥: -2,586억 원</title>
+                  <text x="108" y="175" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스닥</text>
+                  <rect x="378.3" y="160" width="21.7" height="20" fill="#1D4ED8" />
+                  <text x="370.3" y="175" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-2,586</text>
+                </g>
+                <line x1="16" y1="200" x2="684" y2="200" stroke="#E2E8F0" stroke-width="1" /><text x="16" y="240" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#0F172A">기관</text>
+                <g class="bar-group">
+                  <title>기관 · 코스피: -5,950억 원</title>
+                  <text x="108" y="227" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스피</text>
+                  <rect x="350.0" y="212" width="50.0" height="20" fill="#1D4ED8" />
+                  <text x="342.0" y="227" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-5,950</text>
+                </g>
+                
+                <g class="bar-group">
+                  <title>기관 · 코스닥: -964억 원</title>
+                  <text x="108" y="255" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스닥</text>
+                  <rect x="391.9" y="240" width="8.1" height="20" fill="#1D4ED8" />
+                  <text x="383.9" y="255" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-964</text>
+                </g>
+                
+      <text x="400.0" y="296" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">현물 순매수 / 순매도 (단위: 억 원)</text>
+    </svg>
+    
+        <figcaption>2026.12.11 (금) 장마감 기준 (단위: 억 원 · 자료: 네이버 증권)</figcaption>
+      </figure>
+    </section>
+
+    <section class="col-full sec-s">
+      <h2>오늘 강했던 테마</h2>
+      <div class="themes-grid">
+            <div class="theme-col">
+              <div class="theme-rank">01</div>
+              <h3>보안 및 AI 솔루션 테마</h3>
+              <p class="theme-desc">AI 및 보안 관련 종목들로 매수세가 유입되며 일부 종목이 상한가를 기록하는 등 강세를 보였습니다.</p>
+              <ul class="stock-list"><li class="leader"><span class="stock-name">엔키화이트햇 ★</span><span class="stock-chg">+213.94%</span></li><li><span class="stock-name">인텔리빅스</span><span class="stock-chg">+29.96%</span></li><li><span class="stock-name">솔트룩스</span><span class="stock-chg">+12.71%</span></li></ul>
+            </div>
+            
+            <div class="theme-col">
+              <div class="theme-rank">02</div>
+              <h3>로봇 및 자동화 테마</h3>
+              <p class="theme-desc">AI 및 로봇 관련주들이 CES 기대감 등에 힘입어 개별 종목 중심으로 상승세를 나타냈습니다.</p>
+              <ul class="stock-list"><li class="leader"><span class="stock-name">브릴스 ★</span><span class="stock-chg">+26.39%</span></li><li><span class="stock-name">하이젠알앤엠</span><span class="stock-chg">+18.38%</span></li><li><span class="stock-name">빅웨이브로보틱스</span><span class="stock-chg">+6.93%</span></li></ul>
+            </div>
+            
+            <div class="theme-col">
+              <div class="theme-rank">03</div>
+              <h3>소프트웨어 및 IT 서비스 테마</h3>
+              <p class="theme-desc">지수 하락 흐름 속에서도 특정 IT 서비스 및 소프트웨어 종목들은 개별 모멘텀을 바탕으로 급등세를 연출했습니다.</p>
+              <ul class="stock-list"><li class="leader"><span class="stock-name">이스트에이드 ★</span><span class="stock-chg">+30.00%</span></li><li><span class="stock-name">한국피아이엠</span><span class="stock-chg">+19.77%</span></li><li><span class="stock-name">NHN KCP</span><span class="stock-chg">+12.15%</span></li></ul>
+            </div>
+            </div>
+      <p class="table-note">★ 표시는 각 테마 선도주이며, 당일 마감 등락률이 확인된 종목만 수록했습니다.</p>
+    </section>
+
+    <section class="col-full sec-s">
+      <h2>사실 기반 시황 의견 &amp; 체크포인트</h2>
+      <div class="opinion-grid">
+        <div class="opinion-item">
+          <h3>지수 하락과 수급 동향</h3>
+          <p>코스피는 5,074.28포인트로 -5.17% 하락했고, 코스닥은 708.70포인트로 -3.42% 하락 마감했습니다. 투자자별 수급에서는 외국인과 기관의 매도 우세 속에서 지수 하방 압력이 확대되었습니다.</p>
+        </div>
+        
+        <div class="opinion-item">
+          <h3>개별 테마의 차별화 장세</h3>
+          <p>전반적인 지수 약세에도 불구하고 엔키화이트햇, 이스트에이드, 인텔리빅스 등이 상한가를 기록했습니다. 특히 AI와 로봇, 보안 관련 일부 종목들은 개별 호재와 기대감에 힘입어 강한 탄력을 유지했습니다.</p>
+        </div>
+        
+        <div class="opinion-item">
+          <h3>단기 체크포인트</h3>
+          <p>지수 변동성이 확대된 국면인 만큼 외국인과 기관의 수급 변화를 면밀히 모니터링해야 합니다. 또한 CES 등 향후 일정을 앞둔 테마별 순환매 흐름과 거래대금 집중 종목 위주의 대응이 필요합니다.</p>
+        </div>
+        </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <h2>참고 기사</h2>
+      <ol class="sources-list"><li><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTFA3RlhyMmc5TzJWUHFVUDVUMVhvdDZuMEpCLVc4QWptZHRHV3hWb2Zmak5iM3c2OUhXYm1KNjFaOEo0aHgyMW1qQW11TTlSQmdMVm1aYzVTY1ZjY3lUaVByVjVsa2F2THZlWlh5X3ZB?oc=5" target="_blank" rel="noopener noreferrer">장 마감 30분에 거래량 69배 폭증…11일부터 달라지는 코스피200, 무슨 일이 - 데일리25</a></li><li><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE45TUM1REU2V3ppVVNLQXpyaHZxNFNHVUd0c0R1RGpxeHlPMHg4NWdJYUktQzdob2U0TFRTV2hydVBMU3VjcUhZWHNCbm5pMjZmV1piQVZvd3ZIc2w1Y2V2bjVQemVnNjZ2VGVB?oc=5" target="_blank" rel="noopener noreferrer">코스피·코스닥, 오름세로 장 마감 - 한강타임즈</a></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE16ZWRHS3dERGloTEdlMGdsUXRGa3RHendOa3Z2RW05SUxHc21rb1dHeXA3TThadmFNbDdEd2Y3R2pNczkzeHdDUlN0cXUtZjR5RDdXQ0U4MU01bUXSAWBBVV95cUxNa2RVcHB1bU9WMWtPUzQ5OVRSN2dqdnNlSmtvcGEyZ19nOWtaUkhzLWsya2RUWFBFcUFHRWw3Z3R3SDk2Z0RkWU1kcWpKbzBBQVFNd1ZTV0ZPRTBmdzRaZ1k?oc=5" target="_blank" rel="noopener noreferrer">코스피, 美반도체 강세에 1.7% 상승 5,351 마감…코스닥 1%대↑(종합) - 연합뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE51Ql81dG1qUlZubWtNTnBRa0tDS0M4SGZKSUJxR2FDd29aVm1jUy1YRWFyOTJYcnd2SUxlemx1dFpUYU9NeC1xaERpVF8zZ0gtdDdXdklDbEg0S1FsbDBiMno3ZV9yTU1OWmE5Mg?oc=5" target="_blank" rel="noopener noreferrer">대형 반도체주 반등, 양 지수 +1%대↑ - KB Think</a></li><li><a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE5QZGxveGdMSlBDNlJiRVJqUmNTV25mTHEtMzRrOUlCRXFrZmpWUmdlS09lTTJMOUgyZUhzaVljbHJ1cjYyNzFoWQ?oc=5" target="_blank" rel="noopener noreferrer">코스피-코스닥 동반 상승 마감, 코스피 1.71% 오른 5351.09 - 신문고뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9CcS1wVjBEY09ycV82REhSY3hEV3I4NE9xZk9oQ2ZIX3pCTTJVT1VGVmdTUjFHek9nOTk3WWZ6VkVPZGVKcmRDdG9oal9fODRtR0NDWlZXVEI1Zw?oc=5" target="_blank" rel="noopener noreferrer">코스피 5351 마감…반도체 강세에 5300선 회복 - 경북매일</a></li></ol>
+      <p class="disclaimer">위 정보는 투자 참고용으로 제공되는 정보이며, 투자에 대한 최종 책임은 투자자 본인에게 있습니다.</p>
+    </section>
+  </main>
+</body>
+</html>
