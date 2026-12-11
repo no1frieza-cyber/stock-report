@@ -2,7 +2,7 @@ name: KR Market Close Briefing
 
 on:
   schedule:
-    - cron: '30 8 * * 1-5' # 평일 오후 5시 30분 KST (UTC 08:30)
+    - cron: '30 7 * * 1-5' # 평일(월~금) 16:30 KST
   workflow_dispatch:
     inputs:
       force:
