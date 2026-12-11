@@ -43,6 +43,7 @@ HOST_GH_API = ["api", "github", "com"]
 HOST_GH_WEB = ["github", "com"]
 HOST_TG_API = ["api", "telegram", "org"]
 SISE_PATH = "/sise/sise_index" + ".naver"
+DEAL_TREND_PATH = "/sise/investorDealTrendDay" + ".naver"
 
 HEADERS = {
     "User-Agent": (
@@ -222,64 +223,30 @@ def fetch_naver_index(code, label):
     return result
 
 
-def fetch_kospi200_futures():
-    """네이버 증권 선물 페이지에서 코스피200 선물 종가·등락률·투자자별 수급 파싱"""
-    fut_index = {
-        "name": "선물지수 (코스피200)",
-        "close": "-",
-        "change": "-",
-        "rate": 0.0,
-        "rate_str": "-",
-        "direction": "flat",
-    }
+def fetch_futures_flow(traded_date):
+    """네이버 증권 일별 투자자별 매매동향(선물 sosok=03)에서 개인·외국인·기관 순매수(억 원) 조회"""
     fut_flow = {"personal": None, "foreign": None, "institution": None}
-
-    url = mkurl(HOST_FIN_NAVER, f"{SISE_PATH}?code=FUT")
+    bizdate = traded_date if len(str(traded_date)) == 8 else datetime.now().strftime("%Y%m%d")
+    url = mkurl(HOST_FIN_NAVER, f"{DEAL_TREND_PATH}?bizdate={bizdate}&sosok=03&page=1")
     try:
         res = requests.get(url, headers=HEADERS, timeout=10)
         if res.status_code != 200:
-            return fut_index, fut_flow
-        raw = res.content
-        text = raw.decode("cp949", errors="ignore")
-        if "코스피200" not in text and "선물" not in text:
-            text = raw.decode("utf-8", errors="ignore")
-
-        m_val = re.search(r'id="now_value"[^>]*>([\d,\.]+)<', text)
-        m_chg = re.search(r'id="change_value_and_rate"[^>]*>(.*?)</span>', text, re.DOTALL)
-        if m_val:
-            fut_index["close"] = m_val.group(1).strip()
-        if m_chg:
-            clean_chg = re.sub(r"<[^>]+>", " ", m_chg.group(1))
-            clean_chg = re.sub(r"\s+", " ", clean_chg).strip()
-            nums = re.findall(r"([+-]?\d+(?:\.\d+)?)", clean_chg)
-            if len(nums) >= 2:
-                pts = parse_float(nums[0])
-                pct = parse_float(nums[1])
-                is_down = "하락" in clean_chg or "-" in clean_chg
-                if is_down:
-                    pts, pct = -abs(pts), -abs(pct)
-                    fut_index["direction"] = "down"
-                    fut_index["change"] = f"{pts:,.2f}p"
-                    fut_index["rate_str"] = f"{pct:.2f}%"
-                elif pct > 0:
-                    fut_index["direction"] = "up"
-                    fut_index["change"] = f"+{pts:,.2f}p"
-                    fut_index["rate_str"] = f"+{pct:.2f}%"
-                else:
-                    fut_index["direction"] = "flat"
-                    fut_index["change"] = "0.00p"
-                    fut_index["rate_str"] = "0.00%"
-                fut_index["rate"] = pct
-
-        for label, key in (("개인", "personal"), ("외국인", "foreign"), ("기관", "institution")):
-            m_flow = re.search(rf"{label}\s*</dt>\s*<dd[^>]*>\s*<span[^>]*>([+-]?[\d,]+)억", text)
-            if m_flow:
-                fut_flow[key] = parse_int(m_flow.group(1))
+            return fut_flow
+        text = res.content.decode("cp949", errors="ignore")
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", text, flags=re.DOTALL)
+        for row in rows:
+            cells = [
+                re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", c))
+                for c in re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.DOTALL)
+            ]
+            if len(cells) >= 4 and re.match(r"^\d{2}\.\d{2}\.\d{2}$", cells[0]):
+                fut_flow["personal"] = parse_int(cells[1])
+                fut_flow["foreign"] = parse_int(cells[2])
+                fut_flow["institution"] = parse_int(cells[3])
+                break
     except Exception as e:
-        print(f"선물 조회 오류: {e}")
-
-    return fut_index, fut_flow
-
+        print(f"선물 수급 조회 오류: {e}")
+    return fut_flow
 
 def fetch_investor_trend(market_code):
     """네이버 모바일 투자자별 매매동향 API(억 원) 조회 (실패 시 PC 페이지 폴백)"""
@@ -1185,8 +1152,9 @@ def main():
     if kospi["close"] == "-" and kosdaq["close"] == "-":
         raise RuntimeError("코스피·코스닥 지수 데이터 수집에 실패해 덮어쓰기를 중단했습니다.")
 
-    futures, fut_flow = fetch_kospi200_futures()
-    indices = [kospi, kosdaq, futures]
+    kospi200 = fetch_naver_index("KPI200", "코스피 200 (KOSPI 200)")
+    fut_flow = fetch_futures_flow(traded_date)
+    indices = [kospi, kosdaq, kospi200]
     tone = classify_market_tone(indices)
 
     flows = {
