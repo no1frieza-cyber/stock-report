@@ -40,6 +40,7 @@ HOST_GNEWS = ["news", "google", "com"]
 HOST_GFONT = ["fonts", "googleapis", "com"]
 HOST_GSTATIC = ["fonts", "gstatic", "com"]
 HOST_GH_API = ["api", "github", "com"]
+HOST_GH_WEB = ["github", "com"]
 HOST_TG_API = ["api", "telegram", "org"]
 SISE_PATH = "/sise/sise_index" + ".naver"
 
@@ -857,10 +858,9 @@ def render_briefing_html(traded_date_fmt, updated_str, indices, flows, limit_ups
 
 
 def upload_overwrite_github(repo_path, content_str, commit_message):
-    """GitHub Contents API로 고정 경로 파일 덮어쓰기 업로드"""
+    """GitHub Contents API로 고정 경로 파일 덮어쓰기 업로드 (실패 시 예외 발생)"""
     if not GITHUB_TOKEN:
-        print("MY_GITHUB_TOKEN 미설정 → GitHub 업로드 생략")
-        return False
+        raise RuntimeError("MY_GITHUB_TOKEN 환경변수가 설정되지 않았습니다.")
 
     api_url = mkurl(HOST_GH_API, f"/repos/{GITHUB_USER}/{GITHUB_REPO}/contents/{repo_path}")
     gh_headers = {
@@ -873,6 +873,8 @@ def upload_overwrite_github(repo_path, content_str, commit_message):
     get_res = requests.get(api_url, headers=gh_headers, timeout=15)
     if get_res.status_code == 200:
         sha = get_res.json().get("sha")
+    elif get_res.status_code != 404:
+        raise RuntimeError(f"GitHub 기존 파일 조회 실패 ({get_res.status_code}): {get_res.text[:200]}")
 
     encoded = base64.b64encode(content_str.encode("utf-8")).decode("utf-8")
     payload = {"message": commit_message, "content": encoded}
@@ -884,8 +886,7 @@ def upload_overwrite_github(repo_path, content_str, commit_message):
         print(f"GitHub 덮어쓰기 업로드 완료: {repo_path}")
         return True
 
-    print(f"GitHub 업로드 실패({repo_path}): {put_res.status_code} {put_res.text}")
-    return False
+    raise RuntimeError(f"GitHub 업로드 실패 ({put_res.status_code}): {put_res.text[:200]}")
 
 
 def send_telegram(text):
@@ -899,17 +900,21 @@ def send_telegram(text):
     )
 
 
-def send_telegram_file(file_path, caption=""):
-    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        return
-    url = mkurl(HOST_TG_API, f"/bot{TELEGRAM_TOKEN}/sendDocument")
-    with open(file_path, "rb") as f:
-        requests.post(
-            url,
-            data={"chat_id": TELEGRAM_CHAT_ID, "caption": caption},
-            files={"document": f},
-            timeout=15,
-        )
+def notify_failure(err):
+    """자동 업데이트 실패 시 텔레그램으로 즉시 오류 알림 발송"""
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
+    actions_url = mkurl(HOST_GH_WEB, f"/{GITHUB_USER}/{GITHUB_REPO}/actions")
+    msg = (
+        f"🚨 [한국 증시 장마감 브리핑] 자동 업데이트 실패\n"
+        f"- 시각: {now_str} KST\n"
+        f"- 원인: {type(err).__name__}: {str(err)[:350]}\n"
+        f"- 로그 확인: {actions_url}"
+    )
+    try:
+        send_telegram(msg)
+        print("텔레그램 실패 알림 발송 완료")
+    except Exception as tg_err:
+        print(f"텔레그램 실패 알림 발송 중 오류: {tg_err}")
 
 
 def main():
@@ -929,6 +934,9 @@ def main():
     print(f"[{traded_date_fmt}] 한국 증시 장마감 팩트 데이터 수집 시작...")
     kospi = fetch_naver_index("KOSPI", "코스피 (KOSPI)")
     kosdaq = fetch_naver_index("KOSDAQ", "코스닥 (KOSDAQ)")
+    if kospi["close"] == "-" and kosdaq["close"] == "-":
+        raise RuntimeError("코스피·코스닥 지수 데이터 수집에 실패해 덮어쓰기를 중단했습니다.")
+
     futures, fut_flow = fetch_kospi200_futures()
     indices = [kospi, kosdaq, futures]
 
@@ -955,27 +963,20 @@ def main():
         f.write(html_doc)
     print(f"로컬 저장 완료: {local_path}")
 
-    ok = upload_overwrite_github(
+    upload_overwrite_github(
         TARGET_REPO_PATH,
         html_doc,
         f"Update KR close briefing ({traded_date_fmt})",
     )
 
     page_url = mkurl([GITHUB_USER.lower(), "github", "io"], f"/{GITHUB_REPO}/{TARGET_REPO_PATH}")
-    summary_lines = [
-        f"📊 한국 증시 장마감 브리핑 ({traded_date_fmt})",
-        f"- 코스피: {kospi['close']} ({kospi['rate_str']}) | 코스닥: {kosdaq['close']} ({kosdaq['rate_str']})",
-        f"- 상한가: {len(limit_ups)}개",
-        "",
-        *[f"✓ {b}" for b in analysis.get("overview_bullets", [])[:3]],
-    ]
-    if ok:
-        summary_lines.append(f"\n🌐 웹에서 보기(최신): {page_url}")
-
-    send_telegram("\n".join(summary_lines))
-    send_telegram_file(local_path, caption=f"📊 {traded_date_fmt} 한국 증시 장마감 브리핑")
-    print("작업 완료!")
+    send_telegram(f"✅ 한국 증시 장마감 브리핑 업데이트 완료 ({traded_date_fmt})\n{page_url}")
+    print("한국 증시 장마감 웹페이지 업데이트 완료!")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        notify_failure(exc)
+        raise
