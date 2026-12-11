@@ -1117,6 +1117,68 @@ def render_market_section(items, is_us=False):
         msg = "아직 등록된 미국 증시 리포트가 없습니다." if is_us else "아직 등록된 국내 증시 리포트가 없습니다."
         return brief_html + f'<p class="empty">{msg}</p>'
 
+    filter_html = ""
+    if not is_us:
+        filter_html = """
+        <div class="filters">
+          <button class="filter-btn active" data-filter="ALL">전체</button>
+          <button class="filter-btn" data-filter="KRX">KRX 정규장</button>
+          <button class="filter-btn" data-filter="NXT">NXT 프리·애프터</button>
+        </div>
+        """
+
+    grouped = defaultdict(list)
+    for item in items:
+        grouped[item["date"]].append(item)
+
+    today_str = datetime.now().strftime("%Y%m%d")
+    groups_html = []
+    for date_key in sorted(grouped.keys(), reverse=True):
+        fmt_date = f"{date_key[:4]}-{date_key[4:6]}-{date_key[6:]}"
+        open_attr = " open" if date_key >= today_str else ""
+        cards = []
+        for item in grouped[date_key]:
+            t = item["time"]
+            m = item["mode"]
+            fmt_time = f"{t[:2]}:{t[2:]}"
+            if m == "US":
+                badge_cls = "badge-us"
+                session_label = "미국 정규장 마감"
+            elif m == "KRX":
+                badge_cls = "badge-krx"
+                session_label = "정규장"
+            else:
+                badge_cls = "badge-nxt"
+                session_label = "프리마켓" if int(t[:2]) < 9 else "애프터마켓"
+            href = f"reports/{html.escape(item['filename'])}"
+            cards.append(
+                f"""
+                <a class="report-card" data-mode="{m}" href="{href}">
+                  <div class="card-left">
+                    <span class="badge {badge_cls}">{m}</span>
+                    <span class="card-time">{fmt_time}</span>
+                    <span class="card-session">{session_label}</span>
+                  </div>
+                  <span class="card-arrow">열기 →</span>
+                </a>
+                """
+            )
+        groups_html.append(
+            f"""
+            <details class="date-group" data-date="{date_key}"{open_attr}>
+              <summary class="date-title">
+                <span>📅 {fmt_date} <span class="date-count">({len(cards)}건)</span></span>
+                <span class="date-toggle"></span>
+              </summary>
+              <div class="card-grid">
+                {''.join(cards)}
+              </div>
+            </details>
+            """
+        )
+
+    return brief_html + filter_html + "".join(groups_html)
+
     latest = items[0]
     d, t, m = latest["date"], latest["time"], latest["mode"]
     latest_label = f"{d[:4]}-{d[4:6]}-{d[6:]} {t[:2]}:{t[2:]} ({m})"
