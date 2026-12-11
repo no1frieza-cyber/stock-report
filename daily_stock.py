@@ -1162,7 +1162,19 @@ def render_market_section(items, is_us=False):
             """
         )
 
-    return latest_html + filter_html + "".join(groups_html)
+brief_html = ""
+    if not is_us:
+        brief_html = """
+        <a class="latest-banner latest-brief" href="kr_close.html">
+          <div>
+            <div class="latest-tag">매일 17:30 자동 업데이트 · 팩트 기반 시황</div>
+            <div class="latest-title">📰 한국 증시 장마감 시황 브리핑 보기</div>
+          </div>
+          <span class="latest-arrow">→</span>
+        </a>
+        """
+
+    return brief_html + latest_html + filter_html + "".join(groups_html)
 
 
 def build_index_html(report_filenames, indicators=None):
@@ -1231,6 +1243,7 @@ def build_index_html(report_filenames, indicators=None):
   .market-tab.active {{ background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 3px 10px rgba(15,23,42,0.18); }}
   .latest-banner {{ display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; text-decoration: none; padding: 18px 20px; border-radius: 14px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(37,99,235,0.22); }}
   .latest-banner.latest-us {{ background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 4px 12px rgba(5,150,105,0.22); }}
+  .latest-banner.latest-brief {{ background: linear-gradient(135deg, #0f172a, #1e293b); box-shadow: 0 4px 12px rgba(15,23,42,0.22); border: 1px solid #334155; }}
   .latest-banner:hover {{ filter: brightness(1.05); }}
   .latest-tag {{ font-size: 12px; opacity: 0.85; margin-bottom: 4px; }}
   .latest-title {{ font-size: 17px; font-weight: 700; }}
