@@ -1,0 +1,35 @@
+name: KR Market Close Briefing
+
+on:
+  schedule:
+    - cron: '30 8 * * 1-5' # 평일 오후 5시 30분 KST (UTC 08:30)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '휴장일에도 직전 거래일 기준으로 강제 실행'
+        type: boolean
+        default: true
+
+jobs:
+  run-kr-close:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Seoul
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MY_GITHUB_TOKEN: ${{ secrets.MY_GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests feedparser google-genai
+      - name: Run KR close briefing
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            python kr_close_brief.py --force
+          else
+            python kr_close_brief.py
+          fi
