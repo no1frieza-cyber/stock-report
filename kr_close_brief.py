@@ -44,6 +44,7 @@ HOST_GH_WEB = ["github", "com"]
 HOST_TG_API = ["api", "telegram", "org"]
 SISE_PATH = "/sise/sise_index" + ".naver"
 DEAL_TREND_PATH = "/sise/investorDealTrendDay" + ".naver"
+THEME_PATH = "/sise/theme" + ".naver"
 
 HEADERS = {
     "User-Agent": (
@@ -53,7 +54,7 @@ HEADERS = {
     )
 }
 
-EXCLUDED_KEYWORDS = ("ETF", "ETN", "인버스", "곱버스")
+EXCLUDED_KEYWORDS = ("ETF", "ETN", "인버스", "곱버스", "스팩", "SPAC")
 ETF_BRANDS = (
     "KODEX", "TIGER", "RISE", "ACE", "SOL", "HANARO", "PLUS",
     "KIWOOM", "KOSEF", "KBSTAR", "ARIRANG", "TIMEFOLIO", "WON",
@@ -170,7 +171,7 @@ def get_latest_krx_traded_date():
 
 
 def fetch_naver_index(code, label):
-    """네이버 모바일 지수 API에서 코스피/코스닥 종가·등락률·등락폭 조회"""
+    """네이버 모바일 지수 API에서 코스피/코스닥/코스피200 종가·등락률·등락폭 조회"""
     url = mkurl(HOST_M_NAVER, f"/api/index/{code}/basic")
     result = {
         "name": label,
@@ -248,6 +249,7 @@ def fetch_futures_flow(traded_date):
         print(f"선물 수급 조회 오류: {e}")
     return fut_flow
 
+
 def fetch_investor_trend(market_code):
     """네이버 모바일 투자자별 매매동향 API(억 원) 조회 (실패 시 PC 페이지 폴백)"""
     flow = {"personal": None, "foreign": None, "institution": None}
@@ -269,7 +271,6 @@ def fetch_investor_trend(market_code):
     except Exception as e:
         print(f"모바일 수급 API 조회 오류({market_code}): {e}")
 
-    # 폴백: 네이버 PC 지수 페이지
     pc_url = mkurl(HOST_FIN_NAVER, f"{SISE_PATH}?code={market_code}")
     try:
         res = requests.get(pc_url, headers=HEADERS, timeout=10)
@@ -365,13 +366,14 @@ def fetch_kr_top_stocks():
     return stocks[:100], market_totals
 
 
-def fetch_limit_up_stocks():
-    """네이버 모바일 상승률 상위 API에서 당일 실제 상한가 종목(코스피·코스닥) 수집"""
+def fetch_kr_rising_and_limit_up():
+    """네이버 모바일 상승률 상위 API에서 상한가 종목 + 중소형 강세 테마 후보군(5%↑) 함께 수집"""
     limit_ups = []
+    rising_candidates = []
     seen = set()
 
     for market, mkt_label in (("KOSPI", "코스피"), ("KOSDAQ", "코스닥")):
-        url = mkurl(HOST_M_NAVER, f"/api/stocks/up/{market}?page=1&pageSize=40")
+        url = mkurl(HOST_M_NAVER, f"/api/stocks/up/{market}?page=1&pageSize=60")
         try:
             res = requests.get(url, headers=HEADERS, timeout=10)
             if res.status_code != 200:
@@ -379,27 +381,78 @@ def fetch_limit_up_stocks():
             for item in res.json().get("stocks", []):
                 name = str(item.get("stockName", "")).strip()
                 code = str(item.get("itemCode", "")).strip()
-                if not name or code in seen:
+                if not name or not code or code in seen:
                     continue
-                comp_code = str((item.get("compareToPreviousPrice") or {}).get("code", ""))
-                ratio = parse_float(item.get("fluctuationsRatio"), 0.0)
-                if comp_code == "1" or ratio >= 29.5:
-                    seen.add(code)
-                    limit_ups.append(
-                        {
-                            "name": name,
-                            "code": code,
-                            "market": mkt_label,
-                            "rate": ratio,
-                            "rate_str": f"+{ratio:.2f}%",
-                            "close": str(item.get("closePrice", "-")).strip(),
-                        }
-                    )
-        except Exception as e:
-            print(f"상한가 조회 오류({market}): {e}")
 
-    limit_ups.sort(key=lambda x: x["rate"], reverse=True)
-    return limit_ups
+                end_type = str(item.get("stockEndType", "")).lower()
+                is_etf = end_type in ("etf", "etn")
+                if is_excluded_stock(name, is_etf):
+                    continue
+
+                comp_code = str((item.get("compareToPreviousPrice") or {}).get("code", ""))
+                ratio = extract_signed_ratio(item)
+                raw_val = parse_int(item.get("accumulatedTradingValueRaw"))
+                if raw_val == 0:
+                    raw_val = parse_int(item.get("accumulatedTradingValue")) * 1_000_000
+                eok = round(raw_val / 100_000_000)
+
+                seen.add(code)
+                entry = {
+                    "name": name,
+                    "code": code,
+                    "market": mkt_label,
+                    "rate": ratio,
+                    "rate_str": fmt_rate(ratio),
+                    "val": raw_val,
+                    "val_str": format_krw_short(raw_val),
+                    "trade_amount_eok": eok,
+                    "close": str(item.get("closePrice", "-")).strip(),
+                }
+
+                is_limit = comp_code == "1" or ratio >= 29.5
+                if is_limit:
+                    limit_ups.append(entry)
+
+                # 상한가이거나(거래대금 무관), 5% 이상 상승 + 거래대금 10억 이상인 종목만 테마 후보로 채택
+                if is_limit or (ratio >= 5.0 and eok >= 10):
+                    rising_candidates.append(entry)
+        except Exception as e:
+            print(f"상승률 상위 조회 오류({market}): {e}")
+
+    limit_ups.sort(key=lambda x: (x["rate"], x["val"]), reverse=True)
+    rising_candidates.sort(key=lambda x: (x["trade_amount_eok"], x["rate"]), reverse=True)
+    return limit_ups, rising_candidates
+
+
+def fetch_naver_top_themes(limit=10):
+    """네이버 증권 테마별 시세 페이지에서 당일 상승률 상위 테마명 및 주도주 참고 목록 수집"""
+    themes = []
+    url = mkurl(HOST_FIN_NAVER, THEME_PATH)
+    try:
+        res = requests.get(url, headers=HEADERS, timeout=10)
+        if res.status_code != 200:
+            return themes
+        text = res.content.decode("cp949", errors="ignore")
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", text, flags=re.DOTALL)
+        for row in rows:
+            if "sise_group_detail" not in row:
+                continue
+            tds = re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.DOTALL)
+            if len(tds) < 4:
+                continue
+            name = re.sub(r"<[^>]+>", "", tds[0]).strip()
+            rate = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", tds[1]))
+            leaders = [
+                re.sub(r"<[^>]+>", "", a).strip()
+                for a in re.findall(r"<a[^>]*item/main[^>]*>(.*?)</a>", row, flags=re.DOTALL)
+            ]
+            if name and rate:
+                themes.append({"theme": name, "avg_rate": rate, "leaders": leaders[:2]})
+            if len(themes) >= limit:
+                break
+    except Exception as e:
+        print(f"네이버 테마 상위 조회 오류(무시하고 진행): {e}")
+    return themes
 
 
 def fetch_market_news():
@@ -455,10 +508,11 @@ def generate_briefing_with_gemini(
     top5_up,
     top5_down,
     limit_ups,
-    strong_stocks,
+    theme_candidates,
+    naver_themes,
     news_articles,
 ):
-    """교차 검증된 실제 데이터만 입력해 팩트 엄수 요약 + Top5 테마 + 내러티브 Top3 + 사실 기반 의견 JSON 생성"""
+    """교차 검증된 실제 데이터만 입력해 팩트 엄수 요약 + Top5 테마 + 내러티브 Top3 + 강세 테마 3~4곳 + 의견 생성"""
     client = genai.Client(api_key=GEMINI_API_KEY)
 
     payload_summary = {
@@ -472,13 +526,17 @@ def generate_briefing_with_gemini(
             {"code": s["code"], "name": s["name"], "market": s["market"], "rate": s["rate_str"], "val": s["val_str"]}
             for s in top5_val
         ],
-        "top5_gainers": [{"name": s["name"], "market": s["market"], "rate": s["rate_str"]} for s in top5_up],
-        "top5_losers": [{"name": s["name"], "market": s["market"], "rate": s["rate_str"]} for s in top5_down],
-        "limit_up_stocks": limit_ups,
-        "strong_stocks_top_krx": [
-            {"name": s["name"], "rate_str": s["rate_str"], "trade_amount_eok": s["trade_amount_eok"]}
-            for s in strong_stocks
+        "top5_gainers": [{"name": s["name"], "market": s["market"], "rate": s["rate_str"], "val": s["val_str"]} for s in top5_up],
+        "top5_losers": [{"name": s["name"], "market": s["market"], "rate": s["rate_str"], "val": s["val_str"]} for s in top5_down],
+        "limit_up_stocks": [
+            {"name": s["name"], "market": s["market"], "rate_str": s["rate_str"], "val_str": s["val_str"]}
+            for s in limit_ups
         ],
+        "strong_theme_candidates": [
+            {"name": s["name"], "market": s["market"], "rate_str": s["rate_str"], "val_str": s["val_str"]}
+            for s in theme_candidates[:65]
+        ],
+        "naver_rising_themes_hint": naver_themes,
         "today_news_headlines": [a["title"] for a in news_articles],
     }
 
@@ -487,10 +545,12 @@ def generate_briefing_with_gemini(
 아래 [검증된 당일 데이터]만 사용해 한국 증시 장마감 브리핑 JSON을 작성해 주세요.
 
 [절대 규칙 - 허위 정보 금지]
-1. 입력 데이터에 없는 종목명, 등락률, 수치, 뉴스 사건을 절대로 지어내지 마세요.
+1. 입력 데이터에 없는 종목명, 등락률, 거래대금, 수치, 뉴스 사건을 절대로 지어내지 마세요.
 2. narratives(정확히 3개)는 반드시 today_news_headlines에 실제로 등장한 사건·지표·수급 이슈만 근거로 간결한 한국어 1문장씩 작성하세요.
 3. top5_themes는 top5_trading_value에 있는 5개 종목의 code(6자리 문자열)를 키로, 각 기업의 핵심 산업/테마를 1~2단어 한국어로 간결하게 매핑하세요. (예: "AI 반도체", "메모리/HBM", "2차전지", "방산·우주", "조선·해양", "바이오", "자동차", "전력기기")
-4. themes(강했던 테마 최대 5곳)의 stocks 배열에는 반드시 입력된 limit_up_stocks 또는 strong_stocks_top_krx에 존재하는 종목명과 정확한 rate_str만 넣으세요.
+4. themes(오늘 강했던 핵심 테마 3~4곳)는 naver_rising_themes_hint, today_news_headlines, strong_theme_candidates를 종합해 실제로 여러 종목이 동반 강세를 보인 대표 테마 3~4개만 엄선하세요.
+   - 각 테마의 stocks 배열에는 반드시 strong_theme_candidates 또는 limit_up_stocks에 존재하는 실제 종목만 4~6개 담고, 입력된 name, rate_str, val_str을 정확히 그대로 유지하세요.
+   - 등락률이 높거나 거래대금이 크게 실린 핵심 주도주 1개를 첫 번째로 배치하고 is_leader: true로 지정하세요.
 5. opinions(사실 기반 시황 의견 & 체크포인트 3건)는 입력된 지수·수급·대형주 집중도·뉴스 팩트에 근거한 객관적 해석과 단기 체크포인트만 작성하세요.
 6. 모든 문자열 내부에 큰따옴표(") 대신 작은따옴표(')를 사용하세요.
 
@@ -513,10 +573,10 @@ def generate_briefing_with_gemini(
   }},
   "themes": [
     {{
-      "name": "테마명",
-      "reason": "1~2줄 상승 배경 (입력된 뉴스·종목 사실 기반)",
+      "name": "테마명 (예: 로봇, AI, 자동차 부품 등)",
+      "reason": "2~3문장 상승 배경 (입력된 뉴스·종목 사실 기반)",
       "stocks": [
-        {{"name": "종목명", "rate_str": "+24.70%", "is_leader": true}}
+        {{"name": "종목명", "rate_str": "+28.64%", "val_str": "640억", "is_leader": true}}
       ]
     }}
   ],
@@ -661,6 +721,7 @@ def render_briefing_html(
     top5_up,
     top5_down,
     limit_ups,
+    stock_val_lookup,
     analysis,
     news_articles,
 ):
@@ -714,7 +775,7 @@ def render_briefing_html(
             f"""
             <li>
               <span class="limit-name">{html.escape(s['name'])}<span class="limit-mkt">{html.escape(s['market'])}</span></span>
-              <span class="limit-pct {cls}">{html.escape(s['rate_str'])}</span>
+              <span class="limit-right"><span class="limit-pct {cls}">{html.escape(s['rate_str'])}</span><span class="limit-val">{html.escape(s.get('val_str', '-'))}</span></span>
             </li>
             """
             for s in items
@@ -726,7 +787,7 @@ def render_briefing_html(
             f"""
             <li>
               <span class="limit-name">{html.escape(s['name'])}<span class="limit-mkt">{html.escape(s['market'])}</span></span>
-              <span class="limit-pct up">{html.escape(s['rate_str'])}</span>
+              <span class="limit-right"><span class="limit-pct up">{html.escape(s['rate_str'])}</span><span class="limit-val">{html.escape(s.get('val_str', '-'))}</span></span>
             </li>
             """
             for s in limit_ups
@@ -736,18 +797,21 @@ def render_briefing_html(
         limit_body = '<p class="table-note">당일 확인된 상한가 종목이 없습니다.</p>'
 
     themes_html = []
-    for t_idx, theme in enumerate((analysis.get("themes") or [])[:5], 1):
+    for t_idx, theme in enumerate((analysis.get("themes") or [])[:4], 1):
         t_name = html.escape(str(theme.get("name", "")))
         t_reason = html.escape(str(theme.get("reason", "")))
         st_lis = []
         for s_idx, st in enumerate((theme.get("stocks") or [])[:6]):
-            s_name = html.escape(str(st.get("name", "")))
+            raw_name = str(st.get("name", "")).strip()
+            s_name = html.escape(raw_name)
             s_rate = html.escape(str(st.get("rate_str", "")))
+            s_val = html.escape(str(stock_val_lookup.get(raw_name) or st.get("val_str") or "-"))
             is_leader = bool(st.get("is_leader")) or s_idx == 0
             cls_attr = ' class="leader"' if is_leader else ""
             star = " ★" if is_leader else ""
             st_lis.append(
-                f'<li{cls_attr}><span class="stock-name">{s_name}{star}</span><span class="stock-chg">{s_rate}</span></li>'
+                f'<li{cls_attr}><span class="stock-name">{s_name}{star}</span>'
+                f'<span class="stock-meta"><span class="stock-chg">{s_rate}</span><span class="stock-val">{s_val}</span></span></li>'
             )
         themes_html.append(
             f"""
@@ -850,7 +914,7 @@ def render_briefing_html(
       margin: 0 0 20px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; line-height: 1.25;
       letter-spacing: -0.02em; text-wrap: pretty; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink);
     }}
-    h3 {{ margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }}
+    h3 {{ margin: 0 0 8px; font-size: 18px; font-weight: 800; line-height: 1.3; color: var(--ink); }}
     .two-col {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 36px; row-gap: 36px; align-items: start; }}
     .span-7 {{ grid-column: span 7; }}
     .span-5 {{ grid-column: span 5; }}
@@ -908,23 +972,27 @@ def render_briefing_html(
     .limit-list li::before {{ content: counter(limit-cnt); position: absolute; left: 0; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); }}
     .limit-name {{ font-weight: 700; color: var(--ink); }}
     .limit-mkt {{ font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 6px; }}
-    .limit-pct {{ font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; white-space: nowrap; }}
+    .limit-right {{ display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }}
+    .limit-pct {{ font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; }}
+    .limit-val {{ font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--mute); }}
     figure {{ margin: 0; padding: 0; }}
     .fig-title {{ font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0 0 14px; }}
     figcaption {{ margin-top: 10px; font-size: 13px; color: var(--mute); }}
     .flow-svg .bar-group {{ transition: opacity 0.15s ease; }}
     .flow-svg:hover .bar-group {{ opacity: 0.45; }}
     .flow-svg .bar-group:hover {{ opacity: 1; }}
-    .themes-grid {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 24px; row-gap: 36px; }}
+    .themes-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 28px; row-gap: 36px; }}
     .theme-col {{ padding-top: 14px; border-top: 2px solid var(--ink); }}
     .theme-rank {{ font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 4px; }}
-    .theme-desc {{ margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink2); min-height: 4.5em; }}
+    .theme-desc {{ margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: var(--ink2); min-height: 4.5em; }}
     .stock-list {{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }}
-    .stock-list li {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }}
+    .stock-list li {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }}
     .stock-list li.leader {{ border-bottom: 2px solid var(--accent-text); }}
     .stock-list li.leader .stock-name {{ font-weight: 900; color: var(--ink); }}
-    .stock-name {{ font-weight: 500; color: var(--ink2); }}
-    .stock-chg {{ font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }}
+    .stock-name {{ font-weight: 600; color: var(--ink2); }}
+    .stock-meta {{ display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }}
+    .stock-chg {{ font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; font-weight: 700; color: var(--accent-text); }}
+    .stock-val {{ font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--mute); min-width: 44px; text-align: right; }}
     .opinion-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }}
     .opinion-item {{ padding-top: 14px; border-top: 1px solid var(--hair); }}
     .opinion-item p {{ margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink2); }}
@@ -932,9 +1000,7 @@ def render_briefing_html(
     .sources-list li {{ margin-bottom: 6px; }}
     .sources-list a {{ color: var(--accent-2-text); text-decoration: underline; text-underline-offset: 2px; }}
     .disclaimer {{ margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--mute); }}
-    @media screen and (max-width: 1100px) {{ .themes-grid {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} .theme-desc {{ min-height: auto; }} }}
-    @media screen and (max-width: 860px) {{ .span-7, .span-5, .span-6 {{ grid-column: 1 / -1; }} .indices-strip, .opinion-grid {{ grid-template-columns: 1fr; }} .themes-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
-    @media screen and (max-width: 540px) {{ .themes-grid {{ grid-template-columns: 1fr; }} }}
+    @media screen and (max-width: 860px) {{ .span-7, .span-5, .span-6 {{ grid-column: 1 / -1; }} .indices-strip, .opinion-grid {{ grid-template-columns: 1fr; }} .theme-desc {{ min-height: auto; }} }}
   </style>
 </head>
 <body>
@@ -967,6 +1033,12 @@ def render_briefing_html(
           <ol class="narrative-list">{narrative_lis}</ol>
         </div>
       </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <h2>오늘 강했던 핵심 테마</h2>
+      <div class="themes-grid">{''.join(themes_html)}</div>
+      <p class="table-note">★ 표시는 각 테마 핵심 주도주이며, 등락률과 당일 거래대금(코스피·코스닥 상승률·거래대금 상위 개별주 기준)을 함께 표기했습니다.</p>
     </section>
 
     <section class="col-full sec-s">
@@ -1013,7 +1085,7 @@ def render_briefing_html(
           {build_rank_list(top5_down, is_up=False)}
         </div>
       </div>
-      <p class="table-note">ETF·ETN 제외, 당일 거래대금 상위 100개 개별주 중 등락률 기준</p>
+      <p class="table-note">ETF·ETN 제외, 당일 거래대금 상위 100개 개별주 중 등락률 기준 (우측: 등락률 · 거래대금)</p>
     </section>
 
     <section class="col-full sec-s">
@@ -1048,12 +1120,6 @@ def render_briefing_html(
         {flow_svg}
         <figcaption>{html.escape(traded_date_fmt)} 장마감 기준 (단위: 억 원 · 자료: 네이버 증권)</figcaption>
       </figure>
-    </section>
-
-    <section class="col-full sec-s">
-      <h2>오늘 강했던 테마</h2>
-      <div class="themes-grid">{''.join(themes_html)}</div>
-      <p class="table-note">★ 표시는 각 테마 선도주이며, 당일 마감 등락률이 확인된 종목만 수록했습니다.</p>
     </section>
 
     <section class="col-full sec-s">
@@ -1189,9 +1255,28 @@ def main():
     top5_val = top100[:5]
     top5_up = sorted([s for s in top100 if s["rate"] > 0], key=lambda x: x["rate"], reverse=True)[:5]
     top5_down = sorted([s for s in top100 if s["rate"] < 0], key=lambda x: x["rate"])[:5]
-    strong_stocks = [s for s in top100 if s["rate"] >= 5.0][:35]
 
-    limit_ups = fetch_limit_up_stocks()
+    limit_ups, rising_candidates = fetch_kr_rising_and_limit_up()
+
+    # 거래대금 상위 100위 중 5%↑ + 코스피·코스닥 상승률 상위 강세주 통합 (중복 제거)
+    cand_map = {}
+    for s in rising_candidates:
+        cand_map[s["code"]] = s
+    for s in top100:
+        if s["rate"] >= 5.0 and s["code"] not in cand_map:
+            cand_map[s["code"]] = s
+    theme_candidates = sorted(
+        cand_map.values(),
+        key=lambda x: (x["trade_amount_eok"], x["rate"]),
+        reverse=True,
+    )
+
+    stock_val_lookup = {}
+    for s in top100 + rising_candidates + limit_ups:
+        if s.get("name") and s.get("val_str"):
+            stock_val_lookup[s["name"]] = s["val_str"]
+
+    naver_themes = fetch_naver_top_themes(limit=10)
     news_articles = fetch_market_news()
 
     analysis = generate_briefing_with_gemini(
@@ -1205,7 +1290,8 @@ def main():
         top5_up,
         top5_down,
         limit_ups,
-        strong_stocks,
+        theme_candidates,
+        naver_themes,
         news_articles,
     )
 
@@ -1222,6 +1308,7 @@ def main():
         top5_up,
         top5_down,
         limit_ups,
+        stock_val_lookup,
         analysis,
         news_articles,
     )
