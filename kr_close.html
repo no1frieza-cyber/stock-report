@@ -63,7 +63,7 @@
       margin: 0 0 20px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; line-height: 1.25;
       letter-spacing: -0.02em; text-wrap: pretty; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink);
     }
-    h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+    h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; line-height: 1.3; color: var(--ink); }
     .two-col { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 36px; row-gap: 36px; align-items: start; }
     .span-7 { grid-column: span 7; }
     .span-5 { grid-column: span 5; }
@@ -121,23 +121,27 @@
     .limit-list li::before { content: counter(limit-cnt); position: absolute; left: 0; top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); }
     .limit-name { font-weight: 700; color: var(--ink); }
     .limit-mkt { font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 6px; }
-    .limit-pct { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .limit-right { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+    .limit-pct { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; }
+    .limit-val { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--mute); }
     figure { margin: 0; padding: 0; }
     .fig-title { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0 0 14px; }
     figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); }
     .flow-svg .bar-group { transition: opacity 0.15s ease; }
     .flow-svg:hover .bar-group { opacity: 0.45; }
     .flow-svg .bar-group:hover { opacity: 1; }
-    .themes-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 24px; row-gap: 36px; }
+    .themes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 28px; row-gap: 36px; }
     .theme-col { padding-top: 14px; border-top: 2px solid var(--ink); }
     .theme-rank { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 4px; }
-    .theme-desc { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink2); min-height: 4.5em; }
+    .theme-desc { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: var(--ink2); min-height: 4.5em; }
     .stock-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
-    .stock-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
+    .stock-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
     .stock-list li.leader { border-bottom: 2px solid var(--accent-text); }
     .stock-list li.leader .stock-name { font-weight: 900; color: var(--ink); }
-    .stock-name { font-weight: 500; color: var(--ink2); }
-    .stock-chg { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+    .stock-name { font-weight: 600; color: var(--ink2); }
+    .stock-meta { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+    .stock-chg { font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; font-weight: 700; color: var(--accent-text); }
+    .stock-val { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--mute); min-width: 44px; text-align: right; }
     .opinion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }
     .opinion-item { padding-top: 14px; border-top: 1px solid var(--hair); }
     .opinion-item p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink2); }
@@ -145,9 +149,7 @@
     .sources-list li { margin-bottom: 6px; }
     .sources-list a { color: var(--accent-2-text); text-decoration: underline; text-underline-offset: 2px; }
     .disclaimer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--mute); }
-    @media screen and (max-width: 1100px) { .themes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .theme-desc { min-height: auto; } }
-    @media screen and (max-width: 860px) { .span-7, .span-5, .span-6 { grid-column: 1 / -1; } .indices-strip, .opinion-grid { grid-template-columns: 1fr; } .themes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media screen and (max-width: 540px) { .themes-grid { grid-template-columns: 1fr; } }
+    @media screen and (max-width: 860px) { .span-7, .span-5, .span-6 { grid-column: 1 / -1; } .indices-strip, .opinion-grid { grid-template-columns: 1fr; } .theme-desc { min-height: auto; } }
   </style>
 </head>
 <body>
@@ -155,13 +157,13 @@
     <header class="hero-band">
       <div class="hero-nav">
         <a class="home-back" href="index.html">← 메인 대시보드</a>
-        <span class="updated-meta">자동 업데이트: 2026-12-11 19:42 KST</span>
+        <span class="updated-meta">자동 업데이트: 2026-12-12 13:19 KST</span>
       </div>
       <div class="hero-top">
         <h1>한국 증시 <span class="hl-gold">장마감</span> 시황 브리핑</h1>
         <div class="hero-date">2026.12.11 (금)<span class="tone-badge">급락 마감</span></div>
       </div>
-      <p class="deck">코스피와 코스닥이 美 AI 부채 공포 및 AI 설비투자 둔화 우려에 직격탄을 맞아 각각 5.36%, 3.53% 급락 마감했습니다.</p>
+      <p class="deck">코스피가 뉴욕발 AI 투자 우려 및 외국인 투매 여파로 5% 넘게 급락하며 5,060선으로 내려앉았습니다.</p>
     </header>
 
     <section class="col-full sec-s">
@@ -191,13 +193,33 @@
       <div class="two-col">
         <div class="span-6">
           <h2>오늘 시장 한눈에</h2>
-          <ul class="check-list"><li>코스피는 5,064.32포인트(-5.36%), 코스닥은 707.88포인트(-3.53%)로 동반 하락했습니다.</li><li>시장 급락 속에서도 CES 기대감을 등에 켠 AI 및 로봇 관련주는 강세를 기록했습니다.</li><li>외국인과 기관의 대규모 동반 매도세가 출회된 가운데 매도 사이드카가 발동되었습니다.</li></ul>
+          <ul class="check-list"><li>코스피는 -5.36% 하락한 5,064.32에, 코스닥은 -3.53% 하락한 707.88에 각각 장을 마감했습니다.</li><li>대형주 중심의 급락세가 나타난 가운데 SK하이닉스와 삼성전자 등 거래대금 상위 종목들이 일제히 약세를 보였습니다.</li><li>코스피 시장에서 외국인과 기관이 동반 매도세를 보이며 지수 하락을 주도했습니다.</li></ul>
         </div>
         <div class="span-6">
           <h2>오늘 시장을 움직인 내러티브 Top 3</h2>
-          <ol class="narrative-list"><li>외국인 7거래일 연속 매도에 코스피 5%대 급락… 美 AI 부채 공포 직격탄</li><li>코스피, AI 설비투자 둔화 우려에 5%대 급락 5060선 마감</li><li>[특징주] 지수 급락에도…AI·로봇주, CES 기대감에 강세 마감(종합)</li></ol>
+          <ol class="narrative-list"><li>외국인 7거래일 연속 매도에 코스피 5%대 급락… 美 AI 부채 공포 직격탄</li><li>코스피, 5% 넘게 급락해 5000대까지 밀려…코스닥도 3%대↓</li><li>[특징주] 솔트룩스, CES 2027 대기업 휴머노이드 기대감 확산에 1만8000원 돌파</li></ol>
         </div>
       </div>
+    </section>
+
+    <section class="col-full sec-s">
+      <h2>오늘 강했던 핵심 테마</h2>
+      <div class="themes-grid">
+            <div class="theme-col">
+              <div class="theme-rank">01</div>
+              <h3>로봇 및 인공지능(AI)</h3>
+              <p class="theme-desc">대기업 휴머노이드 기대감과 CES 2027 관련 모멘텀이 부각되며 일부 종목들이 동반 강세를 기록했습니다. 시장 전반의 급락 속에서도 개별 재료를 보유한 관련주들이 상한가 및 강세를 보였습니다.</p>
+              <ul class="stock-list"><li class="leader"><span class="stock-name">브릴스 ★</span><span class="stock-meta"><span class="stock-chg">+29.95%</span><span class="stock-val">691억</span></span></li><li><span class="stock-name">인텔리빅스</span><span class="stock-meta"><span class="stock-chg">+29.96%</span><span class="stock-val">240억</span></span></li><li><span class="stock-name">하이젠알앤엠</span><span class="stock-meta"><span class="stock-chg">+20.95%</span><span class="stock-val">537억</span></span></li><li><span class="stock-name">솔트룩스</span><span class="stock-meta"><span class="stock-chg">+13.57%</span><span class="stock-val">592억</span></span></li><li><span class="stock-name">빅웨이브로보틱스</span><span class="stock-meta"><span class="stock-chg">+8.24%</span><span class="stock-val">2,319억</span></span></li></ul>
+            </div>
+            
+            <div class="theme-col">
+              <div class="theme-rank">02</div>
+              <h3>자동차 부품</h3>
+              <p class="theme-desc">시장 전체의 폭락세 와중에도 개별 모멘텀과 수급이 유입된 일부 자동차 부품 관련주들이 비교적 견조한 흐름을 나타냈습니다.</p>
+              <ul class="stock-list"><li class="leader"><span class="stock-name">화신정공 ★</span><span class="stock-meta"><span class="stock-chg">+18.75%</span><span class="stock-val">824억</span></span></li><li><span class="stock-name">에스엘</span><span class="stock-meta"><span class="stock-chg">+7.92%</span><span class="stock-val">193억</span></span></li><li><span class="stock-name">서연이화</span><span class="stock-meta"><span class="stock-chg">+8.80%</span><span class="stock-val">136억</span></span></li><li><span class="stock-name">알멕</span><span class="stock-meta"><span class="stock-chg">+9.45%</span><span class="stock-val">142억</span></span></li></ul>
+            </div>
+            </div>
+      <p class="table-note">★ 표시는 각 테마 핵심 주도주이며, 등락률과 당일 거래대금(코스피·코스닥 상승률·거래대금 상위 개별주 기준)을 함께 표기했습니다.</p>
     </section>
 
     <section class="col-full sec-s">
@@ -205,12 +227,12 @@
         <div class="span-5">
           <h2>시장별 비중 &amp; 대형주 집중도</h2>
           <div class="bar-row">
-            <div class="bar-head"><span>코스피 (KOSPI)</span><span class="mono">66.6%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:66.6%"></div></div>
+            <div class="bar-head"><span>코스피 (KOSPI)</span><span class="mono">66.5%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:66.5%"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-head"><span>코스닥 (KOSDAQ)</span><span class="mono">33.4%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:33.4%"></div></div>
+            <div class="bar-head"><span>코스닥 (KOSDAQ)</span><span class="mono">33.5%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:33.5%"></div></div>
           </div>
           <div class="mega-box">
             <div class="bar-head"><span>대형주(시총 Top 10) 거래대금 비중</span><span class="mono">48.2%</span></div>
@@ -229,41 +251,41 @@
             <tr>
               <td class="mono">1</td>
               <td class="stock-cell">SK하이닉스 <span class="ticker">코스피</span></td>
-              <td><span class="theme-pill">메모리 반도체</span></td>
-              <td class="mono">3조 4,883억</td>
-              <td class="mono down">-6.23%</td>
+              <td><span class="theme-pill">메모리/HBM</span></td>
+              <td class="mono">3조 5,155억</td>
+              <td class="mono down">-5.84%</td>
             </tr>
             
             <tr>
               <td class="mono">2</td>
               <td class="stock-cell">삼성전자 <span class="ticker">코스피</span></td>
-              <td><span class="theme-pill">메모리 반도체</span></td>
-              <td class="mono">2조 7,284억</td>
-              <td class="mono down">-4.28%</td>
+              <td><span class="theme-pill">메모리/반도체</span></td>
+              <td class="mono">2조 7,468억</td>
+              <td class="mono down">-3.96%</td>
             </tr>
             
             <tr>
               <td class="mono">3</td>
               <td class="stock-cell">엔키화이트햇 <span class="ticker">코스닥</span></td>
-              <td><span class="theme-pill">보안·IT</span></td>
-              <td class="mono">1조 2,918억</td>
-              <td class="mono up">+228.48%</td>
+              <td><span class="theme-pill">보안·인증</span></td>
+              <td class="mono">1조 3,078억</td>
+              <td class="mono up">+233.94%</td>
             </tr>
             
             <tr>
               <td class="mono">4</td>
               <td class="stock-cell">삼성전자우 <span class="ticker">코스피</span></td>
-              <td><span class="theme-pill">메모리 반도체</span></td>
-              <td class="mono">5,856억</td>
-              <td class="mono down">-5.36%</td>
+              <td><span class="theme-pill">메모리/반도체</span></td>
+              <td class="mono">5,944억</td>
+              <td class="mono down">-4.85%</td>
             </tr>
             
             <tr>
               <td class="mono">5</td>
               <td class="stock-cell">삼성전기 <span class="ticker">코스피</span></td>
-              <td><span class="theme-pill">전자부품</span></td>
-              <td class="mono">4,865억</td>
-              <td class="mono down">-6.46%</td>
+              <td><span class="theme-pill">부품·기판</span></td>
+              <td class="mono">4,939억</td>
+              <td class="mono down">-6.15%</td>
             </tr>
             </tbody>
             </table>
@@ -280,27 +302,27 @@
           <ol class="limit-list">
             <li>
               <span class="limit-name">엔키화이트햇<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct up">+228.48%</span>
+              <span class="limit-right"><span class="limit-pct up">+233.94%</span><span class="limit-val">1조 3,078억</span></span>
             </li>
             
             <li>
               <span class="limit-name">브릴스<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct up">+29.95%</span>
+              <span class="limit-right"><span class="limit-pct up">+29.95%</span><span class="limit-val">691억</span></span>
             </li>
             
             <li>
               <span class="limit-name">하이젠알앤엠<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct up">+20.16%</span>
-            </li>
-            
-            <li>
-              <span class="limit-name">화신정공<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct up">+18.91%</span>
+              <span class="limit-right"><span class="limit-pct up">+20.95%</span><span class="limit-val">537억</span></span>
             </li>
             
             <li>
               <span class="limit-name">한국피아이엠<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct up">+18.36%</span>
+              <span class="limit-right"><span class="limit-pct up">+19.35%</span><span class="limit-val">1,360억</span></span>
+            </li>
+            
+            <li>
+              <span class="limit-name">화신정공<span class="limit-mkt">코스닥</span></span>
+              <span class="limit-right"><span class="limit-pct up">+18.75%</span><span class="limit-val">824억</span></span>
             </li>
             </ol>
         </div>
@@ -309,32 +331,32 @@
           <ol class="limit-list">
             <li>
               <span class="limit-name">코오롱티슈진<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct down">-13.95%</span>
+              <span class="limit-right"><span class="limit-pct down">-13.20%</span><span class="limit-val">989억</span></span>
             </li>
             
             <li>
               <span class="limit-name">에스피소프트<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct down">-13.82%</span>
+              <span class="limit-right"><span class="limit-pct down">-13.04%</span><span class="limit-val">581억</span></span>
             </li>
             
             <li>
               <span class="limit-name">대한광통신<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct down">-8.29%</span>
-            </li>
-            
-            <li>
-              <span class="limit-name">SKC<span class="limit-mkt">코스피</span></span>
-              <span class="limit-pct down">-7.89%</span>
+              <span class="limit-right"><span class="limit-pct down">-8.18%</span><span class="limit-val">1,460억</span></span>
             </li>
             
             <li>
               <span class="limit-name">하나금융지주<span class="limit-mkt">코스피</span></span>
-              <span class="limit-pct down">-7.73%</span>
+              <span class="limit-right"><span class="limit-pct down">-7.73%</span><span class="limit-val">1,242억</span></span>
+            </li>
+            
+            <li>
+              <span class="limit-name">한국전자인증<span class="limit-mkt">코스닥</span></span>
+              <span class="limit-right"><span class="limit-pct down">-7.59%</span><span class="limit-val">470억</span></span>
             </li>
             </ol>
         </div>
       </div>
-      <p class="table-note">ETF·ETN 제외, 당일 거래대금 상위 100개 개별주 중 등락률 기준</p>
+      <p class="table-note">ETF·ETN 제외, 당일 거래대금 상위 100개 개별주 중 등락률 기준 (우측: 등락률 · 거래대금)</p>
     </section>
 
     <section class="col-full sec-s">
@@ -347,9 +369,9 @@
                 <tr><th>구분</th><th>코스피</th><th>코스닥</th><th>선물</th></tr>
               </thead>
               <tbody>
-                <tr><td>개인</td><td class="up">+23,200</td><td class="up">+3,815</td><td class="flat">-</td></tr>
-                <tr><td>외국인</td><td class="down">-26,731</td><td class="down">-2,336</td><td class="flat">-</td></tr>
-                <tr><td>기관</td><td class="down">-5,216</td><td class="down">-1,309</td><td class="flat">-</td></tr>
+                <tr><td>개인</td><td class="up">+23,093</td><td class="up">+3,792</td><td class="flat">-</td></tr>
+                <tr><td>외국인</td><td class="down">-26,647</td><td class="down">-2,319</td><td class="flat">-</td></tr>
+                <tr><td>기관</td><td class="down">-5,203</td><td class="down">-1,309</td><td class="flat">-</td></tr>
               </tbody>
             </table>
           </div>
@@ -357,26 +379,31 @@
         </div>
 
         <div class="span-5">
-          <h2>오늘 상한가 4개</h2>
+          <h2>오늘 상한가 5개</h2>
           <ol class="limit-list">
             <li>
               <span class="limit-name">엔키화이트햇<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct up">+228.48%</span>
+              <span class="limit-right"><span class="limit-pct up">+233.94%</span><span class="limit-val">1조 3,078억</span></span>
             </li>
             
             <li>
               <span class="limit-name">이스트에이드<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct up">+30.00%</span>
+              <span class="limit-right"><span class="limit-pct up">+30.00%</span><span class="limit-val">10억</span></span>
             </li>
             
             <li>
               <span class="limit-name">인텔리빅스<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct up">+29.96%</span>
+              <span class="limit-right"><span class="limit-pct up">+29.96%</span><span class="limit-val">240억</span></span>
             </li>
             
             <li>
               <span class="limit-name">브릴스<span class="limit-mkt">코스닥</span></span>
-              <span class="limit-pct up">+29.95%</span>
+              <span class="limit-right"><span class="limit-pct up">+29.95%</span><span class="limit-val">691억</span></span>
+            </li>
+            
+            <li>
+              <span class="limit-name">웰킵스하이텍<span class="limit-mkt">코스닥</span></span>
+              <span class="limit-right"><span class="limit-pct up">+29.53%</span><span class="limit-val">15억</span></span>
             </li>
             </ol>
         </div>
@@ -395,38 +422,38 @@
       <text x="520" y="17" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#0F172A">순매도 (−)</text>
       <text x="16" y="80" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#0F172A">개인</text>
                 <g class="bar-group">
-                  <title>개인 · 코스피: +23,200억 원</title>
+                  <title>개인 · 코스피: +23,093억 원</title>
                   <text x="108" y="67" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스피</text>
-                  <rect x="400.0" y="52" width="180.4" height="20" fill="#B91C1C" />
-                  <text x="588.4" y="67" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#991B1B">+23,200</text>
+                  <rect x="400.0" y="52" width="179.6" height="20" fill="#B91C1C" />
+                  <text x="587.6" y="67" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#991B1B">+23,093</text>
                 </g>
                 
                 <g class="bar-group">
-                  <title>개인 · 코스닥: +3,815억 원</title>
+                  <title>개인 · 코스닥: +3,792억 원</title>
                   <text x="108" y="95" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스닥</text>
-                  <rect x="400.0" y="80" width="29.7" height="20" fill="#B91C1C" />
-                  <text x="437.7" y="95" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#991B1B">+3,815</text>
+                  <rect x="400.0" y="80" width="29.5" height="20" fill="#B91C1C" />
+                  <text x="437.5" y="95" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#991B1B">+3,792</text>
                 </g>
                 <line x1="16" y1="120" x2="684" y2="120" stroke="#E2E8F0" stroke-width="1" /><text x="16" y="160" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#0F172A">외국인</text>
                 <g class="bar-group">
-                  <title>외국인 · 코스피: -26,731억 원</title>
+                  <title>외국인 · 코스피: -26,647억 원</title>
                   <text x="108" y="147" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스피</text>
-                  <rect x="192.1" y="132" width="207.9" height="20" fill="#1D4ED8" />
-                  <text x="184.1" y="147" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-26,731</text>
+                  <rect x="192.7" y="132" width="207.3" height="20" fill="#1D4ED8" />
+                  <text x="184.7" y="147" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-26,647</text>
                 </g>
                 
                 <g class="bar-group">
-                  <title>외국인 · 코스닥: -2,336억 원</title>
+                  <title>외국인 · 코스닥: -2,319억 원</title>
                   <text x="108" y="175" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스닥</text>
-                  <rect x="381.8" y="160" width="18.2" height="20" fill="#1D4ED8" />
-                  <text x="373.8" y="175" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-2,336</text>
+                  <rect x="382.0" y="160" width="18.0" height="20" fill="#1D4ED8" />
+                  <text x="374.0" y="175" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-2,319</text>
                 </g>
                 <line x1="16" y1="200" x2="684" y2="200" stroke="#E2E8F0" stroke-width="1" /><text x="16" y="240" font-family="Noto Sans KR, sans-serif" font-size="15" font-weight="700" fill="#0F172A">기관</text>
                 <g class="bar-group">
-                  <title>기관 · 코스피: -5,216억 원</title>
+                  <title>기관 · 코스피: -5,203억 원</title>
                   <text x="108" y="227" text-anchor="end" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#475569">코스피</text>
-                  <rect x="359.4" y="212" width="40.6" height="20" fill="#1D4ED8" />
-                  <text x="351.4" y="227" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-5,216</text>
+                  <rect x="359.5" y="212" width="40.5" height="20" fill="#1D4ED8" />
+                  <text x="351.5" y="227" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E40AF">-5,203</text>
                 </g>
                 
                 <g class="bar-group">
@@ -444,41 +471,28 @@
     </section>
 
     <section class="col-full sec-s">
-      <h2>오늘 강했던 테마</h2>
-      <div class="themes-grid">
-            <div class="theme-col">
-              <div class="theme-rank">01</div>
-              <h3>AI 및 로봇주</h3>
-              <p class="theme-desc">지수 급락세 속에서도 CES 기대감 및 휴머노이드 양산 기대감이 확산되며 일부 관련 종목이 강세를 보였습니다.</p>
-              <ul class="stock-list"><li class="leader"><span class="stock-name">엔키화이트햇 ★</span><span class="stock-chg">+228.48%</span></li><li><span class="stock-name">하이젠알앤엠</span><span class="stock-chg">+20.16%</span></li><li><span class="stock-name">브릴스</span><span class="stock-chg">+29.95%</span></li><li><span class="stock-name">솔트룩스</span><span class="stock-chg">+14.68%</span></li></ul>
-            </div>
-            </div>
-      <p class="table-note">★ 표시는 각 테마 선도주이며, 당일 마감 등락률이 확인된 종목만 수록했습니다.</p>
-    </section>
-
-    <section class="col-full sec-s">
       <h2>사실 기반 시황 의견 &amp; 체크포인트</h2>
       <div class="opinion-grid">
         <div class="opinion-item">
           <h3>지수·수급 흐름 해석</h3>
-          <p>코스피는 외국인과 기관의 동반 매도세와 미국 AI 부채 공포 및 설비투자 둔화 우려가 겹치며 5.36% 급락하여 5,064.32선으로 밀려났습니다. 외국인의 7거래일 연속 매도가 지수 하단을 강하게 압박했으며, 장중 매도 사이드카가 발동되는 등 투자 심리가 크게 위축되었습니다. 코스닥 역시 3.53% 하락하며 700선 부근까지 후퇴했습니다.</p>
+          <p>미국 AI 부채 공포 및 투자 둔화 우려의 직격탄을 맞아 코스피가 5.36% 급락하며 매도 사이드카가 발동되었습니다. 외국인이 2조 7천억 원을 넘는 대규모 매물을 출회하며 지수 하락을 주도했고, 기관도 동반 매도세를 기록했습니다.</p>
         </div>
         
         <div class="opinion-item">
           <h3>대형주 집중도 및 업종 차별화</h3>
-          <p>대형주 쏠림이 매우 강한 장세 속에서 시총 상위 대형주들이 일제히 큰 폭의 조정을 받았습니다. SK하이닉스(-6.23%), 삼성전자(-4.28%), 삼성전기(-6.46%) 등 핵심 대형주들이 큰 낙폭을 기록하며 지수를 끌어내렸습니다. 다만 전반적인 하락장 속에서도 CES 2027 및 로봇 관련 개별 모멘텀을 보유한 일부 종목들은 테마성 강세를 나타냈습니다.</p>
+          <p>대형주 쏠림이 매우 강한 장세 속에서 SK하이닉스와 삼성전자 등 시가총액 상위 대형주들이 일제히 큰 폭의 조정을 받았습니다. 반면 코스닥 시장 일부 개별 종목들은 테마성 수급에 힘입어 상한가를 기록하는 등 극심한 종목별 차별화가 나타났습니다.</p>
         </div>
         
         <div class="opinion-item">
           <h3>단기 체크포인트</h3>
-          <p>미국 증시의 AI 관련 악재와 외국인 수급의 진정 여부를 면밀히 확인해야 합니다. 지수가 급격하게 하락한 만큼 기술적 반등 시도와 함께 연말 수급 공방전이 치열해질 것으로 예상됩니다. 낙과적인 대응보다는 외국인의 매도세 진정 신호와 대형주들의 지지선 확보 여부를 우선적으로 점검해야 합니다.</p>
+          <p>외국인의 7거래일 연속 매도세가 진정되는지 여부와 뉴욕증시의 AI 관련 투자 심리 회복 여부를 면밀히 모니터링해야 합니다. 연말을 앞두고 변동성이 크게 확대된 만큼 지지선 방어 여부와 추가 수급 이탈 가능성에 주의가 필요합니다.</p>
         </div>
         </div>
     </section>
 
     <section class="col-full sec-s">
       <h2>참고 기사</h2>
-      <ol class="sources-list"><li><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9lWXd5dUhVR2JqYzVfRk9iMV8yclpkV04xa2RDSTlLYTN0LUpJMEdMSWZ0QklGMzd1dDdaUjdPT0tFQUtwOTk4d0NWUUkzWkRNZjEzUHRuWGtmZnE4QnVrMzBmR3VUS3RNdmpz?oc=5" target="_blank" rel="noopener noreferrer">코스피·코스닥, 내림세로 장 마감 - 한강타임즈</a></li><li><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ZVFpfa3RlTUNyQkI4ZTZjQUdqSG54Q2VNNnpqcXd0UWxGMzNRRDQ3anRCeEZRSnM2ZUZOc3p5WTFjdEVuNVM3LUZvSQ?oc=5" target="_blank" rel="noopener noreferrer">코스피, 5% 급락 장 마감 - 뉴스1</a></li><li><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPV2EteU53RlhsejQ4NmpMOUtIdVZuRTZudUo0YXRDdFBpRmNNeXROZm9rX3NzZWNvMWNVNTY4Wk9NR19uUTI4cmhpVzNqTDZFNE0ycG14S18xSUxTanRZby1CWWpKT1hteE9QTHQ1Vm5Bb25FX2lDUmYxRDQtaUo5cHlZRFB1a1FteWRB?oc=5" target="_blank" rel="noopener noreferrer">외국인 7거래일 연속 매도에 코스피 5%대 급락… 美 AI 부채 공포 직격탄 - 조선일보</a></li><li><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE1HeFJsSjZYU2pVY2ZNN1RXdFBqUVFtSkRDQTVhNERmN1RJWUF5ZkkwakRqeWxuQnJtNTF5UDVnWklQN1kzckc2cjZNZVVGemRTZmlLUlVxUlBYak9uZ3BNT2Z2VjlST3B2NnBZ?oc=5" target="_blank" rel="noopener noreferrer">코스피, AI 설비투자 둔화 우려에 5%대 급락 5060선 마감 - www.ksdaily.co.kr</a></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9pYWFBcU1JZWljeWtnbmVnNlJMazduVFpmajBWRmxIeURkT0tfTE0yOU1ERzd4VkhOTGlzdlJpTmc5Y0pMc29sUXBCOWdUcUhkcG9tMnpKN2xqb1HSAWBBVV95cUxPRGl1Z05ZNTI3UXE2NlAwWkJoS18tcXpZWDhMNlo5M0NENl90MU1rVmphTVVTeXlILTAtXzBxd1Y2N3puS1QxNFIxdUNLM19DVUNiOFBXdWlyS1lDWGo4OWI?oc=5" target="_blank" rel="noopener noreferrer">[특징주] 지수 급락에도…AI·로봇주, CES 기대감에 강세 마감(종합) - 연합뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1Lcnl2SWpiTFpDV2hfc2RKdERPaVZkMFluZEd2dTJqa2gtT2VGRlhwNnNGTGV6Ry0xbGZIRldrYXh3Uk1Gc2ZiLVBlUW5rMmdHUl9QeU1hTlN2dTFKeTZRMlFITFF3WXFRcEF2RkJZbTNIZmtIVEVJNUZpYTM2UQ?oc=5" target="_blank" rel="noopener noreferrer">12/11(금), 장마감 브리핑 - 네이버 프리미엄콘텐츠</a></li></ol>
+      <ol class="sources-list"><li><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9lWXd5dUhVR2JqYzVfRk9iMV8yclpkV04xa2RDSTlLYTN0LUpJMEdMSWZ0QklGMzd1dDdaUjdPT0tFQUtwOTk4d0NWUUkzWkRNZjEzUHRuWGtmZnE4QnVrMzBmR3VUS3RNdmpz?oc=5" target="_blank" rel="noopener noreferrer">코스피·코스닥, 내림세로 장 마감 - 한강타임즈</a></li><li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9RblVKdXNNbnk4Tlh6SGZLNEVtSXR0SkZJaTEzRTNOYzNfR3UtREFYZ1dueXlnNzY3ZEVzZ19qZFNsS1k3VWN0V3dUR0V1U2Zfd0tIU0luRWs1VXFxVFFfVzBGbkZSdW4xcVJKTQ?oc=5" target="_blank" rel="noopener noreferrer">&#x27;설상가상&#x27; 코스피 -5%대 하락↓ - KB Think</a></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1TX3ZCRy1uM3NsWklsVGxiSkgySV9oaUxnSzFjdkNFb05rVnVLR1d2X0l2S3JJaE44M2w1MnVsU2tlZlZiZjAtb1huVXl6aThOcHNMdzNYVTJja1HSAWBBVV95cUxQVV9WZldjb055eURWV3o3cVowRnRTOEVXcU94UzVCMjdjVHFIbC1YcU44NkZDeXlPbDUxM3ZYN0pXTW9MYmgyTks2RmUwSE13M2VobHpJT3ZFS0xCWmlfbEw?oc=5" target="_blank" rel="noopener noreferrer">코스피, 5% 넘게 급락해 5,000대까지 밀려…코스닥도 3%대↓ - 연합뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPV2EteU53RlhsejQ4NmpMOUtIdVZuRTZudUo0YXRDdFBpRmNNeXROZm9rX3NzZWNvMWNVNTY4Wk9NR19uUTI4cmhpVzNqTDZFNE0ycG14S18xSUxTanRZby1CWWpKT1hteE9QTHQ1Vm5Bb25FX2lDUmYxRDQtaUo5cHlZRFB1a1FteWRB?oc=5" target="_blank" rel="noopener noreferrer">외국인 7거래일 연속 매도에 코스피 5%대 급락… 美 AI 부채 공포 직격탄 - 조선일보</a></li><li><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5NVFZ6akN3OGpiSFZNRjMxLTRPeU5oNnI4MGF0RVkxV2NUdWJadnVwTXZSYUpLZldmdTV4LV9Bd2RmTk9ZWUJQY3dXdUZtYm85cEZVTGtFS2dJdlNzYzVGUExEZFAxUmh30gFuQVVfeXFMTUQwUkJJUGRuckM2aTZtaUZ5SEUtU0o3UFNudWVzNDdMQXFZWDRPaDVGZHZka1RFMUkwdVp1VFVJUzBnMTlSSVZrN3dLWVhkbXV5T2hPbHhwckR0eXQtdkNHZjNJeGo4U0dIaGx5eEE?oc=5" target="_blank" rel="noopener noreferrer">&quot;이대로 연말까지 버텨야 하나&quot;…코스피 5% 급락, 다음 주가 고비 - 머니투데이</a></li><li><a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1Lcnl2SWpiTFpDV2hfc2RKdERPaVZkMFluZEd2dTJqa2gtT2VGRlhwNnNGTGV6Ry0xbGZIRldrYXh3Uk1Gc2ZiLVBlUW5rMmdHUl9QeU1hTlN2dTFKeTZRMlFITFF3WXFRcEF2RkJZbTNIZmtIVEVJNUZpYTM2UQ?oc=5" target="_blank" rel="noopener noreferrer">12/11(금), 장마감 브리핑 - 네이버 프리미엄콘텐츠</a></li></ol>
       <p class="disclaimer">위 정보는 투자 참고용으로 제공되는 정보이며, 투자에 대한 최종 책임은 투자자 본인에게 있습니다.</p>
     </section>
   </main>
