@@ -282,7 +282,7 @@ def detect_exchange(item):
 
 
 def fetch_us_top_stocks():
-    """네이버 해외주식 거래대금 상위 API에서 개별주 100종목 + 거래소별 거래대금 비중 수집"""
+    """네이버 해외주식 거래대금 상위 API에서 개별주 150종목 + 거래소별 거래대금 비중 수집"""
     stocks = []
     seen = set()
     traded_date = ""
@@ -343,7 +343,7 @@ def fetch_us_top_stocks():
             break
 
     stocks.sort(key=lambda x: x["val"], reverse=True)
-    return stocks[:100], exchange_totals, traded_date
+    return stocks[:150], exchange_totals, traded_date
 
 
 def fetch_us_market_news():
@@ -388,8 +388,17 @@ def safe_parse_json_object(raw_text):
         return json.loads(cleaned)
 
 
-def generate_us_analysis_with_gemini(indices, top5_val, top5_up, top5_down, mega_pct, mega_desc, articles):
-    """실제 뉴스 헤드라인과 검증된 종목 데이터만으로 리드 + Top5 테마 + 내러티브 Top3 + 사실 기반 의견 생성"""
+def generate_us_analysis_with_gemini(
+    indices,
+    top5_val,
+    top5_up,
+    top5_down,
+    strong_us_stocks,
+    mega_pct,
+    mega_desc,
+    articles,
+):
+    """실제 뉴스 헤드라인과 검증된 종목 데이터만으로 리드 + Top5 테마 + 강세 테마 3곳 + 내러티브 Top3 + 의견 생성"""
     client = genai.Client(api_key=GEMINI_API_KEY)
 
     payload = {
@@ -397,11 +406,15 @@ def generate_us_analysis_with_gemini(indices, top5_val, top5_up, top5_down, mega
         "mega_cap_share_pct": round(mega_pct, 1),
         "mega_cap_interpretation": mega_desc,
         "top5_trading_value": [
-            {"symbol": s["symbol"], "name": s["name"], "eng_name": s["eng_name"], "rate": s["rate_str"]}
+            {"symbol": s["symbol"], "name": s["name"], "eng_name": s["eng_name"], "rate": s["rate_str"], "val": s["val_str"]}
             for s in top5_val
         ],
-        "top5_gainers": [{"symbol": s["symbol"], "name": s["name"], "rate": s["rate_str"]} for s in top5_up],
-        "top5_losers": [{"symbol": s["symbol"], "name": s["name"], "rate": s["rate_str"]} for s in top5_down],
+        "top5_gainers": [{"symbol": s["symbol"], "name": s["name"], "rate": s["rate_str"], "val": s["val_str"]} for s in top5_up],
+        "top5_losers": [{"symbol": s["symbol"], "name": s["name"], "rate": s["rate_str"], "val": s["val_str"]} for s in top5_down],
+        "strong_us_candidates": [
+            {"symbol": s["symbol"], "name": s["name"], "eng_name": s["eng_name"], "rate_str": s["rate_str"], "val_str": s["val_str"]}
+            for s in strong_us_stocks[:50]
+        ],
         "news_headlines": [a["title"] for a in articles],
     }
 
@@ -412,8 +425,11 @@ def generate_us_analysis_with_gemini(indices, top5_val, top5_up, top5_down, mega
 [절대 규칙 - 허위 정보 금지]
 1. narratives(정확히 3개)는 반드시 news_headlines에 실제로 등장한 사건·지표·이슈만 근거로 간결한 한국어 1문장씩 작성하세요. 헤드라인에 없는 수치나 사건을 지어내지 마세요.
 2. themes는 top5_trading_value에 있는 5개 종목의 symbol을 키로, 각 기업의 핵심 산업/테마를 1~2단어 한국어로 간결하게 매핑하세요. (예: "AI 반도체", "메모리/HBM", "빅테크", "전기차·자율주행", "클라우드·AI", "우주항공", "바이오")
-3. opinions(3건)는 입력된 지수·메가캡 집중도·뉴스 팩트에 근거한 객관적 시황 해석과 단기 체크포인트만 작성하세요.
-4. 문자열 내부에 큰따옴표(") 대신 작은따옴표(')를 사용하세요.
+3. strong_themes(오늘 강했던 미국 핵심 테마 3곳)는 strong_us_candidates에 실제로 존재하는 종목만 묶어 3개 테마로 정리하세요.
+   - 각 테마의 stocks 배열에는 반드시 strong_us_candidates에 있는 종목만 3~5개 담고, 입력된 symbol, name, rate_str, val_str을 정확히 그대로 유지하세요.
+   - 거래대금·등락률 기준 핵심 주도주 1개를 첫 번째에 배치하고 is_leader: true로 지정하세요.
+4. opinions(3건)는 입력된 지수·메가캡 집중도·뉴스 팩트에 근거한 객관적 시황 해석과 단기 체크포인트만 작성하세요.
+5. 문자열 내부에 큰따옴표(") 대신 작은따옴표(')를 사용하세요.
 
 [출력 JSON 형식]
 {{
@@ -427,6 +443,15 @@ def generate_us_analysis_with_gemini(indices, top5_val, top5_up, top5_down, mega
     "오늘 시장을 움직인 핵심 내러티브 2 (1문장)",
     "오늘 시장을 움직인 핵심 내러티브 3 (1문장)"
   ],
+  "strong_themes": [
+    {{
+      "name": "테마명 (예: AI 반도체·인프라, 우주항공·방산, 바이오·헬스케어 등)",
+      "reason": "2~3문장 상승 배경 (입력된 뉴스·종목 사실 기반)",
+      "stocks": [
+        {{"symbol": "AVGO", "name": "브로드컴", "rate_str": "+4.12%", "val_str": "$3.82B", "is_leader": true}}
+      ]
+    }}
+  ],
   "opinions": [
     {{
       "title": "지수·섹터 흐름 해석",
@@ -438,7 +463,7 @@ def generate_us_analysis_with_gemini(indices, top5_val, top5_up, top5_down, mega
     }},
     {{
       "title": "한국 증시 연동 및 단기 체크포인트",
-      "body": "다음 거래일 주목해야 할 핵심 변수 (2~3문장)"
+      "body": "다음 거래일 한국 증시 개장 시 주목해야 할 핵심 섹터와 변수 (2~3문장)"
     }}
   ]
 }}
@@ -506,6 +531,7 @@ def render_us_briefing_html(
     top5_up,
     top5_down,
     theme_map,
+    stock_val_lookup,
     analysis,
     articles,
 ):
@@ -551,12 +577,51 @@ def render_us_briefing_html(
             f"""
             <li>
               <span class="limit-name">{html.escape(s['name'])}<span class="limit-mkt">{html.escape(s['symbol'])}</span></span>
-              <span class="limit-pct {cls}">{html.escape(s['rate_str'])}</span>
+              <span class="limit-right"><span class="limit-pct {cls}">{html.escape(s['rate_str'])}</span><span class="limit-val">{html.escape(s.get('val_str', '-'))}</span></span>
             </li>
             """
             for s in items
         )
         return f'<ol class="limit-list">{lis}</ol>'
+
+    strong_themes_html = []
+    for t_idx, theme in enumerate((analysis.get("strong_themes") or [])[:3], 1):
+        t_name = html.escape(str(theme.get("name", "")))
+        t_reason = html.escape(str(theme.get("reason", "")))
+        st_lis = []
+        for s_idx, st in enumerate((theme.get("stocks") or [])[:5]):
+            sym = str(st.get("symbol", "")).strip().upper()
+            raw_name = str(st.get("name", "")).strip() or sym
+            s_rate = html.escape(str(st.get("rate_str", "")))
+            s_val = html.escape(str(stock_val_lookup.get(sym) or stock_val_lookup.get(raw_name) or st.get("val_str") or "-"))
+            is_leader = bool(st.get("is_leader")) or s_idx == 0
+            cls_attr = ' class="leader"' if is_leader else ""
+            star = " ★" if is_leader else ""
+            sym_span = f'<span class="limit-mkt">{html.escape(sym)}</span>' if sym else ""
+            st_lis.append(
+                f'<li{cls_attr}><span class="stock-name">{html.escape(raw_name)}{sym_span}{star}</span>'
+                f'<span class="stock-meta"><span class="stock-chg">{s_rate}</span><span class="stock-val">{s_val}</span></span></li>'
+            )
+        strong_themes_html.append(
+            f"""
+            <div class="theme-col">
+              <div class="theme-rank">{t_idx:02d}</div>
+              <h3>{t_name}</h3>
+              <p class="theme-desc">{t_reason}</p>
+              <ul class="stock-list">{''.join(st_lis)}</ul>
+            </div>
+            """
+        )
+
+    strong_themes_section = ""
+    if strong_themes_html:
+        strong_themes_section = f"""
+    <section class="col-full sec-s">
+      <h2>오늘 강했던 미국 핵심 테마</h2>
+      <div class="themes-grid">{''.join(strong_themes_html)}</div>
+      <p class="table-note">★ 표시는 각 테마 핵심 주도주이며, 거래대금 상위 150개 개별주(ETF·ETN·동전주 제외) 중 강세 종목을 기준으로 정리했습니다.</p>
+    </section>
+        """
 
     opinions_html = "".join(
         f"""
@@ -644,7 +709,7 @@ def render_us_briefing_html(
       margin: 0 0 20px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; line-height: 1.25;
       letter-spacing: -0.02em; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink);
     }}
-    h3 {{ margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }}
+    h3 {{ margin: 0 0 8px; font-size: 18px; font-weight: 800; line-height: 1.3; color: var(--ink); }}
     .two-col {{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 36px; row-gap: 36px; align-items: start; }}
     .span-7 {{ grid-column: span 7; }}
     .span-5 {{ grid-column: span 5; }}
@@ -693,7 +758,21 @@ def render_us_briefing_html(
     .limit-list li::before {{ content: counter(limit-cnt); position: absolute; left: 0; top: 11px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); }}
     .limit-name {{ font-weight: 700; color: var(--ink); }}
     .limit-mkt {{ font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 6px; }}
-    .limit-pct {{ font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; white-space: nowrap; }}
+    .limit-right {{ display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }}
+    .limit-pct {{ font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; }}
+    .limit-val {{ font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--mute); }}
+    .themes-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 28px; row-gap: 36px; }}
+    .theme-col {{ padding-top: 14px; border-top: 2px solid var(--ink); }}
+    .theme-rank {{ font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 4px; }}
+    .theme-desc {{ margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: var(--ink2); min-height: 4.5em; }}
+    .stock-list {{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }}
+    .stock-list li {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }}
+    .stock-list li.leader {{ border-bottom: 2px solid var(--accent-text); }}
+    .stock-list li.leader .stock-name {{ font-weight: 900; color: var(--ink); }}
+    .stock-name {{ font-weight: 600; color: var(--ink2); }}
+    .stock-meta {{ display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }}
+    .stock-chg {{ font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; font-weight: 700; color: var(--accent-text); }}
+    .stock-val {{ font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--mute); min-width: 54px; text-align: right; }}
     .table-note {{ margin: 10px 0 0; font-size: 13px; color: var(--mute); }}
     .opinion-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }}
     .opinion-item {{ padding-top: 14px; border-top: 1px solid var(--hair); }}
@@ -705,6 +784,7 @@ def render_us_briefing_html(
     @media screen and (max-width: 860px) {{
       .span-7, .span-5, .span-6 {{ grid-column: 1 / -1; }}
       .indices-strip, .opinion-grid {{ grid-template-columns: 1fr; }}
+      .theme-desc {{ min-height: auto; }}
     }}
   </style>
 </head>
@@ -756,6 +836,8 @@ def render_us_briefing_html(
       </div>
     </section>
 
+    {strong_themes_section}
+
     <section class="col-full sec-s">
       <h2>상위 거래대금 Top 5 (핵심 테마)</h2>
       <div class="table-wrap">
@@ -780,6 +862,7 @@ def render_us_briefing_html(
           {build_rank_list(top5_down, is_up=False)}
         </div>
       </div>
+      <p class="table-note">ETF·ETN 제외, 당일 거래대금 상위 100개 개별주 중 등락률 기준 (우측: 등락률 · 거래대금)</p>
     </section>
 
     <section class="col-full sec-s">
@@ -868,8 +951,8 @@ def main():
     if all(i["close"] == "-" for i in indices):
         raise RuntimeError("다우·S&P500·나스닥 지수 데이터를 모두 불러오지 못해 덮어쓰기를 중단했습니다.")
 
-    stocks, exchange_totals, stock_traded_date = fetch_us_top_stocks()
-    if not stocks:
+    stocks_all, exchange_totals, stock_traded_date = fetch_us_top_stocks()
+    if not stocks_all:
         raise RuntimeError("미국 거래대금 상위 종목 데이터를 불러오지 못해 덮어쓰기를 중단했습니다.")
 
     traded_date = stock_traded_date or next((i["traded_date"] for i in indices if i["traded_date"]), "")
@@ -894,9 +977,21 @@ def main():
     else:
         ex_pcts = {"NASDAQ": 0.0, "NYSE": 0.0, "AMEX": 0.0}
 
+    stocks = stocks_all[:100]
     top5_val = stocks[:5]
     top5_up = sorted([s for s in stocks if s["rate"] > 0], key=lambda x: x["rate"], reverse=True)[:5]
     top5_down = sorted([s for s in stocks if s["rate"] < 0], key=lambda x: x["rate"])[:5]
+
+    strong_us_stocks = [s for s in stocks_all if s["rate"] >= 2.0]
+    if len(strong_us_stocks) < 10:
+        strong_us_stocks = sorted([s for s in stocks_all if s["rate"] > 0], key=lambda x: x["rate"], reverse=True)[:30]
+
+    stock_val_lookup = {}
+    for s in stocks_all:
+        if s.get("symbol") and s.get("val_str"):
+            stock_val_lookup[s["symbol"]] = s["val_str"]
+        if s.get("name") and s.get("val_str"):
+            stock_val_lookup[s["name"]] = s["val_str"]
 
     total_val = sum(s["val"] for s in stocks if s["val"] > 0)
     mega_val = sum(s["val"] for s in stocks if s["symbol"] in MEGA_CAP_TICKERS and s["val"] > 0)
@@ -910,7 +1005,7 @@ def main():
 
     articles = fetch_us_market_news()
     analysis = generate_us_analysis_with_gemini(
-        indices, top5_val, top5_up, top5_down, mega_pct, mega_desc, articles
+        indices, top5_val, top5_up, top5_down, strong_us_stocks, mega_pct, mega_desc, articles
     )
     theme_map = analysis.get("themes") or {}
 
@@ -926,6 +1021,7 @@ def main():
         top5_up,
         top5_down,
         theme_map,
+        stock_val_lookup,
         analysis,
         articles,
     )
