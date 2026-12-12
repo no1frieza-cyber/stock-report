@@ -61,7 +61,7 @@
       margin: 0 0 20px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; line-height: 1.25;
       letter-spacing: -0.02em; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink);
     }
-    h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+    h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; line-height: 1.3; color: var(--ink); }
     .two-col { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 36px; row-gap: 36px; align-items: start; }
     .span-7 { grid-column: span 7; }
     .span-5 { grid-column: span 5; }
@@ -110,7 +110,21 @@
     .limit-list li::before { content: counter(limit-cnt); position: absolute; left: 0; top: 11px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); }
     .limit-name { font-weight: 700; color: var(--ink); }
     .limit-mkt { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 6px; }
-    .limit-pct { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .limit-right { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+    .limit-pct { font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 700; }
+    .limit-val { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--mute); }
+    .themes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 28px; row-gap: 36px; }
+    .theme-col { padding-top: 14px; border-top: 2px solid var(--ink); }
+    .theme-rank { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 4px; }
+    .theme-desc { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: var(--ink2); min-height: 4.5em; }
+    .stock-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+    .stock-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
+    .stock-list li.leader { border-bottom: 2px solid var(--accent-text); }
+    .stock-list li.leader .stock-name { font-weight: 900; color: var(--ink); }
+    .stock-name { font-weight: 600; color: var(--ink2); }
+    .stock-meta { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+    .stock-chg { font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; font-weight: 700; color: var(--accent-text); }
+    .stock-val { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--mute); min-width: 54px; text-align: right; }
     .table-note { margin: 10px 0 0; font-size: 13px; color: var(--mute); }
     .opinion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; }
     .opinion-item { padding-top: 14px; border-top: 1px solid var(--hair); }
@@ -122,6 +136,7 @@
     @media screen and (max-width: 860px) {
       .span-7, .span-5, .span-6 { grid-column: 1 / -1; }
       .indices-strip, .opinion-grid { grid-template-columns: 1fr; }
+      .theme-desc { min-height: auto; }
     }
   </style>
 </head>
@@ -130,13 +145,13 @@
     <header class="hero-band">
       <div class="hero-nav">
         <a class="home-back" href="index.html#us">← 메인 대시보드</a>
-        <span class="updated-meta">자동 업데이트: 2026-12-12 07:59 KST</span>
+        <span class="updated-meta">자동 업데이트: 2026-12-12 13:20 KST</span>
       </div>
       <div class="hero-top">
         <h1>미국 증시 <span class="hl-gold">장마감</span> 시황 브리핑</h1>
         <div class="hero-date">12/12 (12/11 현지)<span class="tone-badge">혼조 마감</span></div>
       </div>
-      <p class="deck">뉴욕증시는 기술주 반발 매수세 유입에 힘입어 혼조 마감하였으며, 나스닥 지수가 1% 이상 상승했습니다.</p>
+      <p class="deck">뉴욕증시는 기술주 반발 매수세와 반도체주 급등에 힘입어 나스닥이 1.09% 상승했으나 다우 지수는 하락하며 혼조세로 마감했습니다.</p>
     </header>
 
     <section class="col-full sec-s">
@@ -166,30 +181,59 @@
       <div class="two-col">
         <div class="span-7">
           <h2>오늘 시장을 움직인 내러티브 Top 3</h2>
-          <ol class="narrative-list"><li>뉴욕증시는 기술주 반발 매수 속에서 혼조세를 보이며 나스닥이 1.09% 상승 마감했습니다.</li><li>시장에서는 AI 투자 불안과 금리 부담이 지속되는 양상을 보였습니다.</li><li>게임스탑은 최대 6억주 증자 소식에 주주 희석 공포로 14% 급락했습니다.</li></ol>
+          <ol class="narrative-list"><li>뉴욕증시는 기술주 반발 매수 속에서 혼조세를 보이며 나스닥이 1.09% 상승했습니다.</li><li>엔비디아와 마이크론 등 반도체주가 급등하며 지수 상승을 견인했습니다.</li><li>국제유가 급락에 따라 항공주가 폭등하며 연료비 부담 완화 기대감이 유입되었습니다.</li></ol>
         </div>
         <div class="span-5">
           <h2>거래소 비중 &amp; 메가캡 집중도</h2>
           <div class="bar-row">
-            <div class="bar-head"><span>NASDAQ</span><span class="mono">65.5%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:65.5%"></div></div>
+            <div class="bar-head"><span>NASDAQ</span><span class="mono">65.8%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:65.8%"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-head"><span>NYSE</span><span class="mono">34.5%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:34.5%"></div></div>
+            <div class="bar-head"><span>NYSE</span><span class="mono">34.2%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:34.2%"></div></div>
           </div>
           <div class="bar-row">
             <div class="bar-head"><span>AMEX</span><span class="mono">0.0%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:0.0%"></div></div>
           </div>
           <div class="mega-box">
-            <div class="bar-head"><span>메가캡 그룹 거래대금 비중</span><span class="mono">32.0%</span></div>
-            <div class="bar-track"><div class="bar-fill mega" style="width:32.0%"></div></div>
+            <div class="bar-head"><span>메가캡 그룹 거래대금 비중</span><span class="mono">32.5%</span></div>
+            <div class="bar-track"><div class="bar-fill mega" style="width:32.5%"></div></div>
             <p class="mega-desc">해석: <strong>메가캡 쏠림 보통</strong> (상위 100개 개별주 거래대금 기준)</p>
           </div>
         </div>
       </div>
     </section>
+
+    
+    <section class="col-full sec-s">
+      <h2>오늘 강했던 미국 핵심 테마</h2>
+      <div class="themes-grid">
+            <div class="theme-col">
+              <div class="theme-rank">01</div>
+              <h3>반도체 및 하드웨어</h3>
+              <p class="theme-desc">마이크론 테크놀로지와 브로드컴 등 주요 반도체주가 저가 매수세와 자사주 매입 기대감 등으로 큰 폭의 상승세를 기록했습니다.</p>
+              <ul class="stock-list"><li class="leader"><span class="stock-name">브로드컴<span class="limit-mkt">AVGO</span> ★</span><span class="stock-meta"><span class="stock-chg">+8.72%</span><span class="stock-val">$20.61B</span></span></li><li><span class="stock-name">마이크론 테크놀로지<span class="limit-mkt">MU</span></span><span class="stock-meta"><span class="stock-chg">+6.62%</span><span class="stock-val">$32.58B</span></span></li><li><span class="stock-name">ASML 홀딩 ADR<span class="limit-mkt">ASML</span></span><span class="stock-meta"><span class="stock-chg">+5.30%</span><span class="stock-val">$2.30B</span></span></li><li><span class="stock-name">어플라이드 머티어리얼즈<span class="limit-mkt">AMAT</span></span><span class="stock-meta"><span class="stock-chg">+4.37%</span><span class="stock-val">$2.20B</span></span></li></ul>
+            </div>
+            
+            <div class="theme-col">
+              <div class="theme-rank">02</div>
+              <h3>항공 및 운송</h3>
+              <p class="theme-desc">국제유가 급락 소식에 따라 연료비 부담이 완화될 것이라는 기대감이 작용하며 항공주가 일제히 폭등했습니다.</p>
+              <ul class="stock-list"><li class="leader"><span class="stock-name">유나이티드 에어라인스 홀딩스<span class="limit-mkt">UAL</span> ★</span><span class="stock-meta"><span class="stock-chg">+10.81%</span><span class="stock-val">$1.00B</span></span></li><li><span class="stock-name">아메리칸 에어라인스 그룹<span class="limit-mkt">AAL</span></span><span class="stock-meta"><span class="stock-chg">+9.31%</span><span class="stock-val">$1.16B</span></span></li></ul>
+            </div>
+            
+            <div class="theme-col">
+              <div class="theme-rank">03</div>
+              <h3>성장 및 인터넷</h3>
+              <p class="theme-desc">기술주 전반의 반발 매수 흐름 속에서 쇼피파이와 메타 등 대형 성장주들이 견조한 상승세를 나타냈습니다.</p>
+              <ul class="stock-list"><li class="leader"><span class="stock-name">쇼피파이<span class="limit-mkt">SHOP</span> ★</span><span class="stock-meta"><span class="stock-chg">+10.31%</span><span class="stock-val">$14.08B</span></span></li><li><span class="stock-name">메타<span class="limit-mkt">META</span></span><span class="stock-meta"><span class="stock-chg">+5.85%</span><span class="stock-val">$15.16B</span></span></li><li><span class="stock-name">앤트로픽<span class="limit-mkt">ANT</span></span><span class="stock-meta"><span class="stock-chg">+4.68%</span><span class="stock-val">$16.61B</span></span></li></ul>
+            </div>
+            </div>
+      <p class="table-note">★ 표시는 각 테마 핵심 주도주이며, 거래대금 상위 150개 개별주(ETF·ETN·동전주 제외) 중 강세 종목을 기준으로 정리했습니다.</p>
+    </section>
+        
 
     <section class="col-full sec-s">
       <h2>상위 거래대금 Top 5 (핵심 테마)</h2>
@@ -203,15 +247,15 @@
               <td class="mono">1</td>
               <td class="stock-cell">엔비디아 <span class="ticker">NVDA</span></td>
               <td><span class="theme-pill">AI 반도체</span></td>
-              <td class="mono">$34.22B</td>
+              <td class="mono">$34.69B</td>
               <td class="mono up">+1.56%</td>
             </tr>
             
             <tr>
               <td class="mono">2</td>
               <td class="stock-cell">마이크론 테크놀로지 <span class="ticker">MU</span></td>
-              <td><span class="theme-pill">메모리 반도체</span></td>
-              <td class="mono">$32.00B</td>
+              <td><span class="theme-pill">메모리반도체</span></td>
+              <td class="mono">$32.58B</td>
               <td class="mono up">+6.62%</td>
             </tr>
             
@@ -219,23 +263,23 @@
               <td class="mono">3</td>
               <td class="stock-cell">스페이스X <span class="ticker">SPCX</span></td>
               <td><span class="theme-pill">우주항공</span></td>
-              <td class="mono">$31.26B</td>
+              <td class="mono">$31.56B</td>
               <td class="mono up">+3.98%</td>
             </tr>
             
             <tr>
               <td class="mono">4</td>
               <td class="stock-cell">브로드컴 <span class="ticker">AVGO</span></td>
-              <td><span class="theme-pill">네트워크 반도체</span></td>
-              <td class="mono">$19.74B</td>
+              <td><span class="theme-pill">통신반도체</span></td>
+              <td class="mono">$20.61B</td>
               <td class="mono up">+8.72%</td>
             </tr>
             
             <tr>
               <td class="mono">5</td>
               <td class="stock-cell">앤트로픽 <span class="ticker">ANT</span></td>
-              <td><span class="theme-pill">AI 솔루션</span></td>
-              <td class="mono">$16.48B</td>
+              <td><span class="theme-pill">인공지능</span></td>
+              <td class="mono">$16.61B</td>
               <td class="mono up">+4.68%</td>
             </tr>
             </tbody>
@@ -251,27 +295,27 @@
           <ol class="limit-list">
             <li>
               <span class="limit-name">쇼피파이<span class="limit-mkt">SHOP</span></span>
-              <span class="limit-pct up">+10.31%</span>
+              <span class="limit-right"><span class="limit-pct up">+10.31%</span><span class="limit-val">$14.08B</span></span>
             </li>
             
             <li>
               <span class="limit-name">브로드컴<span class="limit-mkt">AVGO</span></span>
-              <span class="limit-pct up">+8.72%</span>
+              <span class="limit-right"><span class="limit-pct up">+8.72%</span><span class="limit-val">$20.61B</span></span>
             </li>
             
             <li>
               <span class="limit-name">코히런트<span class="limit-mkt">COHR</span></span>
-              <span class="limit-pct up">+6.96%</span>
+              <span class="limit-right"><span class="limit-pct up">+6.96%</span><span class="limit-val">$2.05B</span></span>
             </li>
             
             <li>
               <span class="limit-name">마이크론 테크놀로지<span class="limit-mkt">MU</span></span>
-              <span class="limit-pct up">+6.62%</span>
+              <span class="limit-right"><span class="limit-pct up">+6.62%</span><span class="limit-val">$32.58B</span></span>
             </li>
             
             <li>
               <span class="limit-name">메타<span class="limit-mkt">META</span></span>
-              <span class="limit-pct up">+5.85%</span>
+              <span class="limit-right"><span class="limit-pct up">+5.85%</span><span class="limit-val">$15.16B</span></span>
             </li>
             </ol>
         </div>
@@ -280,31 +324,32 @@
           <ol class="limit-list">
             <li>
               <span class="limit-name">델테크놀로지<span class="limit-mkt">DELL</span></span>
-              <span class="limit-pct down">-8.85%</span>
+              <span class="limit-right"><span class="limit-pct down">-8.85%</span><span class="limit-val">$4.43B</span></span>
             </li>
             
             <li>
               <span class="limit-name">코어위브<span class="limit-mkt">CRWV</span></span>
-              <span class="limit-pct down">-7.24%</span>
+              <span class="limit-right"><span class="limit-pct down">-7.24%</span><span class="limit-val">$2.27B</span></span>
             </li>
             
             <li>
               <span class="limit-name">헌팅턴 뱅크셰어스<span class="limit-mkt">HBAN</span></span>
-              <span class="limit-pct down">-6.65%</span>
+              <span class="limit-right"><span class="limit-pct down">-6.65%</span><span class="limit-val">$1.52B</span></span>
             </li>
             
             <li>
               <span class="limit-name">네비우스 그룹<span class="limit-mkt">NBIS</span></span>
-              <span class="limit-pct down">-6.58%</span>
+              <span class="limit-right"><span class="limit-pct down">-6.58%</span><span class="limit-val">$2.15B</span></span>
             </li>
             
             <li>
               <span class="limit-name">클라우드플레어<span class="limit-mkt">NET</span></span>
-              <span class="limit-pct down">-6.48%</span>
+              <span class="limit-right"><span class="limit-pct down">-6.48%</span><span class="limit-val">$6.63B</span></span>
             </li>
             </ol>
         </div>
       </div>
+      <p class="table-note">ETF·ETN 제외, 당일 거래대금 상위 100개 개별주 중 등락률 기준 (우측: 등락률 · 거래대금)</p>
     </section>
 
     <section class="col-full sec-s">
@@ -312,24 +357,24 @@
       <div class="opinion-grid">
         <div class="opinion-item">
           <h3>지수·섹터 흐름 해석</h3>
-          <p>다우 지수는 0.31% 하락한 반면, S&amp;P 500은 0.28%, 나스닥은 1.09% 상승하며 지수 간 혼조 양상이 뚜렷했습니다. 기술주 중심의 반발 매수세가 유입되면서 나스닥의 상승 폭이 상대적으로 두드러졌습니다.</p>
+          <p>다우 지수가 0.31% 하락하며 약보합세를 보인 반면, S&amp;P 500과 나스닥은 각각 0.28%, 1.09% 상승하며 혼조 마감했습니다. 하루 전 충격에 따른 기술주와 반도체 중심의 저가 매수세가 유입되면서 나스닥의 강세가 두드러졌습니다.</p>
         </div>
         
         <div class="opinion-item">
           <h3>수급·메가캡 집중도 평가</h3>
-          <p>메가캡 집중도 비중은 32.0%로 &#x27;메가캡 쏠림 보통&#x27; 수준을 기록했습니다. 상위 거래대금 종목에 엔비디아, 마이크론, 브로드컴 등 주요 반도체 및 기술 관련 종목들이 다수 포진했습니다.</p>
+          <p>메가캡 집중도 비중은 32.5%로 &#x27;보통&#x27; 수준을 기록하며 특정 초대형주로의 극단적인 쏠림보다는 개별 반도체 및 테크 종목 전반으로 매수세가 확산되는 모습을 보였습니다. 엔비디아와 마이크론 등이 높은 거래대금을 기록하며 시장 수급을 주도했습니다.</p>
         </div>
         
         <div class="opinion-item">
           <h3>한국 증시 연동 및 단기 체크포인트</h3>
-          <p>미국 시장에서 기술주가 반등했으나 AI 자금 조달 우려와 금리 부담이 상존하고 있습니다. 국내 증시 역시 이러한 글로벌 AI 관련 투자 심리와 환율·금리 변화에 주목하며 대응해야 합니다.</p>
+          <p>미국 증시에서 마이크론과 브로드컴 등 반도체 주가가 급등세를 보인 점은 국내 반도체 관련 주식의 투자 심리 회복에 긍정적인 영향을 미칠 것으로 예상됩니다. 다만 지수가 혼조세를 보인 만큼 유가 하락 및 개별 기술주 실적과 수급 변화에 주의를 기울여야 합니다.</p>
         </div>
         </div>
     </section>
 
     <section class="col-full sec-s">
       <h2>참고 기사</h2>
-      <ol class="sources-list"><li><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBobjRXYlZfVkMtU2xSaE1hSWFsNlZBVmtJWDhwYWNzUGpFTWNJdF9QRkg2aGJrTlIwcFQxcElPVzd4RTJwNXZzc3FsOUFOUFNpSElpYkVQMTlpbnlZYzNTNEdJaVpoNWM?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시 혼조 마감…기술주 반등에 나스닥 1%대 상승 - 연합뉴스TV</a></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBGWE5FMG1BVmVDTWhJVlBXU2tZUlA2cWg1NzAtTXZJWUU5MDY5LUVyTFdSQUw0bXNWampoc2dLeW15dVJDRUdRY2VHMlRxNnlfY01tRmV5WmppVE3SAWBBVV95cUxNSjdPRE9QNThNaTZHdE5veHNLMFNmMEZlOXFsOWQxRjc2Qk5NcEQtcG4tZXQ3dFFmbEwycXEyLTVhTE5tZE9oWFowWXJObFd4OUpLcXpfZGVPdHRPS0V0d3I?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시, 기술주 반발 매수 속 혼조…나스닥 1.1%↑ - 연합뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5ncnpHX05SWDQ3R3NSWVRWQ0UxZHlpNHNUTTdzZmRwMloxRV9UTDY0a0JBNDRQWG5kMDlaRlJhRDVrcklRRVh6R0dFVjk1ekoza1A3eXlXcHZaaUpDaG8yVmprZHJydFdRYkpxa0ZGbFRwZG1sY2fSAXZBVV95cUxPNWRWVG9USWxSX0wyU0dIMzRPdWxIbzVMZTMzbTJobjhqeEF1WVowXzBCT1JfekNWa0VqbzBBVVlzMVZ2UU1reWluVVRPZHdBZHhPUHd0dGxEVEQzUG5EekdqVnVaMktHM3BRaGVZMmlkMHo0ZjJ3?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시, 기술주 반발 매수 속 혼조‥나스닥 1.1%↑ - MBC 뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTFBILW5hdVZ0TXBaOXBabkR3X2VQMklsNnQ3dFRHbGZpMzdhajg4bVM5aGlabmdPZUVXcG1LYVZSeUVrUUhaTGcwZzFqc3JwTW1mQVE?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시, 기술주 반발 매수 속 혼조…나스닥 1.1%↑ - 매일경제 마켓</a></li><li><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE9zWEM4RkkzZWVtdExaSktVdENyeTVQUlBPQjIzREIzY1lkOTRqRmsxT3BDdUdWc0Vyb29PblRyQ2FDU2d1MXJaVFI0cmdaZmZVdG5vdQ?oc=5" target="_blank" rel="noopener noreferrer">[속보] 뉴욕증시, 혼조 마감⋯나스닥 1.09%↑ - 이투데이</a></li><li><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE83V3FkS3ppUU5qbU5BNXBuOFNMWmk3bk1NZTRVQTk3WURrXzN3RlFjY2tIYTBHdG1fRHZNMHpKbUpqSzlkSTdTYURrVlNsOHZxRGRIdG9zc1k4YkhsVThPS2VqX21tUQ?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시 혼조 마감…나스닥 1.09% 반등에도 AI 투자 불안·금리 부담 지속 - 제민일보</a></li></ol>
+      <ol class="sources-list"><li><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5HS1hORi1jaVdSbWhNN0RGdFJqQ0ZfaFN6aEZvQ2JoVmg3eEhOM0VxNVpfZ1h4S05xbUozNzk2cmJTc3RQRWd3UWJZMVZldkFjS0JnXzNMbENOLXJnNWhGMVNTZHR5RWVVSzBKQUxvcE9WSjd6?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시 혼조 마감…기술주 반등에 나스닥 상승 - 연합뉴스 한민족센터</a></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBGWE5FMG1BVmVDTWhJVlBXU2tZUlA2cWg1NzAtTXZJWUU5MDY5LUVyTFdSQUw0bXNWampoc2dLeW15dVJDRUdRY2VHMlRxNnlfY01tRmV5WmppVE3SAWBBVV95cUxNSjdPRE9QNThNaTZHdE5veHNLMFNmMEZlOXFsOWQxRjc2Qk5NcEQtcG4tZXQ3dFFmbEwycXEyLTVhTE5tZE9oWFowWXJObFd4OUpLcXpfZGVPdHRPS0V0d3I?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시, 기술주 반발 매수 속 혼조…나스닥 1.1%↑ - 연합뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1uREVRdVZjb2xhRmRpQUhkOXRpTGJWUXpzWmFTRzlubzc3dkRBcmtlNC1hZFhGTk1iT1RDOUZ4NDNYbkcyZVR2M1BteGI1M1FEdy1SWHlCeFRnSEJjT3dQeA?oc=5" target="_blank" rel="noopener noreferrer">AI 쇼크 하루 만에 숨 돌린 뉴욕증시…나스닥 1.09%↑·다우 0.31%↓ 혼조 마감 - https://www.theconnectmoney.com/</a></li><li><a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE8wNEprLThlYldIYnFDUzhnSzhKYy1uNVhRZDVCNmpDS2ZQbXJNdWtKeEtRQTF3azAwejBIZUNjdE9mOTIxeHd5WnlFaXQ4QmoyN0VSNWNyZ0xuVTZFcGJ6VURaQnA?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시, 반도체 저가매수에 나스닥 1%↑…다우는 약보합 - 서울경제TV</a></li><li><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9nbTBrV1RzMlUzdFNaT3ljdWxHSV94OGZoeDZ2RVBHSE5aY0JwSHdtbGRqajEwdV9ZY3I3XzducU1rRUpTY2FtNk5GWU9fRUhzcVZLelZycDlUelEtWlc5M1YxVUR3SGpF?oc=5" target="_blank" rel="noopener noreferrer">뉴욕증시 혼조 마감…반도체주 반등에 나스닥 1.09% 상승, 다우 4만9000선 하회 - CBC뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBPclZnTFpSNVA3YUs1VUhXVFhfVFIyWVNPdzdpZVA5Ym9ILWpHRm81NGFicVFZLUZVelY5MXVxQWFQN2FodUs3eGtXRFRpRzBLMW1LRjJ4b0xLOGRrWDBlMzBSZWVBRnFVMENQOVo4VQ?oc=5" target="_blank" rel="noopener noreferrer">엔비디아·마이크론 급등…나스닥 1.09% 상승 뉴욕증시 혼조 마감 - 전남일보|진일보</a></li></ol>
       <p class="disclaimer">위 정보는 투자 참고용으로 제공되는 정보이며, 투자에 대한 최종 책임은 투자자 본인에게 있습니다.</p>
     </section>
   </main>
