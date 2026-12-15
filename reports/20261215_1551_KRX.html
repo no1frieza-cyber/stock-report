@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-15 15:51 한국 증시 거래대금 상위 100위 급등주 (KRX, 10%↑)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', -apple-system, sans-serif; background: #f5f7fa; color: #222; margin: 0; padding: 16px; }
+  .container { max-width: 1280px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .home-link { display: inline-block; font-size: 13px; font-weight: 600; color: #1d4ed8; text-decoration: none; background: #eff6ff; padding: 6px 12px; border-radius: 8px; }
+  .home-link:hover { background: #dbeafe; }
+  h1 { font-size: 20px; margin: 0; color: #111; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 16px; }
+  .theme-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .theme-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .theme-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+  .theme-hint { font-size: 12px; font-weight: 500; color: #64748b; }
+  .theme-reset-btn { background: #1e293b; color: #fff; border: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .theme-reset-btn:hover { background: #334155; }
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }
+  .theme-item { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; transition: background 0.15s, border-color 0.15s, opacity 0.15s; user-select: none; }
+  .theme-item:hover { background: #eef2ff; }
+  .theme-item.active { background: #eff6ff; border-color: #2563eb; }
+  .theme-item.dimmed { opacity: 0.42; }
+  .theme-item.dimmed:hover { opacity: 0.8; }
+  .theme-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+  .theme-name { font-weight: 700; color: #0f172a; }
+  .theme-stat { font-size: 12.5px; color: #475569; white-space: nowrap; }
+  .theme-bar-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .theme-bar-fill { height: 100%; border-radius: 999px; min-width: 6px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid #e5e8eb; text-align: left; vertical-align: top; line-height: 1.5; }
+  th { background: #1e293b; color: #fff; font-weight: 600; white-space: nowrap; }
+  th.sortable { cursor: pointer; user-select: none; position: relative; padding-right: 26px; }
+  th.sortable:hover { background: #334155; }
+  th.sortable::after { content: "↕"; position: absolute; right: 8px; opacity: 0.45; font-size: 12px; }
+  th.sortable.asc::after { content: "▲"; opacity: 1; color: #38bdf8; }
+  th.sortable.desc::after { content: "▼"; opacity: 1; color: #38bdf8; }
+  tr:hover { background: #f8fafc; }
+  .num { text-align: center; color: #64748b; width: 36px; }
+  .name { font-weight: 700; white-space: nowrap; }
+  .rate { color: #d92b2b; font-weight: 700; white-space: nowrap; }
+  .value { color: #0f172a; font-weight: 600; white-space: nowrap; }
+  .rank { color: #334155; font-weight: 600; white-space: nowrap; }
+  .news a { color: #1d4ed8; text-decoration: none; }
+  .news a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>📈 2026-12-15 15:51 한국 증시 거래대금 상위 100위 내 급등주 (KRX, 10%↑)</h1>
+      <a class="home-link" href="https://no1frieza-cyber.github.io/stock-report/">← 전체 리포트 목록 (홈)</a>
+    </div>
+    <div class="meta">기준 시장: KRX (개별 종목 100위 기준) · 기본 정렬: 거래대금순 · 총 9개 종목 · 생성 시각: 2026-12-15 15:52 · 열 제목을 누르면 정렬됩니다.</div>
+    
+    <section class="theme-section">
+      <div class="theme-header">
+        <div class="theme-title">📊 테마별 비중 (종목 수 기준) <span class="theme-hint">· 클릭 시 해당 테마만 표시</span></div>
+        <button type="button" id="themeResetBtn" class="theme-reset-btn" style="display:none;">전체 보기</button>
+      </div>
+      <div class="theme-grid">
+        
+            <div class="theme-item" data-theme="핀테크·전자결제" role="button" tabindex="0" title="클릭하여 '핀테크·전자결제' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">핀테크·전자결제</span>
+                <span class="theme-stat">4개 (44.4%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 44.4%; background: #2563eb;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="AI·로봇" role="button" tabindex="0" title="클릭하여 'AI·로봇' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">AI·로봇</span>
+                <span class="theme-stat">2개 (22.2%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 22.2%; background: #059669;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="AI·플랫폼" role="button" tabindex="0" title="클릭하여 'AI·플랫폼' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">AI·플랫폼</span>
+                <span class="theme-stat">1개 (11.1%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 11.1%; background: #7c3aed;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="광고·마케팅" role="button" tabindex="0" title="클릭하여 '광고·마케팅' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">광고·마케팅</span>
+                <span class="theme-stat">1개 (11.1%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 11.1%; background: #ea580c;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="바이오·의료기기" role="button" tabindex="0" title="클릭하여 '바이오·의료기기' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">바이오·의료기기</span>
+                <span class="theme-stat">1개 (11.1%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 11.1%; background: #0891b2;"></div>
+              </div>
+            </div>
+            
+      </div>
+    </section>
+    
+    <div class="table-wrap">
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th class="sortable" data-type="number">#</th>
+            <th class="sortable" data-type="text">종목명</th>
+            <th class="sortable" data-type="number">KRX 상승률</th>
+            <th class="sortable desc" data-type="krw" data-dir="desc">KRX 거래대금</th>
+            <th class="sortable" data-type="rank">시총 순위</th>
+            <th class="sortable" data-type="text">테마</th>
+            <th>주요 호재</th>
+            <th>연관 최신 기사</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr data-theme="광고·마케팅">
+                <td class="num">1</td>
+                <td class="name">매드업</td>
+                <td class="rate">+20.19%</td>
+                <td class="value">1,653억원</td>
+                <td class="rank">코스닥 281위</td>
+                <td>광고·마케팅</td>
+                <td>메타가 선정하는 &#x27;올해의 에이전시&#x27;에 꼽히며 매수세가 대거 유입되어 장중 강세를 보임.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1vQWlaemhod1luckZQcV9tRDZYZ0g2Wlh4ZGtDV3duYnlKQnJoNXA5SXdiMm9JdTRkU05IaW55eWYwNmNROFVMdy11MldwemZFYU1xcXNMaW5tN1pXYmhYcA?oc=5" target="_blank" rel="noopener">[특징주] 메타가 꼽은 &#x27;올해의 에이전시&#x27;…매드업, 장중 상한가 터치</a></td>
+            </tr>
+            
+            <tr data-theme="핀테크·전자결제">
+                <td class="num">2</td>
+                <td class="name">코나아이</td>
+                <td class="rate">+21.75%</td>
+                <td class="value">1,217억원</td>
+                <td class="rank">코스닥 114위</td>
+                <td>핀테크·전자결제</td>
+                <td>지역화폐 테마 상승세 및 관련 정책 수혜 기대감에 주가가 급등함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE84Q3Z0VkhoRUlDMFhtOWItVWZIWWlsRXBrQk1yS3drZHpMbUxuNVNqOF8wZ1hYM1JZLVpISGM5Yl9LQW5laGExcWN3eUQtUXcwN3c?oc=5" target="_blank" rel="noopener">특징주, 코나아이-지역화폐 테마 상승세에 7.02% ↑</a></td>
+            </tr>
+            
+            <tr data-theme="AI·로봇">
+                <td class="num">3</td>
+                <td class="name">인텔리빅스</td>
+                <td class="rate">+20.85%</td>
+                <td class="value">952억원</td>
+                <td class="rank">-</td>
+                <td>AI·로봇</td>
+                <td>SKT와 AI 순찰로봇 산업안전 실증 성공 등 영상인식 AI 기술 경쟁력이 조명받으며 폭등.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE44VHZ2cWVNVnJhemk2VDg0d2dxR1pzT2tnX0HVR3VN3VTYN2ZFYUktZXhJcVRRdjg5bVV2WnZwUTBrcUUtLXpBUGV3MWUtRzRPQkY5Nktab244d1N2?oc=5" target="_blank" rel="noopener">인텔리빅스, SKT와 AI 순찰로봇 산업안전 실증 성공</a></td>
+            </tr>
+            
+            <tr data-theme="AI·로봇">
+                <td class="num">4</td>
+                <td class="name">에이엘로봇</td>
+                <td class="rate">+15.69%</td>
+                <td class="value">947억원</td>
+                <td class="rank">코스닥 280위</td>
+                <td>AI·로봇</td>
+                <td>기관 수급의 연속 순매수세 속에 로봇 및 CCTV 관련 수혜 기대감으로 상승.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5IT1NRWUM1eGRNWExOQU45YTRvd2l0Smk1ZU9NbU1oX0F3eWk4S1dmb0ZfWDBqTGRGM1FBa2VRS2pnOFo1cUh4bW42Y3ZOZkQzVFJVeFVjdWpJYkZZ?oc=5" target="_blank" rel="noopener">[장중수급포착] 에이엘로봇, 기관 6일 연속 순매수행진... 주가 +6.86%</a></td>
+            </tr>
+            
+            <tr data-theme="핀테크·전자결제">
+                <td class="num">5</td>
+                <td class="name">쿠콘</td>
+                <td class="rate">+29.96%</td>
+                <td class="value">809억원</td>
+                <td class="rank">코스닥 230위</td>
+                <td>핀테크·전자결제</td>
+                <td>지역화폐 및 전자결제 관련 매수세 유입과 비즈니스 데이터 플랫폼 경쟁력이 부각되며 상한가 달성.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBxdzE3elNUUFJoZEFfTkFTZ29NaW9DZUd3ci14dHlVaDNkWVFnbW13a3RjdUxYVkdIalpNLUpfYV9JdnZjbjFuMmxmYXo5YVM0LUhzcERuUnBDYjRUaTdUZ0FLOUt5d2NCYUs5TA?oc=5" target="_blank" rel="noopener">[특징주] 쿠콘, 지역화폐·전자결제 매수세 유입에 강세...비즈니스 데이터 플랫폼 경쟁력 부각</a></td>
+            </tr>
+            
+            <tr data-theme="AI·플랫폼">
+                <td class="num">6</td>
+                <td class="name">엘리스</td>
+                <td class="rate">+10.30%</td>
+                <td class="value">617억원</td>
+                <td class="rank">코스닥 146위</td>
+                <td>AI·플랫폼</td>
+                <td>AI 교육 및 DX 플랫폼 관련 모멘텀에 거래량이 활발히 터지며 두 자릿수 상승률 기록.</td>
+                <td class="news">관련 최신 기사 없음</td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">7</td>
+                <td class="name">루닛</td>
+                <td class="rate">+10.23%</td>
+                <td class="value">614억원</td>
+                <td class="rank">코스닥 58위</td>
+                <td>바이오·의료기기</td>
+                <td>외국인 순매수 유입과 AI 의료 솔루션 기술력에 대한 시장의 관심 지속으로 상승.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE83Z3B2Z0lDVV9lMTNOT2lKekcyOW1QZ3JJZlNuMC1VUmtUNFRpZWQwbm5feklvZTJ0XzBRN1ZlQ0tlZjZfWVRHRXhxbEVPNGNIWl9KTl9lbHdDYXI1NXItSlB3by1YZzZONEE?oc=5" target="_blank" rel="noopener">[특징주] 외국인 &#x27;루닛·카카오&#x27;, 기관 &#x27;한국타이어앤테크놀로지&#x27;...삼성전자는 동반 매수</a></td>
+            </tr>
+            
+            <tr data-theme="핀테크·전자결제">
+                <td class="num">8</td>
+                <td class="name">갤럭시아머니트리</td>
+                <td class="rate">+17.46%</td>
+                <td class="value">555억원</td>
+                <td class="rank">코스닥 340위</td>
+                <td>핀테크·전자결제</td>
+                <td>지역화폐·전자결제 테마의 전반적인 강세와 함께 연말 결제 수요 증가 기대감으로 급등.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTFBlZDRzZkdEWVFGQ0Y2STdCVllNM0lSSmtWNl80NjN1Y1dOdE5ncjF3Mjhna1FLTEdvNE5oZTdMWTJJS1loLUVKM2xwV0lfQ3FiLWc?oc=5" target="_blank" rel="noopener">특징주, 갤럭시아머니트리-지역화폐 테마 상승세에 6.94% ↑</a></td>
+            </tr>
+            
+            <tr data-theme="핀테크·전자결제">
+                <td class="num">9</td>
+                <td class="name">헥토파이낸셜</td>
+                <td class="rate">+12.42%</td>
+                <td class="value">519억원</td>
+                <td class="rank">코스닥 234위</td>
+                <td>핀테크·전자결제</td>
+                <td>연말 쇼핑 대목을 앞두고 전자결제 및 전자화폐 관련 섹터 전반에 강한 매수세가 유입됨.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE9wRUFMWV9DX0Y3Zjg3dUdXS2l4bjRvU1ZORzV5ay1iMzB4X0g2OF9NOEhrR3MycFYwdGc2OFNfb0lNVDcxeEJGMWR5c1YzTUZqS1E?oc=5" target="_blank" rel="noopener">특징주, 헥토파이낸셜-전자결제/전자화폐 테마 상승세에 6.43% ↑</a></td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const table = document.getElementById("stockTable");
+  if (!table) return;
+  const tbody = table.querySelector("tbody");
+  const headers = table.querySelectorAll("th.sortable");
+
+  function parseKrw(text) {
+    const clean = text.replace(/,/g, "").replace(/\s+/g, "");
+    if (!clean || clean === "-") return -1;
+    let total = 0;
+    const jo = clean.match(/(\d+(?:\.\d+)?)조/);
+    const eok = clean.match(/(\d+(?:\.\d+)?)억/);
+    const man = clean.match(/(\d+(?:\.\d+)?)만/);
+    if (jo) total += parseFloat(jo[1]) * 1e12;
+    if (eok) total += parseFloat(eok[1]) * 1e8;
+    if (man) total += parseFloat(man[1]) * 1e4;
+    if (total === 0) {
+      const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -1 : num;
+    }
+    return total;
+  }
+
+  function parseUsd(text) {
+    const clean = text.replace(/[,$\s]/g, "").toUpperCase();
+    if (!clean || clean === "-") return -1;
+    const m = clean.match(/^([0-9.]+)([BMK])?$/);
+    if (m) {
+      let val = parseFloat(m[1]);
+      if (m[2] === "B") val *= 1e9;
+      else if (m[2] === "M") val *= 1e6;
+      else if (m[2] === "K") val *= 1e3;
+      return val;
+    }
+    const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+    return isNaN(num) ? -1 : num;
+  }
+
+  function parseRank(text) {
+    if (!text || text === "-" || text.includes("밖")) return Infinity;
+    const m = text.replace(/,/g, "").match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : Infinity;
+  }
+
+  function parseValue(cellText, type) {
+    const text = cellText.trim();
+    if (type === "number") {
+      const num = parseFloat(text.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -Infinity : num;
+    }
+    if (type === "krw") return parseKrw(text);
+    if (type === "usd") return parseUsd(text);
+    if (type === "rank") return parseRank(text);
+    return text;
+  }
+
+  headers.forEach((th) => {
+    th.addEventListener("click", () => {
+      const colIndex = Array.from(th.parentNode.children).indexOf(th);
+      const type = th.dataset.type || "text";
+      const currentDir = th.dataset.dir;
+      const defaultDir = (type === "number" || type === "krw" || type === "usd") && colIndex !== 0 ? "desc" : "asc";
+      const nextDir = currentDir ? (currentDir === "asc" ? "desc" : "asc") : defaultDir;
+
+      headers.forEach((h) => {
+        h.removeAttribute("data-dir");
+        h.classList.remove("asc", "desc");
+      });
+      th.dataset.dir = nextDir;
+      th.classList.add(nextDir);
+
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      rows.sort((a, b) => {
+        const valA = parseValue(a.children[colIndex].textContent, type);
+        const valB = parseValue(b.children[colIndex].textContent, type);
+        const cmp = type === "text" ? valA.localeCompare(valB, "ko") : valA - valB;
+        return nextDir === "asc" ? cmp : -cmp;
+      });
+
+      rows.forEach((row) => tbody.appendChild(row));
+    });
+  });
+
+  // ===== 상단 테마 그래프 클릭 시 하단 목록 필터링 =====
+  const themeItems = document.querySelectorAll(".theme-item[data-theme]");
+  const resetBtn = document.getElementById("themeResetBtn");
+  let activeTheme = null;
+
+  function applyThemeFilter(themeName) {
+    activeTheme = activeTheme === themeName ? null : themeName;
+
+    themeItems.forEach((el) => {
+      const isMatch = activeTheme !== null && el.dataset.theme === activeTheme;
+      el.classList.toggle("active", isMatch);
+      el.classList.toggle("dimmed", activeTheme !== null && !isMatch);
+    });
+
+    if (resetBtn) {
+      resetBtn.style.display = activeTheme ? "inline-block" : "none";
+    }
+
+    const rows = tbody.querySelectorAll("tr");
+    rows.forEach((row) => {
+      const show = !activeTheme || row.dataset.theme === activeTheme;
+      row.style.display = show ? "" : "none";
+    });
+  }
+
+  themeItems.forEach((el) => {
+    el.addEventListener("click", () => applyThemeFilter(el.dataset.theme));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        applyThemeFilter(el.dataset.theme);
+      }
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeTheme = null;
+      themeItems.forEach((el) => el.classList.remove("active", "dimmed"));
+      resetBtn.style.display = "none";
+      tbody.querySelectorAll("tr").forEach((row) => {
+        row.style.display = "";
+      });
+    });
+  }
+});
+</script>
+
+</body>
+</html>
