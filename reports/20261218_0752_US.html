@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-18 07:52 미국 증시 거래대금 상위 100위 급등주 (US, 10%↑)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', -apple-system, sans-serif; background: #f5f7fa; color: #222; margin: 0; padding: 16px; }
+  .container { max-width: 1280px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .home-link { display: inline-block; font-size: 13px; font-weight: 600; color: #1d4ed8; text-decoration: none; background: #eff6ff; padding: 6px 12px; border-radius: 8px; }
+  .home-link:hover { background: #dbeafe; }
+  h1 { font-size: 20px; margin: 0; color: #111; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 16px; }
+  .theme-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .theme-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .theme-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+  .theme-hint { font-size: 12px; font-weight: 500; color: #64748b; }
+  .theme-reset-btn { background: #1e293b; color: #fff; border: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .theme-reset-btn:hover { background: #334155; }
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }
+  .theme-item { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; transition: background 0.15s, border-color 0.15s, opacity 0.15s; user-select: none; }
+  .theme-item:hover { background: #eef2ff; }
+  .theme-item.active { background: #eff6ff; border-color: #2563eb; }
+  .theme-item.dimmed { opacity: 0.42; }
+  .theme-item.dimmed:hover { opacity: 0.8; }
+  .theme-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+  .theme-name { font-weight: 700; color: #0f172a; }
+  .theme-stat { font-size: 12.5px; color: #475569; white-space: nowrap; }
+  .theme-bar-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .theme-bar-fill { height: 100%; border-radius: 999px; min-width: 6px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid #e5e8eb; text-align: left; vertical-align: top; line-height: 1.5; }
+  th { background: #1e293b; color: #fff; font-weight: 600; white-space: nowrap; }
+  th.sortable { cursor: pointer; user-select: none; position: relative; padding-right: 26px; }
+  th.sortable:hover { background: #334155; }
+  th.sortable::after { content: "↕"; position: absolute; right: 8px; opacity: 0.45; font-size: 12px; }
+  th.sortable.asc::after { content: "▲"; opacity: 1; color: #38bdf8; }
+  th.sortable.desc::after { content: "▼"; opacity: 1; color: #38bdf8; }
+  tr:hover { background: #f8fafc; }
+  .num { text-align: center; color: #64748b; width: 36px; }
+  .name { font-weight: 700; white-space: nowrap; }
+  .rate { color: #d92b2b; font-weight: 700; white-space: nowrap; }
+  .value { color: #0f172a; font-weight: 600; white-space: nowrap; }
+  .rank { color: #334155; font-weight: 600; white-space: nowrap; }
+  .news a { color: #1d4ed8; text-decoration: none; }
+  .news a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>🇺🇸 2026-12-18 07:52 미국 증시 거래대금 상위 100위 내 급등주 (US, 10%↑)</h1>
+      <a class="home-link" href="https://no1frieza-cyber.github.io/stock-report/#us">← 전체 리포트 목록 (홈)</a>
+    </div>
+    <div class="meta">기준 시장: US (개별 종목 100위 기준) · 기본 정렬: 거래대금순 · 총 13개 종목 · 생성 시각: 2026-12-18 07:53 · 열 제목을 누르면 정렬됩니다.</div>
+    
+    <section class="theme-section">
+      <div class="theme-header">
+        <div class="theme-title">📊 테마별 비중 (종목 수 기준) <span class="theme-hint">· 클릭 시 해당 테마만 표시</span></div>
+        <button type="button" id="themeResetBtn" class="theme-reset-btn" style="display:none;">전체 보기</button>
+      </div>
+      <div class="theme-grid">
+        
+            <div class="theme-item" data-theme="반도체·소부장" role="button" tabindex="0" title="클릭하여 '반도체·소부장' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">반도체·소부장</span>
+                <span class="theme-stat">10개 (76.9%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 76.9%; background: #2563eb;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="빅테크 AI·SW" role="button" tabindex="0" title="클릭하여 '빅테크 AI·SW' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">빅테크 AI·SW</span>
+                <span class="theme-stat">1개 (7.7%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.7%; background: #059669;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="전력·에너지" role="button" tabindex="0" title="클릭하여 '전력·에너지' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">전력·에너지</span>
+                <span class="theme-stat">1개 (7.7%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.7%; background: #7c3aed;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="핀테크·금융" role="button" tabindex="0" title="클릭하여 '핀테크·금융' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">핀테크·금융</span>
+                <span class="theme-stat">1개 (7.7%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.7%; background: #ea580c;"></div>
+              </div>
+            </div>
+            
+      </div>
+    </section>
+    
+    <div class="table-wrap">
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th class="sortable" data-type="number">#</th>
+            <th class="sortable" data-type="text">종목명</th>
+            <th class="sortable" data-type="number">US 상승률</th>
+            <th class="sortable desc" data-type="usd" data-dir="desc">US 거래대금</th>
+            <th class="sortable" data-type="rank">시총 순위</th>
+            <th class="sortable" data-type="text">테마</th>
+            <th>주요 호재</th>
+            <th>연관 최신 기사</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr data-theme="반도체·소부장">
+                <td class="num">1</td>
+                <td class="name">엔비디아 (NVDA)</td>
+                <td class="rate">+11.75%</td>
+                <td class="value">$51.39B</td>
+                <td class="rank">미국 2위</td>
+                <td>반도체·소부장</td>
+                <td>클라우드 비즈니스 모델 관련 호재 보도와 AI 관련주 반등 랠리에 힘입어 주가가 급등했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZkRwcE5LRWRpRkdPYm5WaTB1eFpzbm5VTWljV0x1N29heVVTcnBxdm5leXFqbDI0eThkSkVJWnpEdnVQb1hPOGhycEtFTV9hYU5EVUJOdWhQZnRFeUlPM3VJTmFzTkw3aDJRVF9ObFhEdlhpMXJ1MXlUbFhrSFNqZHNTSEZFVXNyMENmb0h2TUgyeFloMGF4VHB1M0ZWWmE3WFpOa1cycnZqaG9PWDRtdVN0NkNTdWJkZmxJZVBpb3hxZw?oc=5" target="_blank" rel="noopener">AI 테마 랠리 재개 속 클라우드 비즈니스 모델 보도로 엔비디아 주가 12% 가까이 급등</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">2</td>
+                <td class="name">AMD(어드밴스드 마이크로 디바이시스)</td>
+                <td class="rate">+11.60%</td>
+                <td class="value">$15.27B</td>
+                <td class="rank">미국 17위</td>
+                <td>반도체·소부장</td>
+                <td>중국향 칩 수출 기대감과 시장 전반의 AI 랠리에 힘입어 주가가 큰 폭으로 상승했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxON0VVMGpVOC1VbWlUenRjelp5OFdsOWYxMDIxWjg5QXJ3Mi13NEQ2NnMxTkhfcUJub1BjSU5Mdk52eTJEVjQxZVByRFh1cV9NNm92WGFGUWNtM2NuQjNid0RIOFgwb0F5M0NJZi1YRmk4NldscExyYXhhaTBsUEJXRTZNSGIwdzhmcnZYeXBwM0xXVnFtUHFXWmN3OVFTT1FpaXpvZjdkNFFvNmRaYlYtNW5hNW0?oc=5" target="_blank" rel="noopener">중국 칩 수출 기대감과 시장 랠리 속 AMD 주가 10.3% 급등한 501.18달러 기록</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">3</td>
+                <td class="name">마벨 테크놀로지 그룹 (MRVL)</td>
+                <td class="rate">+11.02%</td>
+                <td class="value">$5.31B</td>
+                <td class="rank">미국 100위</td>
+                <td>반도체·소부장</td>
+                <td>AI 관련 수혜주로 주목받으며 대규모 상승 여력이 있다는 분석과 함께 매수세가 유입되었습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOclZFQ3pfZEFTUnhqekswNHh5V0pBUDlXelJhREd0b1c2TlVDQktNVzJoeWcwN1U5bl9sS2RJSW5PTnZ4MU81eGRHeUVicm11Zi1BVTdDdnhxdUtQTHRZbDc1LVdIQnFNNnZLemdzV3lCUFd2LXo1a3B3QjgzLTFIbGFQeThyUHFBTG9DNnRXUXdSa0VydUIwZnVlVlZSWHhxTlUyRlV3?oc=5" target="_blank" rel="noopener">마벨 테크놀로지, 막대한 상승 여력을 갖춘 멈출 수 없는 AI 종목으로 주목</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">4</td>
+                <td class="name">씨게이트 (STX)</td>
+                <td class="rate">+11.14%</td>
+                <td class="value">$3.44B</td>
+                <td class="rank">미국 101위</td>
+                <td>반도체·소부장</td>
+                <td>AI 스토리지 부족 현상 전망과 마이크론 실적 발표를 앞둔 관련주 랠리에 힘입어 급등했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbUgzc3IwcGQ2aU9sU0pjMjFXaVNwUE5uNEFkSGFEdTBtYUN5NVJjVlhxMFBJdTVjeFkwTlFlZUhIbTk4a1kzUFJlWlJ1cVJBZ1VfQkJ0ampxTjM1RlJ6dTNva0lnbnh2SFBtSnBGUndKa0U0M2FtWHJ1LUhmU2hZQnBQWVZkamt2OXlJbDU4c2RtVmNrMi1mSkhCV2RZWENYODdpZDBLUUZpdEU?oc=5" target="_blank" rel="noopener">마이크론 실적 발표 전 스토리지 관련주 랠리 속 씨게이트 주가 8.77% 급등</a></td>
+            </tr>
+            
+            <tr data-theme="전력·에너지">
+                <td class="num">5</td>
+                <td class="name">블룸 에너지 (BE)</td>
+                <td class="rate">+10.51%</td>
+                <td class="value">$3.09B</td>
+                <td class="rank">미국 266위</td>
+                <td>전력·에너지</td>
+                <td>AI 연계 종목들에 대한 투자 심리가 개선되고 시장 전체가 반등하면서 동반 상승했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9oZkpad2NhVl9Jc3cwMjZMWW9VWmpiUXF6a1BnQWs3bUFpMW9aTUJvejZ4Q3JWQkZDZDVVRWg0WGNVSzcyRXZsWEVrSTRCaGhfOU1BekwzX3JqODBPc1BEdW9pUS1JUjl6bzc5QkdVRnMtNmN3N0FQby0yQQ?oc=5" target="_blank" rel="noopener">유로화 상승 및 AI 연계 종목 중심의 증시 랠리</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">6</td>
+                <td class="name">루멘텀 홀딩스 (LITE)</td>
+                <td class="rate">+10.94%</td>
+                <td class="value">$2.79B</td>
+                <td class="rank">미국 263위</td>
+                <td>반도체·소부장</td>
+                <td>AI 광학 부품 공급업체들이 강세를 보이며 기술주 전반의 랠리와 함께 상승했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNNVBVUm1CUVdBZ2RqemxRRVNOTFk3QzVIWDRaZ1hKY3Rkb2NtV0htM1hoS3F4R1o3X09uVkVmZ0tWaVB3UFctb0RMM0xhTjRzeGU0czJwLWstc1VMS2VsSlhSSnV0YjlGMGNLSGNOUTNLM3A5NVViTm5FaExPYUJMeGJPZ1hTdWZ6TGQxSXdQRVV5NGpZUkNUZzFFUTNmbG9maVM0YTAyaTNTbVdzdTBzZHNzaWY1UQ?oc=5" target="_blank" rel="noopener">AI 광학 부품 공급업체 랠리 속 루멘텀 주가 8.89% 상승</a></td>
+            </tr>
+            
+            <tr data-theme="빅테크 AI·SW">
+                <td class="num">7</td>
+                <td class="name">암 홀딩스 ADR (ARM)</td>
+                <td class="rate">+12.77%</td>
+                <td class="value">$2.38B</td>
+                <td class="rank">미국 69위</td>
+                <td>빅테크 AI·SW</td>
+                <td>앤스로픽과의 제휴 소식 및 영국 정부의 AI·반도체 중심 10개년 계획 발표가 호재로 작용했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPaVNzREsyLTloWlZjU3I1dHVjVEhMZ0Vka0N2MVF6cERjTE9uM3hrZjZEd0s2eHFuT0JjR1dUYzJ3YmRPNmctenY4MXIxcTBrS2RrNVBLM0JYY0t3cjE2eGNzRUw3c1BhdDJvd3VVbVM4R1hDckJIOGxtSzM0ODE4TW1hUS0yRVlUY21lMGUwNWxHNHdrSnBqZDdSMl9CMzFZU3hFZnZTaHhmOWpmQ2M3all2NA?oc=5" target="_blank" rel="noopener">앤스로픽 계약 및 반도체 랠리에 힘입어 ARM 주가 10.67% 급등한 189.01달러 기록</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">8</td>
+                <td class="name">세레브라스 시스템스 (CBRS)</td>
+                <td class="rate">+10.88%</td>
+                <td class="value">$2.12B</td>
+                <td class="rank">300위 밖</td>
+                <td>반도체·소부장</td>
+                <td>엔비디아 추론 관련 협력 소식 등에 힘입어 월스트리트의 긍정적인 전망과 함께 주가가 급등했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOWWZ2alhGLTE3Z1A5VThPSlc2MURjYzZJNHM0MGoyTUVtRGI2UTFjRGJLVEIzczB0cGFwaVc5cXJ4TnF5MVhpRndmQ2hCaHZhLXk3czJSTEx0MmJKQ2l0emNkTEE5enR1eTdJaFg1MC1HTVZXeTBwWlZ6T3ZKaklqc2lSaWxVRU92eEh1YWRRLWxZZndXMHhjX0NfSDdYaG9uaG9tV29pNGVCVmtrdUlaczA1b3dUVDBtQnRQV0I2QmxVcWFa?oc=5" target="_blank" rel="noopener">엔비디아 추론 계약 소식에 서스케하나가 150달러 목표가 제시하며 세레브라스 매수 추천</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">9</td>
+                <td class="name">코히런트 (COHR)</td>
+                <td class="rate">+10.96%</td>
+                <td class="value">$2.06B</td>
+                <td class="rank">미국 300위</td>
+                <td>반도체·소부장</td>
+                <td>호실적 발표와 애널리스트들의 목표가 상향 조정 속에서 광네트워킹 관련주 강세를 주도했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxPd2xVdnVoTUxuTnEyR3hWdzJieUxtRlE1V202MmxfNERzNjdaRUUxWkdOTVFOU0p1SUxmRFhZamZJUU1ZMm5XZEJrRjFkcW12TUlWcEVnNnBYV2tudThrMEVQUVhSNmhza1JwZUhfb19mVWhLNkZMZ0JyMDBoVUstd0JOUDU5Mzdra0VMTUVaMnhDYWFWVEpnUVlXUzY5Nzd3TmxHZmhDU1BhamhHTmZ2bjhEV0hOT2VSSTNndW9ieTJhR2VjQnhoWkNPVjBybU8zVThyb3dlaw?oc=5" target="_blank" rel="noopener">애널리스트 상향 조정과 기록적인 1분기 실적 발표로 코히런트 주가 9% 급등</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">10</td>
+                <td class="name">모놀리식 파워 시스템즈 (MPWR)</td>
+                <td class="rate">+11.38%</td>
+                <td class="value">$1.88B</td>
+                <td class="rank">미국 214위</td>
+                <td>반도체·소부장</td>
+                <td>AI 서버 부품 공급업체들에 대한 매수세가 유입되면서 주가가 10% 이상 올랐습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNRk1Nc2RVVFRpaFZlTUN4Y2U2elgwRWV4bmJjaGd6MVkyMks4Q0JrNG1EazdLa2NCWDAzNDZxbl9VVU1YendOdVM3Q2xUNnB3YWo1UklzcjRxNkR5Vl9aWmZTMkRDYVBBd2wzbHpHNVgzNUxhenVZd1lIbGQ4WThHejNKQVpGb2g3d1dyamFBMjNLdFVTT3owbnRJbkgtaUdNNElaR09uVkF4SW80?oc=5" target="_blank" rel="noopener">AI 서버 공급업체 랠리 속 모놀리식 파워(MPWR) 주가 10.5% 상승</a></td>
+            </tr>
+            
+            <tr data-theme="핀테크·금융">
+                <td class="num">11</td>
+                <td class="name">로빈후드 (HOOD)</td>
+                <td class="rate">+12.12%</td>
+                <td class="value">$1.77B</td>
+                <td class="rank">미국 256위</td>
+                <td>핀테크·금융</td>
+                <td>비트코인 반등세와 더불어 나스닥 지수가 급등하는 등 시장 전반의 강세장에 힘입어 상승했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPV2xjNi1ZRDBwLW52VTJic2VnTkFRYWMtbzJUYWtfS2JEMUFDckJvdEpBaWpoLU9vdW83YVB6eU5VM0pIclFGczFzRl82VWtKbHBIc2JMQ09nQkJ5QVFma0k3V0lHZUxKc1hKUmxFcTZndEpneDQ2N0xCQ0NBX0pnb2gyZFVZamJtOWwxVFpkS204aGdRYm85d3ZSYmJrS19ibVB4QUdMSUNhMWpiNEJzRVB3?oc=5" target="_blank" rel="noopener">나스닥 지수 3.8% 급등 및 광범위한 랠리 속 로빈후드 주가 9.7% 상승한 70.89달러 기록</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">12</td>
+                <td class="name">아스테라 랩스 (ALAB)</td>
+                <td class="rate">+14.66%</td>
+                <td class="value">$1.35B</td>
+                <td class="rank">300위 밖</td>
+                <td>반도체·소부장</td>
+                <td>고성장 반도체 연결(Connectivity) 솔루션 기업으로서의 펀더멘털 개선이 부각되며 매수세가 몰렸습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxOWDJQcWtwYlZpS182ZThiSkFpaUQ3QlBjaGJNY0FvS1Fjbk1TTUV1XzVMdEtud3R5VnNhTWJpNjNEREZoQXNHVmtmcjhtdFFYdWl3bGZuWnB1blVrTjNVdEt1dWtCM3hsZGc4QjQxYnpDMjdmZm1JaWhZaS1TTHd3b3A0R3lIb2pZc25hSkRlRzlOVjZLRkE?oc=5" target="_blank" rel="noopener">개선된 펀더멘털을 갖춘 고성장 반도체 연결 종목으로 주목받는 아스테라 랩스</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">13</td>
+                <td class="name">크레도 테크놀로지 그룹 홀딩 (CRDO)</td>
+                <td class="rate">+15.66%</td>
+                <td class="value">$1.28B</td>
+                <td class="rank">300위 밖</td>
+                <td>반도체·소부장</td>
+                <td>앤스로픽의 대규모 엔비디아 칩 투자 관련 칩 랠리에 편승하여 주가가 큰 폭으로 급등했습니다.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxOa0tNME02Ym5RVGVrWDlyTC1jN0VKd2hGTHBNQnFnbTVlV1h2U1Q4YUVuWE4xcjFDNVljREJzOEljVS11MGIxMFhYNlk1SGJiOGFYX2tIU0pIMnVOVm01YV9jbHlnOEdoSWRKWUh2WmVuMU9xR2ZPYVNSVERJZm02bVVuSUFsaGpDRzF0dXpBWFQ4ejBzTDJlY3E3N2tBVU92UndhYnNEMVU5VXJxdmF0aGJzOEFxb3FqeUVKVDZsRG1jR3FVcWVvb3phRWV3QWNHWkdrQkdPRmc3QQ?oc=5" target="_blank" rel="noopener">앤스로픽의 170억 달러 규모 엔비디아 칩 투자에 힘입어 크레도 12% 급등</a></td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const table = document.getElementById("stockTable");
+  if (!table) return;
+  const tbody = table.querySelector("tbody");
+  const headers = table.querySelectorAll("th.sortable");
+
+  function parseKrw(text) {
+    const clean = text.replace(/,/g, "").replace(/\s+/g, "");
+    if (!clean || clean === "-") return -1;
+    let total = 0;
+    const jo = clean.match(/(\d+(?:\.\d+)?)조/);
+    const eok = clean.match(/(\d+(?:\.\d+)?)억/);
+    const man = clean.match(/(\d+(?:\.\d+)?)만/);
+    if (jo) total += parseFloat(jo[1]) * 1e12;
+    if (eok) total += parseFloat(eok[1]) * 1e8;
+    if (man) total += parseFloat(man[1]) * 1e4;
+    if (total === 0) {
+      const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -1 : num;
+    }
+    return total;
+  }
+
+  function parseUsd(text) {
+    const clean = text.replace(/[,$\s]/g, "").toUpperCase();
+    if (!clean || clean === "-") return -1;
+    const m = clean.match(/^([0-9.]+)([BMK])?$/);
+    if (m) {
+      let val = parseFloat(m[1]);
+      if (m[2] === "B") val *= 1e9;
+      else if (m[2] === "M") val *= 1e6;
+      else if (m[2] === "K") val *= 1e3;
+      return val;
+    }
+    const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+    return isNaN(num) ? -1 : num;
+  }
+
+  function parseRank(text) {
+    if (!text || text === "-" || text.includes("밖")) return Infinity;
+    const m = text.replace(/,/g, "").match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : Infinity;
+  }
+
+  function parseValue(cellText, type) {
+    const text = cellText.trim();
+    if (type === "number") {
+      const num = parseFloat(text.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -Infinity : num;
+    }
+    if (type === "krw") return parseKrw(text);
+    if (type === "usd") return parseUsd(text);
+    if (type === "rank") return parseRank(text);
+    return text;
+  }
+
+  headers.forEach((th) => {
+    th.addEventListener("click", () => {
+      const colIndex = Array.from(th.parentNode.children).indexOf(th);
+      const type = th.dataset.type || "text";
+      const currentDir = th.dataset.dir;
+      const defaultDir = (type === "number" || type === "krw" || type === "usd") && colIndex !== 0 ? "desc" : "asc";
+      const nextDir = currentDir ? (currentDir === "asc" ? "desc" : "asc") : defaultDir;
+
+      headers.forEach((h) => {
+        h.removeAttribute("data-dir");
+        h.classList.remove("asc", "desc");
+      });
+      th.dataset.dir = nextDir;
+      th.classList.add(nextDir);
+
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      rows.sort((a, b) => {
+        const valA = parseValue(a.children[colIndex].textContent, type);
+        const valB = parseValue(b.children[colIndex].textContent, type);
+        const cmp = type === "text" ? valA.localeCompare(valB, "ko") : valA - valB;
+        return nextDir === "asc" ? cmp : -cmp;
+      });
+
+      rows.forEach((row) => tbody.appendChild(row));
+    });
+  });
+
+  // ===== 상단 테마 그래프 클릭 시 하단 목록 필터링 =====
+  const themeItems = document.querySelectorAll(".theme-item[data-theme]");
+  const resetBtn = document.getElementById("themeResetBtn");
+  let activeTheme = null;
+
+  function applyThemeFilter(themeName) {
+    activeTheme = activeTheme === themeName ? null : themeName;
+
+    themeItems.forEach((el) => {
+      const isMatch = activeTheme !== null && el.dataset.theme === activeTheme;
+      el.classList.toggle("active", isMatch);
+      el.classList.toggle("dimmed", activeTheme !== null && !isMatch);
+    });
+
+    if (resetBtn) {
+      resetBtn.style.display = activeTheme ? "inline-block" : "none";
+    }
+
+    const rows = tbody.querySelectorAll("tr");
+    rows.forEach((row) => {
+      const show = !activeTheme || row.dataset.theme === activeTheme;
+      row.style.display = show ? "" : "none";
+    });
+  }
+
+  themeItems.forEach((el) => {
+    el.addEventListener("click", () => applyThemeFilter(el.dataset.theme));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        applyThemeFilter(el.dataset.theme);
+      }
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeTheme = null;
+      themeItems.forEach((el) => el.classList.remove("active", "dimmed"));
+      resetBtn.style.display = "none";
+      tbody.querySelectorAll("tr").forEach((row) => {
+        row.style.display = "";
+      });
+    });
+  }
+});
+</script>
+
+</body>
+</html>
