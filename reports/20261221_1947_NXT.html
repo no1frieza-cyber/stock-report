@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-21 19:47 한국 증시 거래대금 상위 100위 급등주 (NXT, 10%↑)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', -apple-system, sans-serif; background: #f5f7fa; color: #222; margin: 0; padding: 16px; }
+  .container { max-width: 1280px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .home-link { display: inline-block; font-size: 13px; font-weight: 600; color: #1d4ed8; text-decoration: none; background: #eff6ff; padding: 6px 12px; border-radius: 8px; }
+  .home-link:hover { background: #dbeafe; }
+  h1 { font-size: 20px; margin: 0; color: #111; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 16px; }
+  .theme-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .theme-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .theme-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+  .theme-hint { font-size: 12px; font-weight: 500; color: #64748b; }
+  .theme-reset-btn { background: #1e293b; color: #fff; border: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .theme-reset-btn:hover { background: #334155; }
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }
+  .theme-item { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; transition: background 0.15s, border-color 0.15s, opacity 0.15s; user-select: none; }
+  .theme-item:hover { background: #eef2ff; }
+  .theme-item.active { background: #eff6ff; border-color: #2563eb; }
+  .theme-item.dimmed { opacity: 0.42; }
+  .theme-item.dimmed:hover { opacity: 0.8; }
+  .theme-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+  .theme-name { font-weight: 700; color: #0f172a; }
+  .theme-stat { font-size: 12.5px; color: #475569; white-space: nowrap; }
+  .theme-bar-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .theme-bar-fill { height: 100%; border-radius: 999px; min-width: 6px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid #e5e8eb; text-align: left; vertical-align: top; line-height: 1.5; }
+  th { background: #1e293b; color: #fff; font-weight: 600; white-space: nowrap; }
+  th.sortable { cursor: pointer; user-select: none; position: relative; padding-right: 26px; }
+  th.sortable:hover { background: #334155; }
+  th.sortable::after { content: "↕"; position: absolute; right: 8px; opacity: 0.45; font-size: 12px; }
+  th.sortable.asc::after { content: "▲"; opacity: 1; color: #38bdf8; }
+  th.sortable.desc::after { content: "▼"; opacity: 1; color: #38bdf8; }
+  tr:hover { background: #f8fafc; }
+  .num { text-align: center; color: #64748b; width: 36px; }
+  .name { font-weight: 700; white-space: nowrap; }
+  .rate { color: #d92b2b; font-weight: 700; white-space: nowrap; }
+  .value { color: #0f172a; font-weight: 600; white-space: nowrap; }
+  .rank { color: #334155; font-weight: 600; white-space: nowrap; }
+  .news a { color: #1d4ed8; text-decoration: none; }
+  .news a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>📈 2026-12-21 19:47 한국 증시 거래대금 상위 100위 내 급등주 (NXT, 10%↑)</h1>
+      <a class="home-link" href="https://no1frieza-cyber.github.io/stock-report/">← 전체 리포트 목록 (홈)</a>
+    </div>
+    <div class="meta">기준 시장: NXT (개별 종목 100위 기준) · 기본 정렬: 거래대금순 · 총 14개 종목 · 생성 시각: 2026-12-21 19:47 · 열 제목을 누르면 정렬됩니다.</div>
+    
+    <section class="theme-section">
+      <div class="theme-header">
+        <div class="theme-title">📊 테마별 비중 (종목 수 기준) <span class="theme-hint">· 클릭 시 해당 테마만 표시</span></div>
+        <button type="button" id="themeResetBtn" class="theme-reset-btn" style="display:none;">전체 보기</button>
+      </div>
+      <div class="theme-grid">
+        
+            <div class="theme-item" data-theme="바이오·의료기기" role="button" tabindex="0" title="클릭하여 '바이오·의료기기' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">바이오·의료기기</span>
+                <span class="theme-stat">8개 (57.1%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 57.1%; background: #2563eb;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="IT·소프트웨어" role="button" tabindex="0" title="클릭하여 'IT·소프트웨어' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">IT·소프트웨어</span>
+                <span class="theme-stat">2개 (14.3%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 14.3%; background: #059669;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="반도체·소부장" role="button" tabindex="0" title="클릭하여 '반도체·소부장' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">반도체·소부장</span>
+                <span class="theme-stat">1개 (7.1%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.1%; background: #7c3aed;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="우주항공·방산" role="button" tabindex="0" title="클릭하여 '우주항공·방산' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">우주항공·방산</span>
+                <span class="theme-stat">1개 (7.1%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.1%; background: #ea580c;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="자동차·그룹주" role="button" tabindex="0" title="클릭하여 '자동차·그룹주' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">자동차·그룹주</span>
+                <span class="theme-stat">1개 (7.1%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.1%; background: #0891b2;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="초전도체·로봇" role="button" tabindex="0" title="클릭하여 '초전도체·로봇' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">초전도체·로봇</span>
+                <span class="theme-stat">1개 (7.1%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 7.1%; background: #db2777;"></div>
+              </div>
+            </div>
+            
+      </div>
+    </section>
+    
+    <div class="table-wrap">
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th class="sortable" data-type="number">#</th>
+            <th class="sortable" data-type="text">종목명</th>
+            <th class="sortable" data-type="number">NXT 상승률</th>
+            <th class="sortable desc" data-type="krw" data-dir="desc">NXT 거래대금</th>
+            <th class="sortable" data-type="rank">시총 순위</th>
+            <th class="sortable" data-type="text">테마</th>
+            <th>주요 호재</th>
+            <th>연관 최신 기사</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr data-theme="자동차·그룹주">
+                <td class="num">1</td>
+                <td class="name">현대차</td>
+                <td class="rate">+17.06%</td>
+                <td class="value">4,715억원</td>
+                <td class="rank">코스피 8위</td>
+                <td>자동차·그룹주</td>
+                <td>로봇 기대감과 중국·노무·통상 조직 개편 성과로 15% 이상 급등</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTFBnNXEzZnJ3RkF2cnBkZ1lMWVl6eVhZMmxUSHFHV1MwajBTOXhKWVhfd0xyMURwTldPbTM4eldSVTlIdzFucW9ONUVVazY0N0tmZ29jUzU0ZEtaeFROTExKOTNpVG9FTzlNZlN2Tlg5ejhOUQ?oc=5" target="_blank" rel="noopener">[e마켓클로징] 로봇 기대 현대차 15% 급등···코스피 2.72%↑</a></td>
+            </tr>
+            
+            <tr data-theme="IT·소프트웨어">
+                <td class="num">2</td>
+                <td class="name">현대오토에버</td>
+                <td class="rate">+15.01%</td>
+                <td class="value">1,355억원</td>
+                <td class="rank">코스피 53위</td>
+                <td>IT·소프트웨어</td>
+                <td>CES 2027 로봇 기대감 및 현대차그룹의 IT 투자 확대 수혜로 급등</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1ySW9WWHNSWUdjOUtITUE5S1BJVno2YnNnUzFwSEVJa3BmWGpwRTlGZUFsRVBJWUs0bXJTZU5EbThOX3BjejUwSkVGbUdlbjYwY2FyYWZhYUE4M0VMemFqdDlmbEJQZmN4YmJ0RVBJdWRiZw?oc=5" target="_blank" rel="noopener">현대오토에버 주가 13% 급등…CES 2027 로봇 기대, 피지컬 AI 수혜 어디까지</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">3</td>
+                <td class="name">프로티나</td>
+                <td class="rate">+19.59%</td>
+                <td class="value">894억원</td>
+                <td class="rank">코스닥 80위</td>
+                <td>바이오·의료기기</td>
+                <td>AI 바이오 및 유전체·진단 관련 매수세 집중으로 강세 마감</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE9KY1g5WjNZRENKU1lvM25oRzhPbmpoSE5XOVFHY1FIRk5qX1NBeTM4eXJFSVJKVlJQanZwUWpfS0pPLWhKUUhGSkI4RQ?oc=5" target="_blank" rel="noopener">[마감분석] 프로티나 18.51% 상승 마감, 9만 8600원 기록</a></td>
+            </tr>
+            
+            <tr data-theme="초전도체·로봇">
+                <td class="num">4</td>
+                <td class="name">신성델타테크</td>
+                <td class="rate">+11.30%</td>
+                <td class="value">465억원</td>
+                <td class="rank">코스닥 83위</td>
+                <td>초전도체·로봇</td>
+                <td>초전도체 관련주 전반의 강세와 로봇 테마 매수 온기 확산의 영향</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE00dFpmNUJBdjlEZll2UGR0eU53bWgzUmdJXzZwN01ZTE9oMGN0ZWRpbmlPdWhGbGVMSWI5T2VWYWd6WGUtY1lNdzNXazBQUzdlRWhIeDBoOFhYcHlIelpXMXJMcHlaeE91?oc=5" target="_blank" rel="noopener">초전도체 관련주 전반적 강세…신성델타테크 9%대 껑충</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">5</td>
+                <td class="name">쓰리빌리언</td>
+                <td class="rate">+21.28%</td>
+                <td class="value">398억원</td>
+                <td class="rank">코스닥 197위</td>
+                <td>바이오·의료기기</td>
+                <td>바이오주 전반의 투자 심리 개선과 기관 매수세 유입으로 20%대 급등</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFB4Z0pqSmZ0Y3NxdWdRcHVYX3M4ZWFZSnhnMDBkTTZVTlNGYzR0dGxyTTlqV1FHVnRPd1lKejNRZmY2QTRQUUJZcHQ5QQ?oc=5" target="_blank" rel="noopener">[마감분석] 쓰리빌리언 20%대 급등하며 1만3220원 마감</a></td>
+            </tr>
+            
+            <tr data-theme="우주항공·방산">
+                <td class="num">6</td>
+                <td class="name">한화에어로스페이스</td>
+                <td class="rate">+11.48%</td>
+                <td class="value">315억원</td>
+                <td class="rank">코스피 18위</td>
+                <td>우주항공·방산</td>
+                <td>한미정상회담 수혜 기대감 및 K방산 종목 매수세 유입으로 10%대 급등</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE15cXQzU2hSVGpJNmRIOGNEU2FobTFEalV2anY3QllGa0JHSUJxc1BQYndCX2J2ellLbXhsWDJ3ZlE4YVI3dmJqTzN0bWNFN3RpWkHSAVNBVV95cUxNOGhiU3JTb0VhdnNYSmtIZW5kNHRyaWVfQUpRaVUwc2dmeGdaYnk5azdvaWxNem9UMFNPcElZaXFoR1loMmFySHg1eHFkTjl2OVh3bw?oc=5" target="_blank" rel="noopener">한미정상회담 수혜주…K방산 한화에어로 10%대 급등 [줍줍리포트]</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">7</td>
+                <td class="name">로킷헬스케어</td>
+                <td class="rate">+17.88%</td>
+                <td class="value">293억원</td>
+                <td class="rank">코스닥 181위</td>
+                <td>바이오·의료기기</td>
+                <td>췌장암 예측 AI 모델 시장 공략 및 AI 공동연구 소식에 상승세 기록</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE9IUE9EWUlhdmdZMkEyLUthNE95MlIxZWpXeVJKODZpcTlVMHJYamlaWTMtbWlxR0d3dk5XX3EySTlKaWJ5QUNxSkVrWkQ4TVlCa2hxOHpqcEllMElwdzVuMVdjMW43U2t0NmpB?oc=5" target="_blank" rel="noopener">[숏폼] 로킷헬스케어, 4조원 췌장암 예측 AI 모델 시장 공략</a></td>
+            </tr>
+            
+            <tr data-theme="IT·소프트웨어">
+                <td class="num">8</td>
+                <td class="name">엠로</td>
+                <td class="rate">+29.99%</td>
+                <td class="value">271억원</td>
+                <td class="rank">코스닥 365위</td>
+                <td>IT·소프트웨어</td>
+                <td>AI 에이전트 사업 확대 및 실적 개선 기대감에 힘입어 상한가 기록</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5OVFNxV2RaSjZZNm9YYlk4QUx0MjZ6eHpLUXVkNEw5SEdqLVlZdEpFVlJtYlVnbm03ZThIalNnZW9tQ2dQcmFXSEdMdmx3b21ITzd4WXFHVzd3UQ?oc=5" target="_blank" rel="noopener">[특징주] 엠로, AI 에이전트 사업 확대·실적 개선 기대에 상한가</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·소부장">
+                <td class="num">9</td>
+                <td class="name">피에스케이홀딩스</td>
+                <td class="rate">+13.73%</td>
+                <td class="value">267억원</td>
+                <td class="rank">코스닥 16위</td>
+                <td>반도체·소부장</td>
+                <td>HBM 품귀 현상에 따른 후공정 증설 기대감으로 주가 급등</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5JZXpvLVJ0WWZuc3RsaEZtMTdmWUR1Zk9YYXVTdUZuMHVUYzM0aC1wR08xSHB2aHVPNHQ1RGptb1BxcHBjYjAzSnNFdkwtQlk0RmtuZ0pfa2FyVkJTQVlJVUZsMmkxWkhXLUxzR0QtRi1CcUHSAXdBVV95cUxQWEtsNTdEQngwbmtrbW9jb0c0TDEyMVIxSUNad2RXZGFDcE5WU29iSVE0OTZlRmswYmpvRlBqM2hCcjZTSHpyTGpNejZ6bERKdGEtbzhhQnVDaGJTaUJ5bjJyNHFQbzF4YTU2Y2dDOHdDWlZQa3NSZw?oc=5" target="_blank" rel="noopener">피에스케이홀딩스까지 솟구쳤다…HBM 품귀가 건드린 후공정 증설 버튼</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">10</td>
+                <td class="name">큐리오시스</td>
+                <td class="rate">+29.95%</td>
+                <td class="value">247억원</td>
+                <td class="rank">코스닥 210위</td>
+                <td>바이오·의료기기</td>
+                <td>임상 및 비대면 진료 관련 호재와 바이오주 매수세에 힘입어 상한가 달성</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE9tZjdIZ2JsbUpSaGJMTXVNc2VzS2U0R0Ewb1pVUDJCdXQyMzJQNXhiR2s4N19oZTZkRWIzalIzT3Q4X2dkSk1xNVNGOA?oc=5" target="_blank" rel="noopener">[마감분석] 큐리오시스 상한가 기록하며 2만6250원 마감</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">11</td>
+                <td class="name">큐리옥스바이오시스템즈</td>
+                <td class="rate">+29.92%</td>
+                <td class="value">239억원</td>
+                <td class="rank">코스닥 91위</td>
+                <td>바이오·의료기기</td>
+                <td>바이오 섹터 전반의 강세 속에서 상한가 근접 수준까지 급등</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE1iNkJobS1KT052YkxKOUlZMGxfMUVLa1lYTVRyb3FUcFlQTG85d1R2RkxwSEM4LWd2WmdnT184bWRFaGtHV3VkUGxiMA?oc=5" target="_blank" rel="noopener">큐리옥스바이오시스템즈, 상한가 근접하며 5만5700원 마감</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">12</td>
+                <td class="name">씨어스</td>
+                <td class="rate">+13.83%</td>
+                <td class="value">235억원</td>
+                <td class="rank">코스닥 101위</td>
+                <td>바이오·의료기기</td>
+                <td>비대면 진료 정식 시행 임박 및 의료 AI 수혜 기대감 확산</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1ncTdRSkthLUoxU0psQjBHN282S1JfaGtpR3RaWDEwbW1oMFI3TGtscUtjT2lHdjRMcThQbTlLazR4RHluTW00d1FJZDFVdnY4X2lELVlFa2ZTcEwtcExxVkxzT1ZfWjI5UXpMSg?oc=5" target="_blank" rel="noopener">비대면진료 &#x27;D-3&#x27; 원격의료株 들썩…의료 AI까지 수혜 기대감 확산</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">13</td>
+                <td class="name">토모큐브</td>
+                <td class="rate">+30.00%</td>
+                <td class="value">164억원</td>
+                <td class="rank">코스닥 159위</td>
+                <td>바이오·의료기기</td>
+                <td>오가노이드 대장주로 주목받으며 상한가 기록</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxOX1J0V3lQUWtpakI0NVN0Y1JKOFRzM1p1TTZoWl94bHNrWk1OZ3NRc0ItSG44Mms5TkdWRDBzbFE5ZlJkWm9UeTFMd1pvaXlUc2hYdWNlaVAzWFh1TE9OaktDQlR1N2VtR0lpdlNIQ2Q1ZGVwZkU3TDNERVV6eXZBaXNlVQ?oc=5" target="_blank" rel="noopener">토모큐브 : 오가노이드 대장주!</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">14</td>
+                <td class="name">바이오니아</td>
+                <td class="rate">+13.27%</td>
+                <td class="value">113억원</td>
+                <td class="rank">코스닥 382위</td>
+                <td>바이오·의료기기</td>
+                <td>유전자 치료제 및 분석 테마의 상승세 영향으로 동반 강세</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE93MmRSWGFLdl9jZGVtVFhzcm5reFhsZVRXQ2VWZG9KZ0VoNVNsLXVmLUZKV2tQbnJ6SUx5N1U4OW10QjFoeEhpN05jbXZTVDZ6NEE?oc=5" target="_blank" rel="noopener">특징주, 바이오니아-유전자 치료제/분석 테마 상승세에 3.44% ↑</a></td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const table = document.getElementById("stockTable");
+  if (!table) return;
+  const tbody = table.querySelector("tbody");
+  const headers = table.querySelectorAll("th.sortable");
+
+  function parseKrw(text) {
+    const clean = text.replace(/,/g, "").replace(/\s+/g, "");
+    if (!clean || clean === "-") return -1;
+    let total = 0;
+    const jo = clean.match(/(\d+(?:\.\d+)?)조/);
+    const eok = clean.match(/(\d+(?:\.\d+)?)억/);
+    const man = clean.match(/(\d+(?:\.\d+)?)만/);
+    if (jo) total += parseFloat(jo[1]) * 1e12;
+    if (eok) total += parseFloat(eok[1]) * 1e8;
+    if (man) total += parseFloat(man[1]) * 1e4;
+    if (total === 0) {
+      const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -1 : num;
+    }
+    return total;
+  }
+
+  function parseUsd(text) {
+    const clean = text.replace(/[,$\s]/g, "").toUpperCase();
+    if (!clean || clean === "-") return -1;
+    const m = clean.match(/^([0-9.]+)([BMK])?$/);
+    if (m) {
+      let val = parseFloat(m[1]);
+      if (m[2] === "B") val *= 1e9;
+      else if (m[2] === "M") val *= 1e6;
+      else if (m[2] === "K") val *= 1e3;
+      return val;
+    }
+    const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+    return isNaN(num) ? -1 : num;
+  }
+
+  function parseRank(text) {
+    if (!text || text === "-" || text.includes("밖")) return Infinity;
+    const m = text.replace(/,/g, "").match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : Infinity;
+  }
+
+  function parseValue(cellText, type) {
+    const text = cellText.trim();
+    if (type === "number") {
+      const num = parseFloat(text.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -Infinity : num;
+    }
+    if (type === "krw") return parseKrw(text);
+    if (type === "usd") return parseUsd(text);
+    if (type === "rank") return parseRank(text);
+    return text;
+  }
+
+  headers.forEach((th) => {
+    th.addEventListener("click", () => {
+      const colIndex = Array.from(th.parentNode.children).indexOf(th);
+      const type = th.dataset.type || "text";
+      const currentDir = th.dataset.dir;
+      const defaultDir = (type === "number" || type === "krw" || type === "usd") && colIndex !== 0 ? "desc" : "asc";
+      const nextDir = currentDir ? (currentDir === "asc" ? "desc" : "asc") : defaultDir;
+
+      headers.forEach((h) => {
+        h.removeAttribute("data-dir");
+        h.classList.remove("asc", "desc");
+      });
+      th.dataset.dir = nextDir;
+      th.classList.add(nextDir);
+
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      rows.sort((a, b) => {
+        const valA = parseValue(a.children[colIndex].textContent, type);
+        const valB = parseValue(b.children[colIndex].textContent, type);
+        const cmp = type === "text" ? valA.localeCompare(valB, "ko") : valA - valB;
+        return nextDir === "asc" ? cmp : -cmp;
+      });
+
+      rows.forEach((row) => tbody.appendChild(row));
+    });
+  });
+
+  // ===== 상단 테마 그래프 클릭 시 하단 목록 필터링 =====
+  const themeItems = document.querySelectorAll(".theme-item[data-theme]");
+  const resetBtn = document.getElementById("themeResetBtn");
+  let activeTheme = null;
+
+  function applyThemeFilter(themeName) {
+    activeTheme = activeTheme === themeName ? null : themeName;
+
+    themeItems.forEach((el) => {
+      const isMatch = activeTheme !== null && el.dataset.theme === activeTheme;
+      el.classList.toggle("active", isMatch);
+      el.classList.toggle("dimmed", activeTheme !== null && !isMatch);
+    });
+
+    if (resetBtn) {
+      resetBtn.style.display = activeTheme ? "inline-block" : "none";
+    }
+
+    const rows = tbody.querySelectorAll("tr");
+    rows.forEach((row) => {
+      const show = !activeTheme || row.dataset.theme === activeTheme;
+      row.style.display = show ? "" : "none";
+    });
+  }
+
+  themeItems.forEach((el) => {
+    el.addEventListener("click", () => applyThemeFilter(el.dataset.theme));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        applyThemeFilter(el.dataset.theme);
+      }
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeTheme = null;
+      themeItems.forEach((el) => el.classList.remove("active", "dimmed"));
+      resetBtn.style.display = "none";
+      tbody.querySelectorAll("tr").forEach((row) => {
+        row.style.display = "";
+      });
+    });
+  }
+});
+</script>
+
+</body>
+</html>
