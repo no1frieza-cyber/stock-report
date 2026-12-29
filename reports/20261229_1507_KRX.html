@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-29 15:07 한국 증시 거래대금 상위 100위 급등주 (KRX, 10%↑)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Malgun Gothic', -apple-system, sans-serif; background: #f5f7fa; color: #222; margin: 0; padding: 16px; }
+  .container { max-width: 1280px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .home-link { display: inline-block; font-size: 13px; font-weight: 600; color: #1d4ed8; text-decoration: none; background: #eff6ff; padding: 6px 12px; border-radius: 8px; }
+  .home-link:hover { background: #dbeafe; }
+  h1 { font-size: 20px; margin: 0; color: #111; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 16px; }
+  .theme-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .theme-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .theme-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+  .theme-hint { font-size: 12px; font-weight: 500; color: #64748b; }
+  .theme-reset-btn { background: #1e293b; color: #fff; border: none; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .theme-reset-btn:hover { background: #334155; }
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }
+  .theme-item { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; transition: background 0.15s, border-color 0.15s, opacity 0.15s; user-select: none; }
+  .theme-item:hover { background: #eef2ff; }
+  .theme-item.active { background: #eff6ff; border-color: #2563eb; }
+  .theme-item.dimmed { opacity: 0.42; }
+  .theme-item.dimmed:hover { opacity: 0.8; }
+  .theme-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+  .theme-name { font-weight: 700; color: #0f172a; }
+  .theme-stat { font-size: 12.5px; color: #475569; white-space: nowrap; }
+  .theme-bar-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .theme-bar-fill { height: 100%; border-radius: 999px; min-width: 6px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid #e5e8eb; text-align: left; vertical-align: top; line-height: 1.5; }
+  th { background: #1e293b; color: #fff; font-weight: 600; white-space: nowrap; }
+  th.sortable { cursor: pointer; user-select: none; position: relative; padding-right: 26px; }
+  th.sortable:hover { background: #334155; }
+  th.sortable::after { content: "↕"; position: absolute; right: 8px; opacity: 0.45; font-size: 12px; }
+  th.sortable.asc::after { content: "▲"; opacity: 1; color: #38bdf8; }
+  th.sortable.desc::after { content: "▼"; opacity: 1; color: #38bdf8; }
+  tr:hover { background: #f8fafc; }
+  .num { text-align: center; color: #64748b; width: 36px; }
+  .name { font-weight: 700; white-space: nowrap; }
+  .rate { color: #d92b2b; font-weight: 700; white-space: nowrap; }
+  .value { color: #0f172a; font-weight: 600; white-space: nowrap; }
+  .rank { color: #334155; font-weight: 600; white-space: nowrap; }
+  .news a { color: #1d4ed8; text-decoration: none; }
+  .news a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>📈 2026-12-29 15:07 한국 증시 거래대금 상위 100위 내 급등주 (KRX, 10%↑)</h1>
+      <a class="home-link" href="https://no1frieza-cyber.github.io/stock-report/">← 전체 리포트 목록 (홈)</a>
+    </div>
+    <div class="meta">기준 시장: KRX (개별 종목 100위 기준) · 기본 정렬: 거래대금순 · 총 21개 종목 · 생성 시각: 2026-12-29 15:17 · 열 제목을 누르면 정렬됩니다.</div>
+    
+    <section class="theme-section">
+      <div class="theme-header">
+        <div class="theme-title">📊 테마별 비중 (종목 수 기준) <span class="theme-hint">· 클릭 시 해당 테마만 표시</span></div>
+        <button type="button" id="themeResetBtn" class="theme-reset-btn" style="display:none;">전체 보기</button>
+      </div>
+      <div class="theme-grid">
+        
+            <div class="theme-item" data-theme="태양광·신재생에너지" role="button" tabindex="0" title="클릭하여 '태양광·신재생에너지' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">태양광·신재생에너지</span>
+                <span class="theme-stat">4개 (19.0%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 19.0%; background: #2563eb;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="바이오·의료기기" role="button" tabindex="0" title="클릭하여 '바이오·의료기기' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">바이오·의료기기</span>
+                <span class="theme-stat">3개 (14.3%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 14.3%; background: #059669;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="우주항공·방산" role="button" tabindex="0" title="클릭하여 '우주항공·방산' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">우주항공·방산</span>
+                <span class="theme-stat">3개 (14.3%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 14.3%; background: #7c3aed;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="2차전지·ESS" role="button" tabindex="0" title="클릭하여 '2차전지·ESS' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">2차전지·ESS</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #ea580c;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="2차전지·자동차부품" role="button" tabindex="0" title="클릭하여 '2차전지·자동차부품' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">2차전지·자동차부품</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #0891b2;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="AI·소프트웨어" role="button" tabindex="0" title="클릭하여 'AI·소프트웨어' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">AI·소프트웨어</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #db2777;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="AI·신규상장" role="button" tabindex="0" title="클릭하여 'AI·신규상장' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">AI·신규상장</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #d97706;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="AI·정보보안" role="button" tabindex="0" title="클릭하여 'AI·정보보안' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">AI·정보보안</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #4f46e5;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="ESS·신재생에너지" role="button" tabindex="0" title="클릭하여 'ESS·신재생에너지' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">ESS·신재생에너지</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #2563eb;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="IT부품·스마트폰" role="button" tabindex="0" title="클릭하여 'IT부품·스마트폰' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">IT부품·스마트폰</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #059669;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="로봇·자동화" role="button" tabindex="0" title="클릭하여 '로봇·자동화' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">로봇·자동화</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #7c3aed;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="반도체·AI" role="button" tabindex="0" title="클릭하여 '반도체·AI' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">반도체·AI</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #ea580c;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="신규상장·양자보안 AI" role="button" tabindex="0" title="클릭하여 '신규상장·양자보안 AI' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">신규상장·양자보안 AI</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #0891b2;"></div>
+              </div>
+            </div>
+            
+            <div class="theme-item" data-theme="전력·ESS" role="button" tabindex="0" title="클릭하여 '전력·ESS' 종목만 보기">
+              <div class="theme-row">
+                <span class="theme-name">전력·ESS</span>
+                <span class="theme-stat">1개 (4.8%)</span>
+              </div>
+              <div class="theme-bar-bg">
+                <div class="theme-bar-fill" style="width: 4.8%; background: #db2777;"></div>
+              </div>
+            </div>
+            
+      </div>
+    </section>
+    
+    <div class="table-wrap">
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th class="sortable" data-type="number">#</th>
+            <th class="sortable" data-type="text">종목명</th>
+            <th class="sortable" data-type="number">KRX 상승률</th>
+            <th class="sortable desc" data-type="krw" data-dir="desc">KRX 거래대금</th>
+            <th class="sortable" data-type="rank">시총 순위</th>
+            <th class="sortable" data-type="text">테마</th>
+            <th>주요 호재</th>
+            <th>연관 최신 기사</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr data-theme="신규상장·양자보안 AI">
+                <td class="num">1</td>
+                <td class="name">제논</td>
+                <td class="rate">+29.97%</td>
+                <td class="value">5,916억원</td>
+                <td class="rank">코스닥 163위</td>
+                <td>신규상장·양자보안 AI</td>
+                <td>상장 3일차에 양자보안 AI 사업 진출 기대감이 더해지며 2거래일 연속 상한가를 기록함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNcXVxM2tITm5xQVJlRi1FYWFaOE92Y19reE9WaTVtanZiZGdhcExDTzJSeUc3c3AtR2syQWxIaVRidVJWLU1fblQ2M3Q2cS1IMFVob0ZBSXBTdGFyX08tQXdfRUhMTGpqLTBMYmhTQVI3X2Q0d3JDckhhMzQyenpMVWJSSGQ?oc=5" target="_blank" rel="noopener">[특징주] 제논, 양자보안 AI 사업 진출 기대감.. 2거래일 &#x27;상한가&#x27; - 글로벌이코노믹</a></td>
+            </tr>
+            
+            <tr data-theme="2차전지·ESS">
+                <td class="num">2</td>
+                <td class="name">삼성SDI</td>
+                <td class="rate">+11.77%</td>
+                <td class="value">3,690억원</td>
+                <td class="rank">코스피 18위</td>
+                <td>2차전지·ESS</td>
+                <td>중국의 배터리 수출 환급 폐지에 따른 수익성 개선 기대감과 나트륨이온 배터리 및 ESS 테마 강세에 힘입어 급등함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTFBqMWpZN01lLXNYLXgtR3BycGNMMzB6cWgyMllCWjZ2QmhJd0Njb0o1aGIwQzgxYi1Pei1OLURJRDkxQ3BmMUM0NGNzMmRYNmRTZHRxSE1EQ0dvYTY4cnd0ZnhlUVZjTFd5SEtKNXpQeXB3QQ?oc=5" target="_blank" rel="noopener">삼성SDI 주가 10% 급등…중국 배터리 수출 환급 폐지, ESS 수익성 개선 기대 - 톱스타뉴스</a></td>
+            </tr>
+            
+            <tr data-theme="태양광·신재생에너지">
+                <td class="num">3</td>
+                <td class="name">한화솔루션</td>
+                <td class="rate">+19.38%</td>
+                <td class="value">2,798억원</td>
+                <td class="rank">코스피 95위</td>
+                <td>태양광·신재생에너지</td>
+                <td>중국의 태양광 생산량 조정 발표 소식과 함께 태양광 업황 개선 기대감이 부각되며 급등함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE9BTEQwU3ppMHRpdFg1b3hSemlpZ0o4UWZSbG9HNkwzeXrnWGwtNk1LVUJPZHBkcVlrT3V1NW4yUkNIT05tekF1UWVIQ3hHRDVOVXc?oc=5" target="_blank" rel="noopener">[특징주] &#x27;태양광 생산량 조정&#x27; 中발표에 국내 관련주 급등 - 매일경제 마켓</a></td>
+            </tr>
+            
+            <tr data-theme="반도체·AI">
+                <td class="num">4</td>
+                <td class="name">인터엑스</td>
+                <td class="rate">+28.16%</td>
+                <td class="value">2,652억원</td>
+                <td class="rank">코스닥 385위</td>
+                <td>반도체·AI</td>
+                <td>삼성전자, SK하이닉스, 마이크론 등 주요 반도체 기업 대상 AI 검사 승인 모멘텀에 힘입어 큰 폭으로 상승함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTFBhSFhjVmhMT0V0V0s5aXpPVnpNZkd1ZjVHc09URVpuN2tmTmpEbmtQTDZGOXg4T1dBNEdCOVVrRGR3WTR2ZmJvMTFfM2I2cjNDWEZNeGU1SGJKSGd6aGV5VmNYUDZXQkZpQVNsdGxtZGdKUQ?oc=5" target="_blank" rel="noopener">인터엑스 주가 22% 급등…삼성전자·SK하이닉스·마이크론 AI 검사 승인 의미는 - 톱스타뉴스</a></td>
+            </tr>
+            
+            <tr data-theme="IT부품·스마트폰">
+                <td class="num">5</td>
+                <td class="name">KH바텍</td>
+                <td class="rate">+10.25%</td>
+                <td class="value">2,511억원</td>
+                <td class="rank">코스닥 173위</td>
+                <td>IT부품·스마트폰</td>
+                <td>공모가 대비 주가 저평가 인식과 코스닥 강보합 흐름 속 매수세가 유입되며 상승함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9vLUwxY3pIWEFCM1FtWV9fSUtlTTFwRVhxLUUxVWljWGVteVMwaG9CbEt5bDBweG1pWmVjS1hNbl9WamhJSkxaUlFJZERnZ0RobnppNW9fa0tDYVo4ODJkb1B0VG9YYXdPbUE?oc=5" target="_blank" rel="noopener">KH바텍 주가, 급등세... 무슨 회사길래? - 금강일보</a></td>
+            </tr>
+            
+            <tr data-theme="ESS·신재생에너지">
+                <td class="num">6</td>
+                <td class="name">서진시스템</td>
+                <td class="rate">+29.57%</td>
+                <td class="value">2,268억원</td>
+                <td class="rank">코스닥 30위</td>
+                <td>ESS·신재생에너지</td>
+                <td>내년 실적의 폭발적 성장 전망과 함께 고체산화물 연료전지(SOFC) 및 ESS 테마 강세 영향으로 상한가에 도달함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNRmZyZ0RqSndLUDJSUWI1NDRYcFBZQVlkMVZsUlIwUEV6YjZwTU9qZllvdXNJWjFoZmZjZkpxS2lRa1JpUzg1QnJnaV9FbXZ6UVUtY3R5OU1kN2pibjJDMGw3SUNoTVBaUkR1Q2JRR3dPMHhrVHFDbzc5TjRBRzFEMw?oc=5" target="_blank" rel="noopener">증권가 &#x27;내년 눈부신 성장 국면&#x27;…서진시스템 26% 급등[특징주] - 이데일리</a></td>
+            </tr>
+            
+            <tr data-theme="전력·ESS">
+                <td class="num">7</td>
+                <td class="name">데스틴파워</td>
+                <td class="rate">+24.57%</td>
+                <td class="value">2,088억원</td>
+                <td class="rank">-</td>
+                <td>전력·ESS</td>
+                <td>미국 AI 데이터센터 수혜 기대감 및 고체산화물 연료전지(SOFC) 관련주 강세 속에 급등함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1PS0N3WjR6bGgtYW9vX3ZBZFNCbjRXTVhaMG9aTUdkTDNldUE5eEVVMXlmcjVTT29XblljLWxqN0pHcDBaMGJ6LThFUnFGTXBXUEo1bmNWYV8teTltLW4ydXR3Rm1ONEstbUZ3LWh0S3ZJUQ?oc=5" target="_blank" rel="noopener">데스틴파워 주가 27% 급등…미국 AI 데이터센터 수혜, 내년 생산능력 98% 가동 전망 - 톱스타뉴스</a></td>
+            </tr>
+            
+            <tr data-theme="AI·신규상장">
+                <td class="num">8</td>
+                <td class="name">다비오</td>
+                <td class="rate">+13.69%</td>
+                <td class="value">1,398억원</td>
+                <td class="rank">-</td>
+                <td>AI·신규상장</td>
+                <td>신규상장 테마 상승세 및 AI 맵핑 기술 모멘텀 부각에 힘입어 강세를 보임.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE08V1d3eGg3TFJmU2hXcEs2T3g4dklPdGppbmE0WnpMUHZ1SkFCX18wamtNR0N4Z2x5WHhoNTBIcGRKeDhYZkMwR1V4dzE2dWo1bUE?oc=5" target="_blank" rel="noopener">특징주, 다비오-2026 하반기 신규상장 테마 상승세에 9.69% ↑ - 매일경제 마켓</a></td>
+            </tr>
+            
+            <tr data-theme="우주항공·방산">
+                <td class="num">9</td>
+                <td class="name">스피어</td>
+                <td class="rate">+21.68%</td>
+                <td class="value">1,230억원</td>
+                <td class="rank">코스닥 51위</td>
+                <td>우주항공·방산</td>
+                <td>스페이스X 테마 상승 흐름과 특수합금 수주 기대감 및 디지털 헬스케어 모멘텀 부각으로 급등함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1DRmNHeTM2Z2dtdTRVZDBMZENLcFFWREplMUFHY0VUOS1SSlhzUnJQYWlWem5td3Y0Zjg4Z2xLdVlVZHk1Z01KZzhpem5Sb1JEbWxhU3RQdGNjc01GMjZrSkdmc1NmMGNNdkM1T3N1MTdzQQ?oc=5" target="_blank" rel="noopener">스피어 주가 21% 급등…우주항공주 강세 속 특수합금 수주와 현금흐름 주목 - 톱스타뉴스</a></td>
+            </tr>
+            
+            <tr data-theme="태양광·신재생에너지">
+                <td class="num">10</td>
+                <td class="name">OCI홀딩스</td>
+                <td class="rate">+18.33%</td>
+                <td class="value">1,104억원</td>
+                <td class="rank">코스피 112위</td>
+                <td>태양광·신재생에너지</td>
+                <td>중국의 태양광 생산량 조정에 따른 업황 반등 기대감과 태양광 섹터 동반 급등으로 강세를 나타냄.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTFB3M2tFTEEyNXNFdmMzN18xWHNfdnNUaFlCZVc5SjVObEFFS2pNSWNwZi1RSFNVbl9tUHkyaGx2MzZ6bmtiNzRhZGdZdkFYWkt3djZaM2pmaUNWVEVmWFdmRHBxR2tsb3paOENaLWdsQUM4QQ?oc=5" target="_blank" rel="noopener">태양광 관련주 급등…HD현대에너지솔루션·한화솔루션·OCI홀딩스 주가 상승 배경과 수혜 차이는 - 톱스타뉴스</a></td>
+            </tr>
+            
+            <tr data-theme="태양광·신재생에너지">
+                <td class="num">11</td>
+                <td class="name">HD현대에너지솔루션</td>
+                <td class="rate">+26.86%</td>
+                <td class="value">1,037억원</td>
+                <td class="rank">코스피 269위</td>
+                <td>태양광·신재생에너지</td>
+                <td>중국 태양광 업계 구조조정과 정부의 태양광 보급 확대 정책, 변전소 건설 확대 수혜 소식에 급등함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1pcWFjeTZOMkhSSUh0WFpLWUI0VmY1QXAwQ19LblItNFRDNDZrenI1T2x3Y1V4U0tHR3dEQmdyd3ZjV3FUcS13U1JxZUphN21TcmZNcDQ2TVNoZw?oc=5" target="_blank" rel="noopener">[오후시황] 태양광株 급등에 코스닥 2% 넘게 상승…HD현대에너지솔루션 26%↑ - 한국경제</a></td>
+            </tr>
+            
+            <tr data-theme="우주항공·방산">
+                <td class="num">12</td>
+                <td class="name">한화시스템</td>
+                <td class="rate">+12.70%</td>
+                <td class="value">1,001억원</td>
+                <td class="rank">코스피 47위</td>
+                <td>우주항공·방산</td>
+                <td>AI 기반 자율전투체계(자율전투 AI 에이전트) 개발 착수 소식이 호재로 작용하며 오름세를 보임.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5nSE5fRDBZbGtUUUsyR0dtR1RlMkF1OHZaTkRtUDJvSkJTWkxXdi1fbU5odzQ5SEJ4a013Mkt6b19IZmtlLXhmRS12X0JqQQ?oc=5" target="_blank" rel="noopener">[ET특징주]한화시스템, AI 기반 자율전투체계 개발에 상승세 - 전자신문</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">13</td>
+                <td class="name">삼천당제약</td>
+                <td class="rate">+20.03%</td>
+                <td class="value">622억원</td>
+                <td class="rank">코스닥 6위</td>
+                <td>바이오·의료기기</td>
+                <td>바이오주 순환매 강세 속에 장중 VI가 발동되는 등 강력한 매수세가 들어오며 상승함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9sT09CZlc3ZXRNU1htUXNGY3lMRTE5OFNBckZhVWxneFNRUDF1NUZlLW02VHl6NlRMd0p4SHdCTDhqdDRlSTNGY25HVG1RaEtsLUtSTUZwMjBIWjR1U3YzX1NzRVVhM1lm?oc=5" target="_blank" rel="noopener">[속보] 삼천당제약 오전 이어 오후에도 VI 발동…주가 22만원선 돌파 - CBC뉴스</a></td>
+            </tr>
+            
+            <tr data-theme="AI·소프트웨어">
+                <td class="num">14</td>
+                <td class="name">노타</td>
+                <td class="rate">+20.32%</td>
+                <td class="value">582억원</td>
+                <td class="rank">코스닥 169위</td>
+                <td>AI·소프트웨어</td>
+                <td>AI 메모리 사용량을 70% 절감하는 기술력 부각 및 AI 관련 논문 채택 소식에 힘입어 급등함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxPMl9aVEFNU3AwU2poNXh5Z2JkQmI1NTd2bGVLMDJYMy02c3NPVng0a09FZUJyUXZ1bHNua05ielRwMmk3NFRlajN1NDNVcUxybmk5SjZieS12Q0g1anBLTDAzeE1OU1F2ZUJsdVNCWmJPUGJYSUtaQncxbS1RMy12LTQtT1hBX1F1WnBqMDlSU2RWalNiR0xELVRtRWJsUjJNeVg1N0dlci10VnUyMWRBY0tFU0hXT1hyR0NLUENYV28yTUNWblFuOUw2NVhIMjNGVVpuTkFfVV9fN216SHNxQk5B?oc=5" target="_blank" rel="noopener">&#x27;AI 메모리 70% 절감&#x27;…노타 18% 급등 [특징주] - 데일리안</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">15</td>
+                <td class="name">보로노이</td>
+                <td class="rate">+11.40%</td>
+                <td class="value">579억원</td>
+                <td class="rank">코스닥 7위</td>
+                <td>바이오·의료기기</td>
+                <td>코스닥 시장 반등 속에 제약·바이오 업종 전반에 매수세가 유입되며 오름세를 기록함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTFBYQS10cFJxSFZ2Q1EwZlQtUDh0aDhGQWcwYjlyZEZUWnVLcGd2YzE0WnBEMUU2WTRBOFl6MlZhOFhSQmpTUWRzSXhHbDZFckE1OUdGNWt1TG9UVWZRTkEzeTdzWG9wNmV6UkJ6V2I3VHdnZw?oc=5" target="_blank" rel="noopener">[개장시황] &#x27;급락 다음 날 반등&#x27;…코스피·코스닥, 쌍끌이 오름세 - 중앙이코노미뉴스</a></td>
+            </tr>
+            
+            <tr data-theme="바이오·의료기기">
+                <td class="num">16</td>
+                <td class="name">메지온</td>
+                <td class="rate">+13.53%</td>
+                <td class="value">562억원</td>
+                <td class="rank">코스닥 22위</td>
+                <td>바이오·의료기기</td>
+                <td>53억원 규모의 특허권 매각 결정 공시와 함께 투자환기종목 해제에 대한 기대감이 형성되며 상승함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE9uai1JdHdqNi1MTGZZa0xuTXZwblIwcUlzSkRlQ3JNRlAxUzVlSWE4Vm9ZcDZsMTI5OXZYX3RhZG5YN0ZSWGRnaG5HbmpUbzZ5TkF4bW5nckpwa0NQdXdaY0xRVWZJLWlPMDQ3RnpNWHNsUQ?oc=5" target="_blank" rel="noopener">메지온 주가 13% 급등…53억 특허권 매각에 환기종목 해제 기대, 전환사채 변수는 - 톱스타뉴스</a></td>
+            </tr>
+            
+            <tr data-theme="태양광·신재생에너지">
+                <td class="num">17</td>
+                <td class="name">SK이터닉스</td>
+                <td class="rate">+12.29%</td>
+                <td class="value">534억원</td>
+                <td class="rank">코스피 265위</td>
+                <td>태양광·신재생에너지</td>
+                <td>고체산화물 연료전지(SOFC) 및 정부의 태양광 보급 확대 모멘텀이 부각되며 상승함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5FWkpsMEtmdTVGNHhYdWVXb3NOZVJBQkJQdkQ2OEgxVFR1V1UxUnU3RUFRc0xkOVh2MUtISzNvYmtISzJIMlpEeUFuRkIzSUlwc2tSdVZCS0lNMXhndTktT0VjX1Nfc2Vh?oc=5" target="_blank" rel="noopener">고체산화물 연료전지(SOFC) 관련주 일제히 강세…서진시스템·데스틴파워·SK이터닉스 급등 - CBC뉴스</a></td>
+            </tr>
+            
+            <tr data-theme="로봇·자동화">
+                <td class="num">18</td>
+                <td class="name">클로봇</td>
+                <td class="rate">+13.61%</td>
+                <td class="value">482억원</td>
+                <td class="rank">코스닥 100위</td>
+                <td>로봇·자동화</td>
+                <td>코스닥 기술주 및 로봇 섹터 전반의 온기와 함께 매수세가 유입되며 강세를 나타냄.</td>
+                <td class="news">관련 최신 기사 없음</td>
+            </tr>
+            
+            <tr data-theme="AI·정보보안">
+                <td class="num">19</td>
+                <td class="name">에스투더블유</td>
+                <td class="rate">+10.26%</td>
+                <td class="value">402억원</td>
+                <td class="rank">코스닥 436위</td>
+                <td>AI·정보보안</td>
+                <td>AI 에이전트 모의해킹 플랫폼 &#x27;아트라&#x27;의 성장성과 AI 보안 신제품 매출 증가 전망에 힘입어 강세를 보임.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5mc3R1WGg1U2pVc19US2dPdnhETU1ZT1h1YzFMTV9DaE52dXZKNUFEa09zZVM3SGZyZktzQkpUdzB4V1Z1eGpVX3Ytdy1udkdVUElDTXBsVVZKNEVDZlJfM3FCZXY1WkNtNzhRdA?oc=5" target="_blank" rel="noopener">[특징주] 에스투더블유, AI 보안 신제품 매출 성장 전망·테마 강세에 20%대 급등 - 와이드경제</a></td>
+            </tr>
+            
+            <tr data-theme="우주항공·방산">
+                <td class="num">20</td>
+                <td class="name">에이치브이엠</td>
+                <td class="rate">+17.33%</td>
+                <td class="value">392억원</td>
+                <td class="rank">코스닥 79위</td>
+                <td>우주항공·방산</td>
+                <td>스페이스X 테마 호재 및 우주 발사체 시장 성장에 따른 특수금속 소재 공급 수혜 기대감으로 상승함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE13RjZjNDNIY3U0SU9xcTh1dXFkYjRic2poTlNYbFJDYXlzWkdQaDVoMXhkUFNjUy1nTEZkRFZmUUEyYW1RdnRYam9fc3Q5NnhsdzJTalNZSDdSdw?oc=5" target="_blank" rel="noopener">[특징주] 에이치브이엠, 우주 발사체 시장 성장 기대에 14% 급등 - 브릿지경제</a></td>
+            </tr>
+            
+            <tr data-theme="2차전지·자동차부품">
+                <td class="num">21</td>
+                <td class="name">알멕</td>
+                <td class="rate">+20.86%</td>
+                <td class="value">370억원</td>
+                <td class="rank">코스닥 193위</td>
+                <td>2차전지·자동차부품</td>
+                <td>리비안 등 글로벌 전기차 공급망 재가동 신호탄 분석에 따라 알루미늄 배터리 케이스 부품 모멘텀이 부각되어 급등함.</td>
+                <td class="news"><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1rN2d5TWZleVA3N2FmTy1jbWRtekFnc0l6OGZORFJCM3NpTlhhNklpYU9FQmFQbjlmSEdRVkJhMnJIb0EyUUhKMTZIZDVKaGF4WXRRcHVrenNvWENoeVg4WWh5X296Z2ZUdXBCczFiTGpNNW8?oc=5" target="_blank" rel="noopener">알멕·상신이디피가 먼저 쐈다… 리비안 공급망 재가동 신호탄? - 핀포인트뉴스</a></td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const table = document.getElementById("stockTable");
+  if (!table) return;
+  const tbody = table.querySelector("tbody");
+  const headers = table.querySelectorAll("th.sortable");
+
+  function parseKrw(text) {
+    const clean = text.replace(/,/g, "").replace(/\s+/g, "");
+    if (!clean || clean === "-") return -1;
+    let total = 0;
+    const jo = clean.match(/(\d+(?:\.\d+)?)조/);
+    const eok = clean.match(/(\d+(?:\.\d+)?)억/);
+    const man = clean.match(/(\d+(?:\.\d+)?)만/);
+    if (jo) total += parseFloat(jo[1]) * 1e12;
+    if (eok) total += parseFloat(eok[1]) * 1e8;
+    if (man) total += parseFloat(man[1]) * 1e4;
+    if (total === 0) {
+      const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -1 : num;
+    }
+    return total;
+  }
+
+  function parseUsd(text) {
+    const clean = text.replace(/[,$\s]/g, "").toUpperCase();
+    if (!clean || clean === "-") return -1;
+    const m = clean.match(/^([0-9.]+)([BMK])?$/);
+    if (m) {
+      let val = parseFloat(m[1]);
+      if (m[2] === "B") val *= 1e9;
+      else if (m[2] === "M") val *= 1e6;
+      else if (m[2] === "K") val *= 1e3;
+      return val;
+    }
+    const num = parseFloat(clean.replace(/[^0-9.-]/g, ""));
+    return isNaN(num) ? -1 : num;
+  }
+
+  function parseRank(text) {
+    if (!text || text === "-" || text.includes("밖")) return Infinity;
+    const m = text.replace(/,/g, "").match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : Infinity;
+  }
+
+  function parseValue(cellText, type) {
+    const text = cellText.trim();
+    if (type === "number") {
+      const num = parseFloat(text.replace(/[^0-9.-]/g, ""));
+      return isNaN(num) ? -Infinity : num;
+    }
+    if (type === "krw") return parseKrw(text);
+    if (type === "usd") return parseUsd(text);
+    if (type === "rank") return parseRank(text);
+    return text;
+  }
+
+  headers.forEach((th) => {
+    th.addEventListener("click", () => {
+      const colIndex = Array.from(th.parentNode.children).indexOf(th);
+      const type = th.dataset.type || "text";
+      const currentDir = th.dataset.dir;
+      const defaultDir = (type === "number" || type === "krw" || type === "usd") && colIndex !== 0 ? "desc" : "asc";
+      const nextDir = currentDir ? (currentDir === "asc" ? "desc" : "asc") : defaultDir;
+
+      headers.forEach((h) => {
+        h.removeAttribute("data-dir");
+        h.classList.remove("asc", "desc");
+      });
+      th.dataset.dir = nextDir;
+      th.classList.add(nextDir);
+
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      rows.sort((a, b) => {
+        const valA = parseValue(a.children[colIndex].textContent, type);
+        const valB = parseValue(b.children[colIndex].textContent, type);
+        const cmp = type === "text" ? valA.localeCompare(valB, "ko") : valA - valB;
+        return nextDir === "asc" ? cmp : -cmp;
+      });
+
+      rows.forEach((row) => tbody.appendChild(row));
+    });
+  });
+
+  // ===== 상단 테마 그래프 클릭 시 하단 목록 필터링 =====
+  const themeItems = document.querySelectorAll(".theme-item[data-theme]");
+  const resetBtn = document.getElementById("themeResetBtn");
+  let activeTheme = null;
+
+  function applyThemeFilter(themeName) {
+    activeTheme = activeTheme === themeName ? null : themeName;
+
+    themeItems.forEach((el) => {
+      const isMatch = activeTheme !== null && el.dataset.theme === activeTheme;
+      el.classList.toggle("active", isMatch);
+      el.classList.toggle("dimmed", activeTheme !== null && !isMatch);
+    });
+
+    if (resetBtn) {
+      resetBtn.style.display = activeTheme ? "inline-block" : "none";
+    }
+
+    const rows = tbody.querySelectorAll("tr");
+    rows.forEach((row) => {
+      const show = !activeTheme || row.dataset.theme === activeTheme;
+      row.style.display = show ? "" : "none";
+    });
+  }
+
+  themeItems.forEach((el) => {
+    el.addEventListener("click", () => applyThemeFilter(el.dataset.theme));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        applyThemeFilter(el.dataset.theme);
+      }
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeTheme = null;
+      themeItems.forEach((el) => el.classList.remove("active", "dimmed"));
+      resetBtn.style.display = "none";
+      tbody.querySelectorAll("tr").forEach((row) => {
+        row.style.display = "";
+      });
+    });
+  }
+});
+</script>
+
+</body>
+</html>
